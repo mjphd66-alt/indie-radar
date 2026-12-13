@@ -8,6 +8,7 @@ GitHub 仓库：`mjphd66-alt/indie-radar`，main 分支，`gh` 已登录且有�
 用户第一诉求：一打开网站，第一眼就看到「关注的独立开发者今天在 X / 博客 / 社区发了什么」的**一手动态流**。
 - **最高优先级：`feed-data.js`（一手动态流）**——谁、在哪个平台、什么时间、发了什么原文、可点开的原帖链接。每天必须尽力新增 3-8 条真正的新动态，按 when 时间倒序展示在首屏。
 - 次要：`daily-data.js`（项目动态拆解）、`quotes-data.js`（观点卡），作为下钻内容，有真材料就加，没有可少加。
+- 静态板块：`links-data.js`（开发者常用网址导航，52 个站点，来自刘小排推荐 + 本站信息源）——**一般不用每天改**，除非发现新工具或某个网址失效。它只负责一键直达，不参与每日抓取。
 
 **当前网络约束（实测 2026-12-13）：** X.com、Nitter、Bluesky API、Mastodon、Indie Hackers RSS、Reddit JSON、Google News RSS、rsshub 全部连不通。稳定可用的是：HN Algolia API、Product Hunt feed、开发者个人博客（如 levels.io）、以及 WebSearch。抓取一律走这些。
 
@@ -55,7 +56,7 @@ python daily_update.py --in today.json
 
 ### 5. 校验
 ```bash
-node -e "global.window={};['quotes-data.js','daily-data.js','feed-data.js'].forEach(f=>require('./'+f));console.log('OK',window.QUOTES.length,window.DAILY.length,window.FEED.length)"
+node -e "global.window={};['quotes-data.js','daily-data.js','feed-data.js','links-data.js'].forEach(f=>require('./'+f));console.log('OK',window.QUOTES.length,window.DAILY.length,window.FEED.length,window.LINKS.length)"
 ```
 
 ### 6. 提交并推送（这一步让线上同步）

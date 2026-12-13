@@ -8,6 +8,78 @@
 window.FEED_DATE = "2026-12-13";
 window.FEED = [
   {
+    "id": "f-showhn-tuck",
+    "who": "usetell",
+    "handle": "@usetell",
+    "platform": "Hacker News / Show HN",
+    "when": "2026-12-13 09:44",
+    "tag": "新品",
+    "text": "Show HN: Tuck – a 600-line menu bar icon hider for macOS (MIT)",
+    "cn": "今天 9:44 发的 Show HN：600 行代码做的 macOS 菜单栏图标隐藏工具，MIT 开源。小而美的单点工具。",
+    "url": "https://news.ycombinator.com/item?id=50874430",
+    "color": "#ea580c"
+  },
+  {
+    "id": "f-showhn-aicouncil",
+    "who": "DmitriLunevski",
+    "handle": "@DmitriLunevski",
+    "platform": "Hacker News / Show HN",
+    "when": "2026-12-13 09:37",
+    "tag": "新品",
+    "text": "Show HN: AI Council – Code graph and file-anchored knowledge for coding agents",
+    "cn": "今天 9:37 发的 Show HN：给编程 agent 用的代码图谱 + 文件锚定知识库。AI 编程工具方向。",
+    "url": "https://news.ycombinator.com/item?id=50874379",
+    "color": "#ea580c"
+  },
+  {
+    "id": "f-showhn-sleepsound",
+    "who": "sharednight",
+    "handle": "@sharednight",
+    "platform": "Hacker News / Show HN",
+    "when": "2026-12-13 09:28",
+    "tag": "新品",
+    "text": "Show HN: A sleep-sound player where the noise colours are generated",
+    "cn": "今天 9:28 发的 Show HN：能实时生成「彩色噪声」的助眠音效播放器。",
+    "url": "https://news.ycombinator.com/item?id=50874331",
+    "color": "#ea580c"
+  },
+  {
+    "id": "f-showhn-leetvari",
+    "who": "Mujii",
+    "handle": "@Mujii",
+    "platform": "Hacker News / Show HN",
+    "when": "2026-12-13 09:25",
+    "tag": "新品",
+    "text": "Show HN: LeetVari – Open-source Verilog online judge with Go and YAML",
+    "cn": "今天 9:25 发的 Show HN：开源 Verilog 在线判题系统，用 Go + YAML 搭建。开发者工具方向。",
+    "url": "https://news.ycombinator.com/item?id=50874301",
+    "color": "#ea580c"
+  },
+  {
+    "id": "f-showhn-strudel",
+    "who": "lynx97",
+    "handle": "@lynx97",
+    "platform": "Hacker News / Show HN",
+    "when": "2026-12-13 09:24",
+    "tag": "新品",
+    "text": "Show HN: A TUI for live-coding music with Strudel",
+    "cn": "今天 9:24 发的 Show HN：用 Strudel 现场写代码的终端音乐 TUI。",
+    "url": "https://news.ycombinator.com/item?id=50874292",
+    "color": "#ea580c"
+  },
+  {
+    "id": "f-showhn-cornell",
+    "who": "cristyg0101",
+    "handle": "@cristyg0101",
+    "platform": "Hacker News / Show HN",
+    "when": "2026-12-13 09:20",
+    "tag": "新品",
+    "text": "Show HN: Cornell Notes from YouTube Videos",
+    "cn": "今天 9:20 发的 Show HN：把 YouTube 视频自动整理成康奈尔笔记。内容工具方向。",
+    "url": "https://news.ycombinator.com/item?id=50874266",
+    "color": "#ea580c"
+  },
+  {
     id:"f-levels-whoop", who:"Pieter Levels", handle:"@levelsio", platform:"博客 levels.io",
     when:"2026-12-11", tag:"新产品",
     text:"I cancelled my $359/year WHOOP subscription and now use NOOP for free",
@@ -70,4 +142,5 @@ window.FEED = [
     cn:"今天 Product Hunt 热门之一：Google 发布医疗 AI 模型 MedGemma 2。",
     url:"https://www.producthunt.com/feed", color:"#0ea5e9"
   }
-];
+]
+;

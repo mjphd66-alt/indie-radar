@@ -331,6 +331,28 @@
   .quote .q-src{color:var(--sky)}
   .qfilter-btn{border:1px solid var(--border);background:#fff;color:var(--muted);font-size:12px;font-weight:600;padding:5px 11px;border-radius:7px}
   .qfilter-btn.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+  /* ---- 工具导航 ---- */
+  .link-cats{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 20px}
+  .link-cats button{border:1px solid var(--border);background:#fff;color:var(--muted);font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:9px;transition:.15s}
+  .link-cats button:hover{border-color:var(--primary-line);color:var(--primary)}
+  .link-cats button.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .link-group{margin-bottom:30px}
+  .link-group h3{font-size:14px;margin:0 0 12px;display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+  .link-group h3 .lg-ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:14px}
+  .link-group h3 .lg-n{font-size:11px;color:var(--faint);font-weight:500}
+  .link-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:11px}
+  .link-card{position:relative;display:flex;gap:11px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px 14px;box-shadow:var(--shadow);transition:.18s;animation:rise .35s ease both}
+  .link-card:hover{border-color:var(--primary-line);box-shadow:0 6px 22px rgba(79,70,229,.1);transform:translateY(-2px)}
+  .link-card .lk-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px;flex:none}
+  .link-card .lk-body{min-width:0;flex:1}
+  .link-card .lk-name{font-size:13.5px;font-weight:750;display:flex;align-items:center;gap:6px;letter-spacing:-.01em}
+  .link-card .lk-by{font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:20px;white-space:nowrap}
+  .link-card .lk-by.lxp{background:#eef0ff;color:#4f46e5}
+  .link-card .lk-by.site{background:#e8f7f1;color:#0f9d6e}
+  .link-card .lk-desc{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:3px}
+  .link-card .lk-go{position:absolute;top:12px;right:12px;color:var(--faint);font-size:14px;opacity:0;transition:.15s}
+  .link-card:hover .lk-go{opacity:1;color:var(--primary)}
+  @media(max-width:640px){.link-grid{grid-template-columns:1fr}}
   .pj-modal-sec{margin-bottom:16px}
   .pj-modal-sec h4{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);margin:0 0 6px;font-weight:750}
   .pj-modal-sec p{font-size:13.5px;color:#374151;line-height:1.7;margin:0}
@@ -521,6 +543,7 @@
       <button data-tab="council" style="color:#7c3aed;font-weight:700">⚡ 创业心法局</button>
       <button data-tab="cases">案例库</button>
       <button data-tab="guide">怎么扒信息</button>
+      <button data-tab="links" style="color:#0891b2;font-weight:700">🧭 工具导航</button>
       <button data-tab="favs">我的收藏</button>
     </nav>
     <div class="hd-right">
@@ -864,6 +887,17 @@
     <div class="guide" id="guideGrid"></div>
   </div>
 
+  <!-- ============ LINKS TAB ============ -->
+  <div id="tab-links" class="hidden">
+    <section class="hero" style="padding-top:36px;padding-bottom:16px">
+      <span class="eyebrow"><span class="dot"></span> 一键直达 · 点开就走</span>
+      <h1>开发者<em>常用网址</em>导航</h1>
+      <p class="sub">刘小排推荐 + 本站抓取常用源，按用途分好类。点卡片新标签页打开，不耽误你继续看灵感。</p>
+    </section>
+    <div class="link-cats" id="linkCats"></div>
+    <div id="linkGroups"></div>
+  </div>
+
   <!-- ============ FAVS TAB ============ -->
   <div id="tab-favs" class="hidden">
     <section class="hero" style="padding-top:36px">
@@ -887,6 +921,7 @@
 <!-- 外部数据文件（主逻辑只读不写） -->
 <script src="daily-data.js"></script>
 <script src="feed-data.js"></script>
+<script src="links-data.js"></script>
 <script src="domains-data.js"></script>
 <script src="rankings-data.js"></script>
 <script src="ideas-data.js"></script>
@@ -1617,7 +1652,9 @@ const MASTER_CASES = window.MASTER_CASES || [];
 const MASTER_METHODS = window.MASTER_METHODS || [];
 const DEBATES = window.DEBATES || [];
 const FEED = window.FEED || [];
+const LINKS = window.LINKS || [];
 let liveTag = "全部";
+let linkCat = "全部";
 const ALLPROJ=[...DAILY,...MORE,...FRESH,...DOMAINS,...MASTER_CASES];
 
 /* ---- 抄思路：可替换的产品形态模板 ---- */
@@ -2002,7 +2039,29 @@ function collide(id){
   $("#myViewN").textContent=Object.values(getMyViews()).filter(v=>v&&v.trim()).length;
 }
 
-function renderFeed(){renderLiveFilters();renderLive();renderProjectFilters();renderProjects();renderQuoteFilters();renderQuotes();renderClassics();renderTemplates();renderCopyFilters();renderCopyFeed();renderDomainFilters();renderDomainFeed();renderRankFilters();renderRankFeed();renderIdeaFilters();renderIdeaFeed();renderMasters();renderDebates();}
+/* ---- 工具导航渲染 ---- */
+function renderLinks(){
+  const cats=["全部",...new Set(LINKS.map(l=>l.cat))];
+  $("#linkCats").innerHTML=cats.map(c=>`<button class="${c===linkCat?"on":""}" data-lcat="${esc(c)}">${c}${c==="全部"?` · ${LINKS.length}`:""}</button>`).join("");
+  const list=linkCat==="全部"?LINKS:LINKS.filter(l=>l.cat===linkCat);
+  const grouped={};
+  list.forEach(l=>{(grouped[l.cat]=grouped[l.cat]||[]).push(l);});
+  const catIcon={"找需求找词":"🔍","AI编程":"🤖","建站部署":"🚀","支付变现":"💰","域名主机":"🌐","数据分析":"📊","社区信息源":"💬","设计素材":"🎨","发布增长":"📣"};
+  $("#linkGroups").innerHTML=Object.entries(grouped).map(([cat,items],gi)=>`
+    <section class="link-group">
+      <h3><span class="lg-ic" style="background:var(--primary-soft)">${catIcon[cat]||"🔗"}</span>${esc(cat)}<span class="lg-n">${items.length} 个</span></h3>
+      <div class="link-grid">${items.map((l,i)=>`
+        <a class="link-card" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" style="animation-delay:${i*0.02}s">
+          <span class="lk-ic" style="background:${esc(l.color||"#4f46e5")}18">${l.icon||"🔗"}</span>
+          <span class="lk-body">
+            <span class="lk-name">${esc(l.name)} ${l.by==="刘小排推荐"?`<span class="lk-by lxp">小排推荐</span>`:`<span class="lk-by site">本站补充</span>`}</span>
+            <span class="lk-desc">${esc(l.desc)}</span>
+          </span>
+          <span class="lk-go">↗</span>
+        </a>`).join("")}</div>
+    </section>`).join("");
+}
+function renderFeed(){renderLiveFilters();renderLive();renderLinks();renderProjectFilters();renderProjects();renderQuoteFilters();renderQuotes();renderClassics();renderTemplates();renderCopyFilters();renderCopyFeed();renderDomainFilters();renderDomainFeed();renderRankFilters();renderRankFeed();renderIdeaFilters();renderIdeaFeed();renderMasters();renderDebates();}
 
 function renderFilters(){
   const cats=["全部",...new Set(CASES.map(c=>c.cat))];
@@ -2012,7 +2071,7 @@ function renderFilters(){
 }
 function switchTab(tab){
   state.tab=tab;
-  ["feed","copy","domains","rankings","ideas","masters","debate","council","cases","guide","favs"].forEach(t=>$("#tab-"+t).classList.toggle("hidden",t!==tab));
+  ["feed","copy","domains","rankings","ideas","masters","debate","council","cases","guide","links","favs"].forEach(t=>$("#tab-"+t).classList.toggle("hidden",t!==tab));
   $$("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
   if(tab==="favs")renderFavs();
   if(tab==="cases")renderCases();
@@ -2028,6 +2087,7 @@ function renderAll(){updateFavNum();renderFilters();renderCases();renderFavs();}
 $$("nav button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 $("#shuffleBtn").onclick=()=>{feedShuffle++;renderProjects();};
 $("#liveFilters").onclick=e=>{const b=e.target.closest("[data-ltag]");if(b){liveTag=b.dataset.ltag;renderLiveFilters();renderLive();}};
+$("#linkCats").onclick=e=>{const b=e.target.closest("[data-lcat]");if(b){linkCat=b.dataset.lcat;renderLinks();}};
 $("#quoteFilters").onclick=e=>{const b=e.target.closest("[data-qtopic]");if(b){quoteTopic=b.dataset.qtopic;renderQuoteFilters();renderQuotes();}};
 $("#projectFilters").onclick=e=>{const b=e.target.closest("[data-pgrp]");if(b){state.projGrp=b.dataset.pgrp;feedShuffle=0;renderProjectFilters();renderProjects();}};
 $("#setupPushBtn").onclick=()=>{
