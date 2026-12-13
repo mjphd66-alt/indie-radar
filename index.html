@@ -274,6 +274,26 @@
   .refresh-btn,.text-link{border:1px solid var(--border);background:#fff;color:var(--muted);font-size:12px;font-weight:650;padding:7px 12px;border-radius:8px;white-space:nowrap}
   .refresh-btn:hover{color:var(--primary);border-color:var(--primary)}
   .text-link{border:0;background:transparent;color:var(--primary)}
+  /* ---- 一手动态流 ---- */
+  .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rose);margin-right:7px;box-shadow:0 0 0 4px var(--rose-soft);vertical-align:middle;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 4px var(--rose-soft)}50%{box-shadow:0 0 0 7px rgba(225,29,72,.06)}}
+  .live-updated{font-size:12px;color:var(--muted);white-space:nowrap}
+  .live-filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  .live-feed{position:relative;padding-left:22px;margin-bottom:30px}
+  .live-feed::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--border)}
+  .live-item{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:14px 16px;margin-bottom:11px;box-shadow:var(--shadow);animation:rise .35s ease both}
+  .live-item::before{content:"";position:absolute;left:-21px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--item-color,var(--primary));border:2px solid var(--surface);box-shadow:0 0 0 2px var(--item-color,var(--primary))}
+  .live-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+  .live-avatar{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800;flex:none}
+  .live-who{font-size:13.5px;font-weight:750;color:var(--text)}
+  .live-handle{font-size:12px;color:var(--faint)}
+  .live-plat{font-size:11px;color:var(--muted);background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:1px 7px}
+  .live-tag{font-size:11px;font-weight:700;color:var(--primary);background:var(--primary-soft);border-radius:6px;padding:1px 7px}
+  .live-when{font-size:11.5px;color:var(--faint);margin-left:auto;white-space:nowrap}
+  .live-text{font-size:13px;line-height:1.55;color:var(--text);margin:2px 0 7px}
+  .live-cn{font-size:12.5px;line-height:1.6;color:var(--muted);border-left:3px solid var(--primary-line);padding-left:10px;margin:6px 0 10px}
+  .live-go{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--primary);text-decoration:none}
+  .live-go:hover{text-decoration:underline}
   .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
   .proj{
     background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:17px 18px;
@@ -461,6 +481,14 @@
         <div class="stat"><b id="dailyNum">—</b><span>每日新增</span></div>
       </div>
     </section>
+
+    <!-- ===== 一手动态流：进来第一眼看到 ===== -->
+    <div class="feed-section-head" style="margin-top:4px">
+      <div><h2><span class="live-dot"></span> 开发者动态 · 一手</h2><p id="feedLiveHint">关注的人今天发了什么 · 按时间倒序 · 点「看原帖」跳转原处</p></div>
+      <span class="live-updated" id="feedLiveDate">—</span>
+    </div>
+    <div class="live-filters" id="liveFilters"></div>
+    <div class="live-feed" id="liveFeed"></div>
 
     <div class="feed-banner">
       <div class="fb-text">
@@ -728,6 +756,7 @@
 
 <!-- 外部数据文件（主逻辑只读不写） -->
 <script src="daily-data.js"></script>
+<script src="feed-data.js"></script>
 <script src="domains-data.js"></script>
 <script src="rankings-data.js"></script>
 <script src="ideas-data.js"></script>
@@ -1456,6 +1485,8 @@ const IDEAS = window.IDEAS || [];
 const MASTER_CASES = window.MASTER_CASES || [];
 const MASTER_METHODS = window.MASTER_METHODS || [];
 const DEBATES = window.DEBATES || [];
+const FEED = window.FEED || [];
+let liveTag = "全部";
 const ALLPROJ=[...DAILY,...MORE,...FRESH,...DOMAINS,...MASTER_CASES];
 
 /* ---- 抄思路：可替换的产品形态模板 ---- */
@@ -1506,6 +1537,32 @@ const TEMPLATES = [
     trap:"网页工具容易被复制，护城河来自搜索排名和你的专业可信度，不是代码。"
   }
 ];
+function liveTimeCmp(a,b){return String(b.when).localeCompare(String(a.when));}
+function renderLiveFilters(){
+  const tags=["全部",...new Set(FEED.map(f=>f.tag).filter(Boolean))];
+  $("#liveFilters").innerHTML=tags.map(t=>`<button class="qfilter-btn ${t===liveTag?"on":""}" data-ltag="${esc(t)}">${esc(t)}</button>`).join("");
+}
+function renderLive(){
+  const list=(liveTag==="全部"?[...FEED]:FEED.filter(f=>f.tag===liveTag)).sort(liveTimeCmp);
+  $("#liveFeed").innerHTML=list.map((f,i)=>{
+    const ini=(f.who||"?").slice(0,2).toUpperCase();
+    return `<article class="live-item" style="--item-color:${esc(f.color||"#4f46e5")};animation-delay:${i*0.03}s">
+      <div class="live-top">
+        <span class="live-avatar" style="background:${esc(f.color||"#4f46e5")}">${esc(ini)}</span>
+        <span class="live-who">${esc(f.who)}</span>
+        ${f.handle?`<span class="live-handle">${esc(f.handle)}</span>`:""}
+        <span class="live-plat">${esc(f.platform)}</span>
+        ${f.tag?`<span class="live-tag">${esc(f.tag)}</span>`:""}
+        <span class="live-when">${esc(f.when)}</span>
+      </div>
+      <div class="live-text">${esc(f.text)}</div>
+      ${f.cn?`<div class="live-cn">${esc(f.cn)}</div>`:""}
+      ${f.url?`<a class="live-go" href="${f.url}" target="_blank" rel="noopener">看原帖 ↗</a>`:""}
+    </article>`;
+  }).join("")||`<div class="empty"><div class="ico">◌</div><h3>今天还没有新动态</h3><p>明早 9 点自动抓取后会出现在这里</p></div>`;
+  $("#feedLiveHint").textContent=FEED.length+" 条一手动态 · 关注的人/当天新品 · 按时间倒序 · 点「看原帖」跳转原处";
+  if(window.FEED_DATE){const el=$("#feedLiveDate");if(el)el.textContent="更新至 "+window.FEED_DATE.replace(/-/g,".");}
+}
 function renderProjectFilters(){
   const grps=["全部","每日新增","出海高手","效率工具","教育","电商跨境","开发者工具","财务金融","内容创作","游戏娱乐","健康身体","习惯心理","饮食记录","避坑判断","近期项目"];
   $("#projectFilters").innerHTML=grps.map(g=>`<button class="qfilter-btn ${g===state.projGrp?"on":""}" data-pgrp="${g}">${g}</button>`).join("");
@@ -1814,7 +1871,7 @@ function collide(id){
   $("#myViewN").textContent=Object.values(getMyViews()).filter(v=>v&&v.trim()).length;
 }
 
-function renderFeed(){renderProjectFilters();renderProjects();renderQuoteFilters();renderQuotes();renderClassics();renderTemplates();renderCopyFilters();renderCopyFeed();renderDomainFilters();renderDomainFeed();renderRankFilters();renderRankFeed();renderIdeaFilters();renderIdeaFeed();renderMasters();renderDebates();}
+function renderFeed(){renderLiveFilters();renderLive();renderProjectFilters();renderProjects();renderQuoteFilters();renderQuotes();renderClassics();renderTemplates();renderCopyFilters();renderCopyFeed();renderDomainFilters();renderDomainFeed();renderRankFilters();renderRankFeed();renderIdeaFilters();renderIdeaFeed();renderMasters();renderDebates();}
 
 function renderFilters(){
   const cats=["全部",...new Set(CASES.map(c=>c.cat))];
@@ -1839,6 +1896,7 @@ function renderAll(){updateFavNum();renderFilters();renderCases();renderFavs();}
 /* 事件绑定 */
 $$("nav button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 $("#shuffleBtn").onclick=()=>{feedShuffle++;renderProjects();};
+$("#liveFilters").onclick=e=>{const b=e.target.closest("[data-ltag]");if(b){liveTag=b.dataset.ltag;renderLiveFilters();renderLive();}};
 $("#quoteFilters").onclick=e=>{const b=e.target.closest("[data-qtopic]");if(b){quoteTopic=b.dataset.qtopic;renderQuoteFilters();renderQuotes();}};
 $("#projectFilters").onclick=e=>{const b=e.target.closest("[data-pgrp]");if(b){state.projGrp=b.dataset.pgrp;feedShuffle=0;renderProjectFilters();renderProjects();}};
 $("#setupPushBtn").onclick=()=>{

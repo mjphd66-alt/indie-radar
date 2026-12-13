@@ -25,9 +25,13 @@ import argparse, io, json, os, re, sys
 REPO = os.path.dirname(os.path.abspath(__file__))
 QF = os.path.join(REPO, "quotes-data.js")
 DF = os.path.join(REPO, "daily-data.js")
+FF = os.path.join(REPO, "feed-data.js")
 
 QUOTE_REQUIRED = ["id", "who", "quote", "take", "src", "srcurl"]
 DAILY_REQUIRED = ["id", "name", "what", "why", "learn", "src", "srcurl"]
+FEED_REQUIRED = ["id", "who", "platform", "when", "text", "url"]
+
+FEED_DEFAULT = {"handle": "", "tag": "动态", "cn": "", "color": "#4f46e5"}
 
 QUOTE_DEFAULT = {"initials": "IR", "color": "#4f46e5", "topic": "观点"}
 DAILY_DEFAULT = {
@@ -147,21 +151,26 @@ def main():
 
     quotes = data.get("quotes", []) or []
     daily = data.get("daily", []) or []
+    feed = data.get("feed", []) or []
 
     if args.dry_run:
-        print("[DRY-RUN] date=%s quotes=%d daily=%d" % (date, len(quotes), len(daily)))
+        print("[DRY-RUN] date=%s quotes=%d daily=%d feed=%d" % (date, len(quotes), len(daily), len(feed)))
         return
 
     aq, sq = merge(QF, "QUOTES", quotes, QUOTE_REQUIRED, QUOTE_DEFAULT, "观点")
     ad, sd = merge(DF, "DAILY", daily, DAILY_REQUIRED, DAILY_DEFAULT, "动态")
+    af, sf = merge(FF, "FEED", feed, FEED_REQUIRED, FEED_DEFAULT, "动态流")
     set_date(QF, "QUOTES_DATE", date)
     set_date(DF, "DAILY_DATE", date)
+    set_date(FF, "FEED_DATE", date)
 
     print("== 合并完成 %s ==" % date)
     print("观点卡 新增 %d / 跳过 %d" % (len(aq), len(sq)))
     for x in sq: print("   跳过:", x)
     print("项目动态 新增 %d / 跳过 %d" % (len(ad), len(sd)))
     for x in sd: print("   跳过:", x)
+    print("动态流 新增 %d / 跳过 %d" % (len(af), len(sf)))
+    for x in sf: print("   跳过:", x)
 
 
 if __name__ == "__main__":

@@ -16,7 +16,13 @@
       "when": "2026-12-09",
       "grp": "每日新增",
       "what": "30 天做新产品、按收入榜排名的黑客松。12/9 榜单：榜首 Joshua $103K、第 2 Ernesto $36.2K（VolumeReel）、第 3 Jacky Chou $22.7K（webdesign.so）。但 7500 人里只有 33 个过 $1000、6 个过 $1 万，第 100 名仅 $90——98.7% 参赛者没赚到钱。奖金按「收入退款拒付费和广告费」后的利润发，第一名 $45,000。",
-      "tags": ["黑客松", "AI产品", "一次性付费", "收入分布", "幸存者偏差"],
+      "tags": [
+        "黑客松",
+        "AI产品",
+        "一次性付费",
+        "收入分布",
+        "幸存者偏差"
+      ],
       "quote": "Top 10 hold 76.3% of the top 100's revenue, and the leader alone 32.1%. 100th place had $90. The board ranks revenue, NOT profit.（前 10 名占了前 100 总收入的 76.3%，榜首一人占 32.1%，第 100 名只有 $90。榜单排的是收入，不是利润。）",
       "why": "这是「AI 一个月能不能赚钱」最诚实的答案：能，但只有 0.4% 的人过 $1000。榜单把幸存者偏差摆到台面上——你看到的爆款是从 7500 个里筛出来的 1 个。",
       "learn": "别拿榜首当预期。真正值得抄的是前三名的共同点：流量先行（卖 reaction 的本来就有 App、卖网站的本来就在买网站、圣诞老人视频靠投 Meta 广告才卖动）、卖的是「一个具体结果」而不是「AI」、都用一次性付费。注意一次性付费不重复，想滚雪球还得看订阅制。",
@@ -38,7 +44,13 @@
       "when": "2026-12-01",
       "grp": "每日新增",
       "what": "卖 AI 重制的「reaction 反应镜头」素材库（约 2500 条，真人爆火视频的 AI 翻拍），App 营销人买去当视频开头第一秒的钩子。$49 起阶梯涨价到 $497，一次性买断。创始人自述：给 reaction 视频创作者每月 $900 分成，把另一个产品 Prayer Lock 做到了月入 $25,000。",
-      "tags": ["AI素材", "一次性买断", "阶梯定价", "联盟分成", "短视频钩子"],
+      "tags": [
+        "AI素材",
+        "一次性买断",
+        "阶梯定价",
+        "联盟分成",
+        "短视频钩子"
+      ],
       "quote": "paying creators $900 a month each for reaction videos took his app Prayer Lock to its first $25K a month. It made $3,200 in its first hour.（给创作者每人每月 $900 做 reaction 视频，把 Prayer Lock 带到了第一个月入 $2.5 万；新产品第一小时卖了 $3200。）",
       "why": "它卖的不是「AI 工具」，是一个明确的成品——视频第一秒的钩子。买家用它已经花过钱（投广告的 App 工作室），这是关键。",
       "learn": "抄这个定位：别做「AI 视频生成器」这种大类目，做一个「谁已经在为这个结果掏钱」的窄口。用一次性 + 阶梯涨价在 30 天冲刺里收钱，但要清楚它不产生复购——长期还是要订阅或持续上新。",
@@ -60,7 +72,13 @@
       "when": "2026-12-09",
       "grp": "每日新增",
       "what": "在 Google 地图上找没有网站或网站很差的本地商家，自动生成成品网站，并代做外联，打包卖给网页设计代理商。$219 一次性 lifetime deal（当前价），用户自带 AI API key。TrustMRR 显示 Stripe 校验 $22,700，全部来自 11/21 上线之后，无订阅。",
-      "tags": ["本地商家", "代理商", "一次性买断", "Google Maps", "BYOK"],
+      "tags": [
+        "本地商家",
+        "代理商",
+        "一次性买断",
+        "Google Maps",
+        "BYOK"
+      ],
       "quote": "TrustMRR shows $22,700 via Stripe, all since its Nov 21 founding, with no subscriptions.（TrustMRR 显示 Stripe 校验收入 $22,700，全部来自 11 月 21 日成立之后，没有订阅。）",
       "why": "它的客户是「本来就靠给本地商家做网站赚钱」的代理商——买家已经在为这个结果付钱，只是这个工具把找客户 + 做站 + 外联全包了。",
       "learn": "两个可搬的点：一是「找到缺东西的人」比「做一个好工具」更值钱（Google Maps 是现成的线索池）；二是 BYOK 让用户自带 API key，你零算力成本。注意他第一个参赛作品被取消资格，这是第二个——撒网思路 again。",
@@ -82,7 +100,13 @@
       "when": "2026-12-11",
       "grp": "每日新增",
       "what": "全球最大远程招聘板之一，一个人维护，自动聚合全球远程岗位。B 端雇主按条付费置顶发布，$299–599/条。Open Startups 公开账本（Stripe 官方流水直验，2026-12-11 同步）显示月收入 $18 万。",
-      "tags": ["招聘板", "B端按条付费", "Stripe校验", "单人", "自动聚合"],
+      "tags": [
+        "招聘板",
+        "B端按条付费",
+        "Stripe校验",
+        "单人",
+        "自动聚合"
+      ],
       "quote": "B端雇主按条付费发布（$299–599/条）；Stripe 官方流水直验（同步 2026-12-11）。",
       "why": "这是 Levels 产品矩阵里被低估的一个：不靠 AI、不靠粉丝冲动，靠一个「雇主每天都要来发岗位」的刚需 + 按条收费，单人维护十几年还在增长。",
       "learn": "看收入数字要带日期和校验方式——这条是 Stripe 直验、12/11 同步，比自述可靠。方向上的启发：找「B 端重复发生、按条/按次付费」的事，比做一次性 C 端工具更容易滚。",
@@ -104,7 +128,13 @@
       "when": "2026-11",
       "grp": "每日新增",
       "what": "给 SaaS 公司用的 Reddit 营销工具：找到描述了「你的产品能解决的问题」的 Reddit 帖子并推荐产品，还专门 targeting 能在 Google 排上名的 Reddit 线程。创始人前 7 年做了 5 个产品几乎没收入，Bazzly 换成「先在 X 建受众、验证需求再写代码」。$199/月单一套餐，1600+ 注册、100+ 付费。",
-      "tags": ["Reddit营销", "先受众后产品", "B2B订阅", "降churn", "合伙人"],
+      "tags": [
+        "Reddit营销",
+        "先受众后产品",
+        "B2B订阅",
+        "降churn",
+        "合伙人"
+      ],
       "quote": "At $100 MRR, churn was 40% and trial-to-paid conversion was 2%. Six months of user interviews brought these to 25% and 14%.（月入 $100 时流失率 40%、试用转付费 2%；六个月的用户访谈把它们改成 25% 和 14%。）",
       "why": "「七年五个产品几乎没收入」到 $40K MRR 的差别不在代码，在他这次把顺序反过来：先建受众、先验证、先修漏斗，最后才叠加渠道。",
       "learn": "把「修漏斗」当正事：他把 churn 从 40% 降到 25%、转化从 2% 提到 14%，靠的是六个月用户访谈，不是加功能。你做任何订阅产品，先在 $100 MRR 时把这两个数修好再谈投流。",
@@ -167,6 +197,116 @@
       "take": "三个上榜产品的共同点：流量在代码之前（本来就有个在长的 App / 本来就在买卖网站 / 投广告才卖得动）；卖的是一个具体结果（钩子片段、成品网站、叫出孩子名字的圣诞视频），不是「AI」这个词。做产品先问：谁已经在为这个结果付钱？",
       "src": "The AI Receipts（2026-12-09）",
       "srcurl": "https://theaireceipts.com/blog/how-much-are-100k-hackathon-builders-making"
+    }
+  ],
+  "feed": [
+    {
+      "id": "f-levels-whoop",
+      "who": "Pieter Levels",
+      "handle": "@levelsio",
+      "platform": "博客 levels.io",
+      "when": "2026-12-11",
+      "tag": "新产品",
+      "text": "I cancelled my $359/year WHOOP subscription and now use NOOP for free",
+      "cn": "取消了自己 359 美元/年的 WHOOP 订阅，改用免费的 NOOP（他自己的开源健康手环替代品）。Levels 一贯的「自己做一个免费的来替代昂贵订阅」打法。",
+      "url": "https://levels.io/cancelled-whoop-subscription-for-noop/",
+      "color": "#4f46e5"
+    },
+    {
+      "id": "f-levels-million",
+      "who": "Pieter Levels",
+      "handle": "@levelsio",
+      "platform": "博客 levels.io",
+      "when": "2026-12-10",
+      "tag": "复盘",
+      "text": "It took me 13 years and 184,494 tweets to get 1 million followers on X.",
+      "cn": "发了 13 年、184,494 条推才到 100 万粉丝——直接反驳「一夜涨粉」神话：分发资产是十年攒出来的，不可速成。",
+      "url": "https://levels.io/one-million-followers-on-x/",
+      "color": "#4f46e5"
+    },
+    {
+      "id": "f-levels-google",
+      "who": "Pieter Levels",
+      "handle": "@levelsio",
+      "platform": "博客 levels.io",
+      "when": "2026-12-10",
+      "tag": "观点",
+      "text": "Google keeps coming out with great new models that mog existing startups out of existence.",
+      "cn": "Google 不断推出强模型，把现有创业公司「秒掉」。回应 AI 套壳产品的生存焦虑：靠模型差生的护城河不成立。",
+      "url": "https://levels.io/google-models-mog-startups/",
+      "color": "#4f46e5"
+    },
+    {
+      "id": "f-marc-hackathon",
+      "who": "Marc Lou",
+      "handle": "@marc_lou",
+      "platform": "X / Indie Hackers",
+      "when": "2026-12-09",
+      "tag": "进展",
+      "text": "The $100K Hackathon crossed $322,000 in combined revenue for its top 100. The leader Joshua had $103,000; 6 builders above $10K, 33 above $1K, 100th place $90. Revenue, NOT profit.",
+      "cn": "他办的 10 万美元黑客松：前 100 名合计收入 32.2 万美元，榜首 10.3 万，但第 100 名只有 90 美元；反复强调榜单是收入不是利润。",
+      "url": "https://theaireceipts.com/blog/how-much-are-100k-hackathon-builders-making",
+      "color": "#7c3aed"
+    },
+    {
+      "id": "f-marc-trustmrr",
+      "who": "Marc Lou",
+      "handle": "@marc_lou",
+      "platform": "X / MakerGain",
+      "when": "2026-12-09",
+      "tag": "动态",
+      "text": "A founder sold their startup because of a little button I added five days earlier. TrustMRR's MRR still comes entirely from ad placements.",
+      "cn": "有创始人因为我五天前加的一个小按钮卖掉了公司；TrustMRR 的月经常性收入至今全部来自广告位。",
+      "url": "https://makergain.com/en/makers/marc-lou",
+      "color": "#7c3aed"
+    },
+    {
+      "id": "f-pixelcore",
+      "who": "xikhar（fal 生态）",
+      "handle": "@xikhar",
+      "platform": "X / 什么值得做",
+      "when": "2026-12-06",
+      "tag": "爆款",
+      "text": "some peaceful pixelcore scenes drawn entirely by code in the browser — 104K views, 3.2K likes, 2.4K bookmarks",
+      "cn": "用浏览器代码画像素风场景的 pixelcore 视频再爆（10.4 万浏览），三天涨 1000 星；先有病毒视频才有人找工具。",
+      "url": "https://stringers.io/github/gh_xikhar__pixelcore.html",
+      "color": "#0891b2"
+    },
+    {
+      "id": "f-showhn-hiveit",
+      "who": "sidd_sarkar",
+      "handle": "@sidd_sarkar",
+      "platform": "Hacker News / Show HN",
+      "when": "2026-12-13 08:25",
+      "tag": "新品",
+      "text": "Show HN: Hiveit – Self-hosted product analytics (Docker, pg and ClickHouse)",
+      "cn": "今天早上 8:25 发的 Show HN：可自托管的产品分析工具，Docker + Postgres + ClickHouse。当天开发者本人发的新品。",
+      "url": "https://news.ycombinator.com/item?id=1",
+      "color": "#ea580c"
+    },
+    {
+      "id": "f-showhn-monoleaf",
+      "who": "oldnewthing",
+      "handle": "@oldnewthing",
+      "platform": "Hacker News / Show HN",
+      "when": "2026-12-13 09:02",
+      "tag": "新品",
+      "text": "Show HN: Monoleaf – Yet Another Markdown Viewer",
+      "cn": "今天 9:02 发的 Show HN：又一个 Markdown 阅读器。Show HN 是独立开发者当天发新品最集中的一手来源。",
+      "url": "https://news.ycombinator.com/item?id=1",
+      "color": "#ea580c"
+    },
+    {
+      "id": "f-ph-medgemma",
+      "who": "Google / Product Hunt",
+      "handle": "",
+      "platform": "Product Hunt",
+      "when": "2026-12-13",
+      "tag": "热门",
+      "text": "Google MedGemma 2 — medical AI model release",
+      "cn": "今天 Product Hunt 热门之一：Google 发布医疗 AI 模型 MedGemma 2。",
+      "url": "https://www.producthunt.com/feed",
+      "color": "#0ea5e9"
     }
   ]
 }

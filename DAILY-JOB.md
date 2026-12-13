@@ -4,10 +4,19 @@
 线上地址：https://mjphd66-alt.github.io/indie-radar/
 GitHub 仓库：`mjphd66-alt/indie-radar`，main 分支，`gh` 已登录且有权限。
 
-## 目标
-每天抓取独立开发者（X / Indie Hackers / Hacker News / Product Hunt / 个人博客）的新内容，
-提炼成「观点卡」和「项目动态」两类，增量写入数据文件，push 到 GitHub，线上自动同步。
-**用户只登录网址就能看到当天更新。**
+## 目标（最重要：一手动态流优先）
+用户第一诉求：一打开网站，第一眼就看到「关注的独立开发者今天在 X / 博客 / 社区发了什么」的**一手动态流**。
+- **最高优先级：`feed-data.js`（一手动态流）**——谁、在哪个平台、什么时间、发了什么原文、可点开的原帖链接。每天必须尽力新增 3-8 条真正的新动态，按 when 时间倒序展示在首屏。
+- 次要：`daily-data.js`（项目动态拆解）、`quotes-data.js`（观点卡），作为下钻内容，有真材料就加，没有可少加。
+
+**当前网络约束（实测 2026-12-13）：** X.com、Nitter、Bluesky API、Mastodon、Indie Hackers RSS、Reddit JSON、Google News RSS、rsshub 全部连不通。稳定可用的是：HN Algolia API、Product Hunt feed、开发者个人博客（如 levels.io）、以及 WebSearch。抓取一律走这些。
+
+## 一手动态流的可行抓法（feed-data.js）
+1. `python fetch_candidates.py` → Hacker News 的 Show HN（作者本人当天发的新品，带精确时间/作者/objectID）和 Product Hunt 当日热门。Show HN 的 url 用 `https://news.ycombinator.com/item?id=<objectID>`。
+2. 开发者本人博客：levels.io 可访问，抓首页文章列表 + 文章页 `datePublished`。最近文章是 Levels 的一手发布。
+3. WebSearch 搜关注的人近 1-2 天动态，如 `"Pieter Levels" OR "Marc Lou" indie hacker`（freshness=d2）、`独立开发者 上线 收入 复盘`。可用镜像源：GeekNotes 每日科技推文、Doomers.ai launch 追踪、什么值得做(stringers.io)、theaireceipts、MakerGain——它们会引用 X 原帖原文和日期。
+4. 每条必须有 `url`（原帖/原文可点开）、`when`（尽量精确到日期）、`text`（原文，保留英文原话）、`cn`（中文提要）、`platform`、`who`、`tag`。
+5. 抓不到真动态就如实跳过，绝不编造、不拿旧闻冒充今天。
 
 ## 每次运行步骤
 
@@ -26,7 +35,8 @@ python fetch_candidates.py > candidates.json
 **当天没有真正的新内容就如实跳过，绝不编造、绝不用旧闻凑数。**
 
 ### 3. 提炼成 today.json
-格式见仓库里的 `today.json`（作模板）。两条数组：
+格式见仓库里的 `today.json`（作模板）。三条数组（feed 优先）：
+- `feed`（一手动态流，最重要）：`id, who, handle, platform, when, text(原文), cn(中文提要), url, color, tag`
 - `quotes`（观点卡）：`id, who, initials, color, topic, quote(原文), take(我的解读), src, srcurl`
 - `daily`（项目动态）：`id, name, initials, color, maker, handle, xurl, url, revenue, revSub, evidence, when, grp="每日新增", what, tags, quote, why, learn, src, srcurl`
 
@@ -45,7 +55,7 @@ python daily_update.py --in today.json
 
 ### 5. 校验
 ```bash
-node -e "global.window={};['quotes-data.js','daily-data.js'].forEach(f=>require('./'+f));console.log('OK',window.QUOTES.length,window.DAILY.length)"
+node -e "global.window={};['quotes-data.js','daily-data.js','feed-data.js'].forEach(f=>require('./'+f));console.log('OK',window.QUOTES.length,window.DAILY.length,window.FEED.length)"
 ```
 
 ### 6. 提交并推送（这一步让线上同步）
