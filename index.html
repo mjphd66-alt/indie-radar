@@ -731,6 +731,7 @@
 <script src="domains-data.js"></script>
 <script src="rankings-data.js"></script>
 <script src="ideas-data.js"></script>
+<script src="quotes-data.js"></script>
 <script src="masters-data.js"></script>
 <script>
 /* ================= 近期真实项目（灵感流） ================= */
@@ -1009,81 +1010,8 @@ const MORE = [
   }
 ];
 
-/* ================= 开发者观点卡 ================= */
-const QUOTES = [
-  {
-    id:"q-ship", who:"Pieter Levels", initials:"PL", color:"#4f46e5", topic:"行动",
-    quote:"快速发布，快速验证。代码只是发布的手段，不是目的。",
-    take:"别把时间花在打磨完美代码上。先做出来给人看、给人用，用反馈决定下一步。",
-    src:"Lex Fridman 播客", srcurl:"https://juejin.cn/post/7650396420198678568"
-  },
-  {
-    id:"q-5050", who:"Jon Yongfook（Bannerbear 月入 $4.8 万）", initials:"JY", color:"#0284c7", topic:"时间分配",
-    quote:"Almost from the beginning I have employed a 50:50 split between coding and marketing for my SaaS product.",
-    take:"写代码和做营销各占一半，一周写一周推，两周一个循环。技术好不等于有人知道你的产品。",
-    src:"Bannerbear 作者博客 / 稀土掘金整理", srcurl:"https://juejin.cn/post/7650396420198678568"
-  },
-  {
-    id:"q-ads", who:"Tony Dinh（TypingMind 年入 $1M+）", initials:"TD", color:"#7c3aed", topic:"获客",
-    quote:"I tried to run paid ads and sponsorships, but the results were terrible, so I stopped.",
-    take:"他没花钱买流量，增长几乎全来自 Reddit 口碑和 X 日常发帖；现在每天工作 4 小时，还把发推算作工作。",
-    src:"Tony Dinh Substack / 稀土掘金整理", srcurl:"https://juejin.cn/post/7650396420198678568"
-  },
-  {
-    id:"q-painkiller", who:"Marc Lou", initials:"ML", color:"#e11d48", topic:"选题",
-    quote:"Focus on painkillers, not vitamins.",
-    take:"做止痛药，不做维生素——优先解决用户迫切、愿意马上掏钱的问题，而不是「有也不错」的功能。",
-    src:"《My solopreneur story》/ Mingnify 整理", srcurl:"https://mingnify.com/zh/blog/p/marc-lou-indie-hacker/"
-  },
-  {
-    id:"q-shipfast", who:"Marc Lou", initials:"ML", color:"#e11d48", topic:"行动",
-    quote:"Start, then think. Don't fall in love with your code.",
-    take:"先做再想，哪怕想法看起来很蠢也要快速落地；别迷恋自己的代码，市场不认就换。",
-    src:"Mingnify 整理 Marc Lou 经验", srcurl:"https://mingnify.com/zh/blog/p/marc-lou-indie-hacker/"
-  },
-  {
-    id:"q-models", who:"Marc Lou", initials:"ML", color:"#e11d48", topic:"心态",
-    quote:"Find your models.",
-    take:"创业初期孤独、没反馈时容易迷茫。先找到你的榜样（Marc 的是 Pieter Levels 和 Danny Postma），照着方向走能坚持下去。",
-    src:"Mingnify 整理 Marc Lou 经验", srcurl:"https://mingnify.com/zh/blog/p/marc-lou-indie-hacker/"
-  },
-  {
-    id:"q-evidence", who:"公开构建方法（SoloBiz 提炼）", initials:"BIP", color:"#0f9d6e", topic:"公开构建",
-    quote:"如果没有截图、没有数字、没有演示，那不是公开构建，那是公开说话。",
-    take:"贴证据不贴公告。可核实的收入截图、演示、修 bug 过程，才是陌生人愿意相信并转化成的东西。",
-    src:"SoloBiz《公开开发》", srcurl:"https://solobiz.cc/zh/stories/build-in-public-method"
-  },
-  {
-    id:"q-badmonth", who:"Marc Lou 2026-10 复盘", initials:"ML", color:"#e11d48", topic:"公开构建",
-    quote:"R.I.P. ShipFast and CodeFast（ShipFast 从月入 12.6 万美元跌到 2,000 美元）",
-    take:"坏月份照贴，再贴你打算怎么办。只分享胜利那是广告；分享整盘生意，你才有品牌。观众跟的是创始人，不是产品。",
-    src:"SoloBiz《公开开发》", srcurl:"https://solobiz.cc/zh/stories/build-in-public-method"
-  },
-  {
-    id:"q-audience", who:"Launch Playbook 研究（aimarketinglift）", initials:"LP", color:"#d97706", topic:"获客",
-    quote:"先有受众，再发产品。成功的独立产品不是产品足够好突然火了，而是发布前已经有一群人在等。",
-    take:"不过别被「17 天百万 ARR」误导——Levels 在 PhotoAI 前做了近十年、几十个产品。可复制的是持续发布和提前积累。",
-    src:"AI Marketing Lift 发布打法", srcurl:"https://aimarketinglift.com/blog/indie-developer-launch-playbook"
-  },
-  {
-    id:"q-community", who:"387 个产品发布研究", initials:"387", color:"#0891b2", topic:"获客",
-    quote:"Indie Hackers 深度参与帖转化率 23.1%，Product Hunt 只有 3.1%。",
-    take:"用户更信一段真实旅程，而不是精致的宣传海报。先花 2-4 周在社区回答问题、帮助别人，再发自己的故事。",
-    src:"AI Marketing Lift 引用研究", srcurl:"https://aimarketinglift.com/blog/indie-developer-launch-playbook"
-  },
-  {
-    id:"q-trap", who:"Launch Playbook 研究", initials:"LP", color:"#d97706", topic:"公开构建",
-    quote:"Build in Public 最容易吸引来的，往往是其他开发者。",
-    take:"先问一句：我正在吸引的人，是不是未来会买我产品的人？如果你卖给律师或电商卖家，开发者粉丝可能不会变成收入。",
-    src:"AI Marketing Lift 发布打法", srcurl:"https://aimarketinglift.com/blog/indie-developer-launch-playbook"
-  },
-  {
-    id:"q-content", who:"一人公司内容指南", initials:"OC", color:"#6366f1", topic:"公开构建",
-    quote:"一篇深度博客 → 拆成 5-10 条推文 → newsletter 一个板块 → 5 分钟视频 → Reddit/IH 帖 → 中文版发即刻/V2EX。",
-    take:"内容为王但要复用。一次创作在多个渠道流转，才能让一个人也维持持续曝光。",
-    src:"One Person Company 完全指南", srcurl:"https://www.onepersoncompany.one/tutorials/building-in-public"
-  }
-];
+/* ================= 开发者观点卡（数据见 quotes-data.js） ================= */
+const QUOTES = window.QUOTES || [];
 
 /* ================= 真实案例数据 ================= */
 const CASES = [

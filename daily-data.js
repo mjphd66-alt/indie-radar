@@ -8,6 +8,146 @@
 window.DAILY_DATE = "2026-12-13";
 window.DAILY = [
   {
+    "id": "d-hackathon100k",
+    "name": "Marc Lou $100K 黑客松榜单",
+    "initials": "HK",
+    "color": "linear-gradient(135deg,#f59e0b,#b45309)",
+    "maker": "Marc Lou × Jack Friks（Ship or Die）· Higgsfield 出奖金",
+    "handle": "@marc_lou",
+    "xurl": "https://x.com/marc_lou",
+    "url": "",
+    "revenue": "榜首 $103,000 · 前100合计 $322,000",
+    "revSub": "7500 人参赛 · 12/16 结束 · 按利润排名",
+    "evidence": "A",
+    "when": "2026-12-09",
+    "grp": "每日新增",
+    "what": "30 天做新产品、按收入榜排名的黑客松。12/9 榜单：榜首 Joshua $103K、第 2 Ernesto $36.2K（VolumeReel）、第 3 Jacky Chou $22.7K（webdesign.so）。但 7500 人里只有 33 个过 $1000、6 个过 $1 万，第 100 名仅 $90——98.7% 参赛者没赚到钱。奖金按「收入退款拒付费和广告费」后的利润发，第一名 $45,000。",
+    "tags": [
+      "黑客松",
+      "AI产品",
+      "一次性付费",
+      "收入分布",
+      "幸存者偏差"
+    ],
+    "quote": "Top 10 hold 76.3% of the top 100's revenue, and the leader alone 32.1%. 100th place had $90. The board ranks revenue, NOT profit.（前 10 名占了前 100 总收入的 76.3%，榜首一人占 32.1%，第 100 名只有 $90。榜单排的是收入，不是利润。）",
+    "why": "这是「AI 一个月能不能赚钱」最诚实的答案：能，但只有 0.4% 的人过 $1000。榜单把幸存者偏差摆到台面上——你看到的爆款是从 7500 个里筛出来的 1 个。",
+    "learn": "别拿榜首当预期。真正值得抄的是前三名的共同点：流量先行（卖 reaction 的本来就有 App、卖网站的本来就在买网站、圣诞老人视频靠投 Meta 广告才卖动）、卖的是「一个具体结果」而不是「AI」、都用一次性付费。注意一次性付费不重复，想滚雪球还得看订阅制。",
+    "src": "The AI Receipts（TrustMRR/Stripe 数据，2026-12-09）",
+    "srcurl": "https://theaireceipts.com/blog/how-much-are-100k-hackathon-builders-making"
+  },
+  {
+    "id": "d-volumereel",
+    "name": "VolumeReel",
+    "initials": "VR",
+    "color": "linear-gradient(135deg,#8b5cf6,#6d28d9)",
+    "maker": "Ernesto Lopez（Prayer Lock 联创）· 7.2 万 X 粉丝",
+    "handle": "",
+    "xurl": "",
+    "url": "https://volumereel.com",
+    "revenue": "首 7 小时 $10,400",
+    "revSub": "黑客松第 2 名 · 累计 $36,200",
+    "evidence": "B",
+    "when": "2026-12-01",
+    "grp": "每日新增",
+    "what": "卖 AI 重制的「reaction 反应镜头」素材库（约 2500 条，真人爆火视频的 AI 翻拍），App 营销人买去当视频开头第一秒的钩子。$49 起阶梯涨价到 $497，一次性买断。创始人自述：给 reaction 视频创作者每月 $900 分成，把另一个产品 Prayer Lock 做到了月入 $25,000。",
+    "tags": [
+      "AI素材",
+      "一次性买断",
+      "阶梯定价",
+      "联盟分成",
+      "短视频钩子"
+    ],
+    "quote": "paying creators $900 a month each for reaction videos took his app Prayer Lock to its first $25K a month. It made $3,200 in its first hour.（给创作者每人每月 $900 做 reaction 视频，把 Prayer Lock 带到了第一个月入 $2.5 万；新产品第一小时卖了 $3200。）",
+    "why": "它卖的不是「AI 工具」，是一个明确的成品——视频第一秒的钩子。买家用它已经花过钱（投广告的 App 工作室），这是关键。",
+    "learn": "抄这个定位：别做「AI 视频生成器」这种大类目，做一个「谁已经在为这个结果掏钱」的窄口。用一次性 + 阶梯涨价在 30 天冲刺里收钱，但要清楚它不产生复购——长期还是要订阅或持续上新。",
+    "src": "Indie Hackers / The AI Receipts（2026-12）",
+    "srcurl": "https://theaireceipts.com/blog/how-much-are-100k-hackathon-builders-making"
+  },
+  {
+    "id": "d-webdesignso",
+    "name": "webdesign.so",
+    "initials": "WD",
+    "color": "linear-gradient(135deg,#0ea5e9,#0369a1)",
+    "maker": "Jacky Chou",
+    "handle": "",
+    "xurl": "",
+    "url": "https://webdesign.so",
+    "revenue": "$22,700 MRR · Stripe 校验",
+    "revSub": "黑客松第 3 · 11/21 上线全部为新增",
+    "evidence": "A",
+    "when": "2026-12-09",
+    "grp": "每日新增",
+    "what": "在 Google 地图上找没有网站或网站很差的本地商家，自动生成成品网站，并代做外联，打包卖给网页设计代理商。$219 一次性 lifetime deal（当前价），用户自带 AI API key。TrustMRR 显示 Stripe 校验 $22,700，全部来自 11/21 上线之后，无订阅。",
+    "tags": [
+      "本地商家",
+      "代理商",
+      "一次性买断",
+      "Google Maps",
+      "BYOK"
+    ],
+    "quote": "TrustMRR shows $22,700 via Stripe, all since its Nov 21 founding, with no subscriptions.（TrustMRR 显示 Stripe 校验收入 $22,700，全部来自 11 月 21 日成立之后，没有订阅。）",
+    "why": "它的客户是「本来就靠给本地商家做网站赚钱」的代理商——买家已经在为这个结果付钱，只是这个工具把找客户 + 做站 + 外联全包了。",
+    "learn": "两个可搬的点：一是「找到缺东西的人」比「做一个好工具」更值钱（Google Maps 是现成的线索池）；二是 BYOK 让用户自带 API key，你零算力成本。注意他第一个参赛作品被取消资格，这是第二个——撒网思路 again。",
+    "src": "TrustMRR（Stripe 校验，2026-12-09 同步）",
+    "srcurl": "https://theaireceipts.com/blog/how-much-are-100k-hackathon-builders-making"
+  },
+  {
+    "id": "d-remoteok",
+    "name": "Remote OK（最新账本）",
+    "initials": "RO",
+    "color": "linear-gradient(135deg,#10b981,#047857)",
+    "maker": "Pieter Levels · 单人维护",
+    "handle": "@levelsio",
+    "xurl": "https://x.com/levelsio",
+    "url": "https://remoteok.com",
+    "revenue": "$180,000 / 月",
+    "revSub": "ARR ~$2.16M · Stripe 流水校验",
+    "evidence": "A",
+    "when": "2026-12-11",
+    "grp": "每日新增",
+    "what": "全球最大远程招聘板之一，一个人维护，自动聚合全球远程岗位。B 端雇主按条付费置顶发布，$299–599/条。Open Startups 公开账本（Stripe 官方流水直验，2026-12-11 同步）显示月收入 $18 万。",
+    "tags": [
+      "招聘板",
+      "B端按条付费",
+      "Stripe校验",
+      "单人",
+      "自动聚合"
+    ],
+    "quote": "B端雇主按条付费发布（$299–599/条）；Stripe 官方流水直验（同步 2026-12-11）。",
+    "why": "这是 Levels 产品矩阵里被低估的一个：不靠 AI、不靠粉丝冲动，靠一个「雇主每天都要来发岗位」的刚需 + 按条收费，单人维护十几年还在增长。",
+    "learn": "看收入数字要带日期和校验方式——这条是 Stripe 直验、12/11 同步，比自述可靠。方向上的启发：找「B 端重复发生、按条/按次付费」的事，比做一次性 C 端工具更容易滚。",
+    "src": "Open Startups 公开账本 / neewp 整理（Stripe 校验，2026-12-11）",
+    "srcurl": "https://www.neewp.com/zh/product/openstartup-remote-ok"
+  },
+  {
+    "id": "d-bazzly",
+    "name": "Bazzly",
+    "initials": "BZ",
+    "color": "linear-gradient(135deg,#6366f1,#4338ca)",
+    "maker": "Filip Panoski × Tibo（50% 合伙）",
+    "handle": "",
+    "xurl": "",
+    "url": "",
+    "revenue": "$15K → $40K+ MRR",
+    "revSub": "约三周从 $15K 涨到 $40K · 100+ 付费",
+    "evidence": "A",
+    "when": "2026-11",
+    "grp": "每日新增",
+    "what": "给 SaaS 公司用的 Reddit 营销工具：找到描述了「你的产品能解决的问题」的 Reddit 帖子并推荐产品，还专门 targeting 能在 Google 排上名的 Reddit 线程。创始人前 7 年做了 5 个产品几乎没收入，Bazzly 换成「先在 X 建受众、验证需求再写代码」。$199/月单一套餐，1600+ 注册、100+ 付费。",
+    "tags": [
+      "Reddit营销",
+      "先受众后产品",
+      "B2B订阅",
+      "降churn",
+      "合伙人"
+    ],
+    "quote": "At $100 MRR, churn was 40% and trial-to-paid conversion was 2%. Six months of user interviews brought these to 25% and 14%.（月入 $100 时流失率 40%、试用转付费 2%；六个月的用户访谈把它们改成 25% 和 14%。）",
+    "why": "「七年五个产品几乎没收入」到 $40K MRR 的差别不在代码，在他这次把顺序反过来：先建受众、先验证、先修漏斗，最后才叠加渠道。",
+    "learn": "把「修漏斗」当正事：他把 churn 从 40% 降到 25%、转化从 2% 提到 14%，靠的是六个月用户访谈，不是加功能。你做任何订阅产品，先在 $100 MRR 时把这两个数修好再谈投流。",
+    "src": "Starter Story 访谈 / Product Watch（2026-11）",
+    "srcurl": "https://productwatch.io/blogs/how-bazzly-reached-15k-mrr-a-saas-growth-strategy-built-on-reddit-customer-feedback-and-distribution"
+  },
+  {
     id:"d-sober", name:"Sober Tracker", initials:"ST", color:"linear-gradient(135deg,#0891b2,#0e7490)",
     maker:"Ivan Terekhin（第比利斯）· 一人", handle:"", xurl:"", url:"",
     revenue:"$5,010 / 30天", revSub:"789 订阅 · 72% 来自 Android", evidence:"A", when:"2026-11-02", grp:"每日新增",
@@ -150,4 +290,5 @@ window.DAILY = [
     learn:"所以抄形态之前先抄获客：先问自己「我能持续拿到这类流量吗」。你没有达人网络，就选那些用户会主动去 App Store 搜的词（症状、身体指标），避开靠情绪冲动的词（失恋、戒色、减肥针）。",
     src:"什么值得做 067 期（TrustMRR 曲线）", srcurl:"https://stringers.io/demo/article/067.html"
   }
-];
+]
+;
