@@ -73,5 +73,37 @@ window.LINKS = [
   /* ---------- 发布与增长 ---------- */
   {id:"l-betalist",cat:"发布增长",name:"BetaList",url:"https://betalist.com/",icon:"🧪",desc:"早期产品曝光目录",by:"本站补充",color:"#0891b2"},
   {id:"l-saashub",cat:"发布增长",name:"SaaSHub",url:"https://www.saashub.com/",icon:"🧰",desc:"SaaS 产品目录和对比页",by:"本站补充",color:"#0891b2"},
-  {id:"l-indiehackers-tools",cat:"发布增长",name:"Open Startup List",url:"https://openstartup.dev/",icon:"💹",desc:"公开收入的创业公司列表，看真实增长曲线",by:"本站补充",color:"#0891b2"}
+  {id:"l-indiehackers-tools",cat:"发布增长",name:"Open Startup List",url:"https://openstartup.dev/",icon:"💹",desc:"公开收入的创业公司列表，看真实增长曲线",by:"本站补充",color:"#0891b2"},
+
+  /* ---------- 海外社交 / 内容 ---------- */
+  {id:"l-yt",cat:"海外社交",name:"YouTube",url:"https://www.youtube.com/",icon:"▶️",desc:"全球最大视频平台，教程 / 演示 / 找灵感",by:"国外常用",color:"#ff0000"},
+  {id:"l-x",cat:"海外社交",name:"X (Twitter)",url:"https://x.com/",icon:"𝕏",desc:"独立开发者动态第一现场，关注 levelsio、Marc Lou 都在这",by:"国外常用",color:"#111827"},
+  {id:"l-ig",cat:"海外社交",name:"Instagram",url:"https://www.instagram.com/",icon:"📷",desc:"图片 / 短视频社交，产品展示和引流",by:"国外常用",color:"#e1306c"},
+  {id:"l-fb",cat:"海外社交",name:"Facebook",url:"https://www.facebook.com/",icon:"👥",desc:"全球综合社交，社群运营",by:"国外常用",color:"#1877f2"},
+  {id:"l-tiktok",cat:"海外社交",name:"TikTok",url:"https://www.tiktok.com/",icon:"🎵",desc:"短视频平台，产品病毒式传播",by:"国外常用",color:"#000000"},
+  {id:"l-linkedin",cat:"海外社交",name:"LinkedIn",url:"https://www.linkedin.com/",icon:"💼",desc:"职场社交，B2B / 个人品牌",by:"国外常用",color:"#0a66c2"},
+  {id:"l-threads",cat:"海外社交",name:"Threads",url:"https://www.threads.net/",icon:"🧵",desc:"Meta 出的类推特社区",by:"国外常用",color:"#111827"},
+  {id:"l-medium",cat:"海外社交",name:"Medium",url:"https://medium.com/",icon:"✍️",desc:"英文长文写作平台，技术 / 创业文章",by:"国外常用",color:"#111827"},
+  {id:"l-substack",cat:"海外社交",name:"Substack",url:"https://substack.com/",icon:"📰",desc:"独立 newsletter 平台，_indie 圈大量创作者在这",by:"国外常用",color:"#ff6719"},
+  {id:"l-pinterest",cat:"海外社交",name:"Pinterest",url:"https://www.pinterest.com/",icon:"📌",desc:"图片收藏，设计 / 选品灵感",by:"国外常用",color:"#e60023"},
+  {id:"l-discord",cat:"海外社交",name:"Discord",url:"https://discord.com/",icon:"🎧",desc:"社群聊天，很多开发者社区在这",by:"国外常用",color:"#5865f2"},
+  {id:"l-telegram",cat:"海外社交",name:"Telegram",url:"https://web.telegram.org/",icon:"✈️",desc:"即时通讯，订阅频道看资讯",by:"国外常用",color:"#26a5e4"},
+
+  /* ---------- 搜索 / 效率 ---------- */
+  {id:"l-google",cat:"搜索效率",name:"Google",url:"https://www.google.com/",icon:"🔍",desc:"全球主搜索引擎",by:"国外常用",color:"#4285f4"},
+  {id:"l-gmail",cat:"搜索效率",name:"Gmail",url:"https://mail.google.com/",icon:"📧",desc:"谷歌邮箱",by:"国外常用",color:"#ea4335"},
+  {id:"l-gdrive",cat:"搜索效率",name:"Google Drive",url:"https://drive.google.com/",icon:"📁",desc:"谷歌云盘",by:"国外常用",color:"#34a853"},
+  {id:"l-gtranslate",cat:"搜索效率",name:"Google 翻译",url:"https://translate.google.com/",icon:"🌐",desc:"看外文资料 / 页面翻译",by:"国外常用",color:"#4285f4"},
+  {id:"l-gmaps",cat:"搜索效率",name:"Google Maps",url:"https://www.google.com/maps",icon:"🗺️",desc:"地图，做本地 / 出海工具会用到",by:"国外常用",color:"#34a853"},
+  {id:"l-gscholar",cat:"搜索效率",name:"Google 学术",url:"https://scholar.google.com/",icon:"🎓",desc:"论文检索，做健康 / 科学类工具查资料",by:"国外常用",color:"#4285f4"},
+  {id:"l-wiki",cat:"搜索效率",name:"Wikipedia",url:"https://www.wikipedia.org/",icon:"📚",desc:"百科，快速查背景知识",by:"国外常用",color:"#6b7280"},
+  {id:"l-notion",cat:"搜索效率",name:"Notion",url:"https://www.notion.so/",icon:"📝",desc:"笔记 / 知识库 / 文档协作",by:"国外常用",color:"#111827"},
+
+  /* ---------- AI 助手 ---------- */
+  {id:"l-chatgpt",cat:"AI助手",name:"ChatGPT",url:"https://chatgpt.com/",icon:"🌀",desc:"OpenAI 对话助手，最常用",by:"国外常用",color:"#10a37f"},
+  {id:"l-gemini",cat:"AI助手",name:"Gemini",url:"https://gemini.google.com/",icon:"♊",desc:"Google 的 AI 助手",by:"国外常用",color:"#4285f4"},
+  {id:"l-perplexity",cat:"AI助手",name:"Perplexity",url:"https://www.perplexity.ai/",icon:"🔎",desc:"带出处的 AI 搜索，查资料神器",by:"国外常用",color:"#20808d"},
+  {id:"l-grok",cat:"AI助手",name:"Grok",url:"https://grok.com/",icon:"⚡",desc:"xAI 的助手，接 X 实时信息",by:"国外常用",color:"#111827"},
+  {id:"l-deepseek",cat:"AI助手",name:"DeepSeek",url:"https://chat.deepseek.com/",icon:"🐋",desc:"国产开源模型，编程 / 推理强",by:"国外常用",color:"#4d6bfe"},
+  {id:"l-mscopilot",cat:"AI助手",name:"Microsoft Copilot",url:"https://copilot.microsoft.com/",icon:"🤝",desc:"微软 AI 助手，Edge / Office 集成",by:"国外常用",color:"#0f6cbd"}
 ];

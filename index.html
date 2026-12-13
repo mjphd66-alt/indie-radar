@@ -349,6 +349,7 @@
   .link-card .lk-by{font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:20px;white-space:nowrap}
   .link-card .lk-by.lxp{background:#eef0ff;color:#4f46e5}
   .link-card .lk-by.site{background:#e8f7f1;color:#0f9d6e}
+  .link-card .lk-by.global{background:#e9f5fc;color:#0284c7}
   .link-card .lk-desc{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:3px}
   .link-card .lk-go{position:absolute;top:12px;right:12px;color:var(--faint);font-size:14px;opacity:0;transition:.15s}
   .link-card:hover .lk-go{opacity:1;color:var(--primary)}
@@ -2046,7 +2047,7 @@ function renderLinks(){
   const list=linkCat==="全部"?LINKS:LINKS.filter(l=>l.cat===linkCat);
   const grouped={};
   list.forEach(l=>{(grouped[l.cat]=grouped[l.cat]||[]).push(l);});
-  const catIcon={"找需求找词":"🔍","AI编程":"🤖","建站部署":"🚀","支付变现":"💰","域名主机":"🌐","数据分析":"📊","社区信息源":"💬","设计素材":"🎨","发布增长":"📣"};
+  const catIcon={"找需求找词":"🔍","AI编程":"🤖","建站部署":"🚀","支付变现":"💰","域名主机":"🌐","数据分析":"📊","社区信息源":"💬","设计素材":"🎨","发布增长":"📣","海外社交":"🌍","搜索效率":"🔎","AI助手":"✨"};
   $("#linkGroups").innerHTML=Object.entries(grouped).map(([cat,items],gi)=>`
     <section class="link-group">
       <h3><span class="lg-ic" style="background:var(--primary-soft)">${catIcon[cat]||"🔗"}</span>${esc(cat)}<span class="lg-n">${items.length} 个</span></h3>
@@ -2054,7 +2055,7 @@ function renderLinks(){
         <a class="link-card" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" style="animation-delay:${i*0.02}s">
           <span class="lk-ic" style="background:${esc(l.color||"#4f46e5")}18">${l.icon||"🔗"}</span>
           <span class="lk-body">
-            <span class="lk-name">${esc(l.name)} ${l.by==="刘小排推荐"?`<span class="lk-by lxp">小排推荐</span>`:`<span class="lk-by site">本站补充</span>`}</span>
+            <span class="lk-name">${esc(l.name)} ${l.by==="刘小排推荐"?`<span class="lk-by lxp">小排推荐</span>`:l.by==="国外常用"?`<span class="lk-by global">国外常用</span>`:`<span class="lk-by site">本站补充</span>`}</span>
             <span class="lk-desc">${esc(l.desc)}</span>
           </span>
           <span class="lk-go">↗</span>
