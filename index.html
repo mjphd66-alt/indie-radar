@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>独立开发灵感雷达 · Indie Radar</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --surface:#ffffff; --surface-2:#fafbfc;
+    --text:#16191f; --muted:#6b7280; --faint:#9ca3af;
+    --border:#e6e8ec; --border-strong:#d6d9df;
+    --primary:#4f46e5; --primary-soft:#eef0ff; --primary-line:#c7c9f5;
+    --amber:#d97706; --amber-soft:#fff5e6;
+    --green:#0f9d6e; --green-soft:#e8f7f1;
+    --rose:#e11d48; --rose-soft:#fff0f3;
+    --sky:#0284c7; --sky-soft:#e9f5fc;
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05);
+    --shadow-lg:0 12px 40px rgba(16,24,40,.14);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);
+    backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--border);
+  }
+  .hd{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.02em;font-size:17px}
+  .brand .mark{
+    width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(135deg,#4f46e5,#7c6cf5);color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.28)
+  }
+  .brand .mark svg{width:18px;height:18px}
+  .brand small{font-weight:500;color:var(--faint);font-size:11px;display:block;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+  nav{display:flex;gap:4px;background:#f0f1f4;padding:4px;border-radius:11px;max-width:54vw;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{
+    border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;
+    padding:7px 12px;border-radius:8px;transition:.18s;white-space:nowrap;flex:none;cursor:pointer;
+  }
+  nav button.active{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .hd-right{display:flex;align-items:center;gap:10px}
+  .fav-count{
+    display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);
+    border:1px solid var(--border);background:#fff;padding:6px 11px;border-radius:9px;font-weight:600
+  }
+  .fav-count b{color:var(--rose);font-variant-numeric:tabular-nums}
+
+  /* hero */
+  .hero{padding:44px 0 26px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;color:var(--primary);
+    background:var(--primary-soft);border:1px solid var(--primary-line);
+    font-size:12px;font-weight:700;padding:5px 11px;border-radius:100px;letter-spacing:.02em
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--primary)}
+  h1{font-size:35px;line-height:1.2;letter-spacing:-.035em;margin:16px 0 12px;font-weight:800}
+  h1 em{font-style:normal;color:var(--primary)}
+  .sub{color:var(--muted);font-size:15px;max-width:660px;margin:0}
+  .stats{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
+  .stat{display:flex;flex-direction:column;gap:2px}
+  .stat b{font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--muted)}
+
+  /* matcher */
+  .matcher{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px;margin:8px 0 22px;
+  }
+  .matcher-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .matcher-head h2{font-size:15px;margin:0;font-weight:750;letter-spacing:-.01em}
+  .matcher-head p{font-size:12.5px;color:var(--muted);margin:3px 0 0}
+  .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;background:#f3f4f6;border:1px solid var(--border);padding:2px 6px;border-radius:5px;color:var(--muted)}
+  .search-row{display:flex;gap:10px}
+  .search-box{
+    flex:1;display:flex;align-items:center;gap:10px;border:1.5px solid var(--border-strong);
+    border-radius:11px;padding:0 14px;background:#fff;transition:.18s
+  }
+  .search-box:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+  .search-box svg{width:18px;height:18px;color:var(--faint);flex:none}
+  .search-box input{
+    border:0;outline:0;width:100%;padding:13px 0;font-size:14px;color:var(--text);background:transparent
+  }
+  .search-box input::placeholder{color:var(--faint)}
+  .btn{
+    border:1px solid var(--border-strong);background:#fff;color:var(--text);font-weight:650;
+    font-size:13px;padding:0 16px;border-radius:10px;transition:.18s;white-space:nowrap
+  }
+  .btn:hover{border-color:var(--primary);color:var(--primary)}
+  .btn-primary{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 3px 10px rgba(79,70,229,.22)}
+  .btn-primary:hover{background:#4338ca;color:#fff}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px;align-items:center}
+  .chips .lbl{font-size:11.5px;color:var(--faint);margin-right:2px}
+  .chip{
+    border:1px dashed var(--border-strong);background:var(--surface-2);color:var(--muted);
+    font-size:11.5px;padding:4px 10px;border-radius:7px;transition:.16s
+  }
+  .chip:hover{border-color:var(--primary);color:var(--primary);border-style:solid;background:var(--primary-soft)}
+
+  /* filters */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+  .fgroup{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+  .fgroup .glabel{font-size:11.5px;color:var(--faint);margin-right:3px;font-weight:600}
+  .fbtn{
+    border:1px solid var(--border);background:#fff;color:var(--muted);font-size:12px;font-weight:600;
+    padding:5px 11px;border-radius:7px;transition:.16s
+  }
+  .fbtn:hover{border-color:var(--border-strong);color:var(--text)}
+  .fbtn.on{background:var(--text);color:#fff;border-color:var(--text)}
+  .divider{width:1px;height:20px;background:var(--border);margin:0 4px}
+  .sortsel{
+    border:1px solid var(--border);background:#fff;color:var(--text);font-size:12px;font-weight:600;
+    padding:6px 9px;border-radius:7px;outline:0
+  }
+  .result-line{font-size:12px;color:var(--muted);margin:0 0 12px 2px}
+  .result-line b{color:var(--text);font-variant-numeric:tabular-nums}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;padding-bottom:60px}
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:18px;box-shadow:var(--shadow);transition:.2s;position:relative;display:flex;flex-direction:column;
+    cursor:pointer;animation:rise .35s ease both
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--border-strong)}
+  .card-top{display:flex;align-items:flex-start;gap:12px}
+  .logo{
+    width:44px;height:44px;border-radius:11px;flex:none;display:grid;place-items:center;
+    font-weight:800;font-size:16px;color:#fff;letter-spacing:-.03em
+  }
+  .card-title{min-width:0;flex:1}
+  .card-title h3{font-size:16px;margin:0;font-weight:750;letter-spacing:-.015em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .card-title .maker{font-size:12px;color:var(--muted);margin:2px 0 0}
+  .card-title .maker a{color:var(--primary);font-weight:600}
+  .card-title .maker a:hover{text-decoration:underline}
+  .fav-btn{
+    position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:8px;
+    border:1px solid var(--border);background:#fff;display:grid;place-items:center;color:var(--faint);transition:.16s
+  }
+  .fav-btn svg{width:16px;height:16px}
+  .fav-btn:hover{border-color:var(--rose);color:var(--rose)}
+  .fav-btn.on{color:var(--rose);border-color:var(--rose);background:var(--rose-soft)}
+  .fav-btn.on svg{fill:var(--rose)}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0 10px;padding-right:28px}
+  .badge{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;letter-spacing:.01em}
+  .b-cat{background:var(--primary-soft);color:var(--primary)}
+  .b-rev{background:var(--green-soft);color:var(--green)}
+  .b-model{background:var(--sky-soft);color:var(--sky)}
+  .b-ev{background:#f3f4f6;color:var(--muted)}
+  .card .desc{font-size:13px;color:#3f4652;margin:0 0 13px;line-height:1.6}
+  .preview{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+  .pv{background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:9px 10px}
+  .pv .t{font-size:10px;font-weight:750;color:var(--faint);letter-spacing:.04em;display:flex;align-items:center;gap:5px;margin-bottom:4px}
+  .pv .t i{width:5px;height:5px;border-radius:50%;display:inline-block}
+  .pv.learn .t i{background:var(--primary)} .pv.copy .t i{background:var(--amber)}
+  .pv p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .matchbar{
+    margin-top:12px;background:var(--primary-soft);border:1px solid var(--primary-line);
+    border-radius:9px;padding:8px 10px;font-size:11.5px;color:var(--primary);font-weight:600
+  }
+  .matchbar .mline{height:4px;background:#dfe1fb;border-radius:4px;margin-top:6px;overflow:hidden}
+  .matchbar .mline i{display:block;height:100%;background:var(--primary);border-radius:4px}
+  .matchbar em{font-style:normal;font-weight:500;color:#5b56c9}
+
+  .empty{grid-column:1/-1;text-align:center;padding:70px 20px;color:var(--muted)}
+  .empty .ico{font-size:34px;opacity:.5;margin-bottom:8px}
+  .empty h3{color:var(--text);margin:0 0 6px}
+
+  /* modal */
+  .overlay{position:fixed;inset:0;background:rgba(16,20,30,.5);backdrop-filter:blur(3px);z-index:80;display:none;align-items:center;justify-content:center;padding:24px}
+  .overlay.show{display:flex;animation:fade .2s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .modal{
+    background:#fff;border-radius:18px;box-shadow:var(--shadow-lg);width:min(720px,100%);
+    max-height:90vh;overflow:auto;padding:28px;animation:pop .25s ease
+  }
+  @keyframes pop{from{opacity:0;transform:scale(.97) translateY(8px)}to{opacity:1;transform:none}}
+  .modal-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+  .modal-head .logo{width:54px;height:54px;font-size:19px;border-radius:13px}
+  .modal-head h2{font-size:22px;margin:0;letter-spacing:-.02em}
+  .modal-head .sub2{font-size:13px;color:var(--muted);margin:4px 0 0}
+  .close{margin-left:auto;border:0;background:#f1f2f5;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--muted);flex:none}
+  .close:hover{background:#e5e7eb;color:var(--text)}
+  .close svg{width:17px;height:17px}
+  .m-badges{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
+  .sec{margin-bottom:20px}
+  .sec h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);margin:0 0 8px;font-weight:750}
+  .sec p{font-size:14px;color:#374151;margin:0;line-height:1.7}
+  .sec.learn{border-left:3px solid var(--primary);padding-left:14px}
+  .sec.copyit{border-left:3px solid var(--amber);padding-left:14px}
+  .sec.signal{border-left:3px solid var(--green);padding-left:14px}
+  .sec.caution{border-left:3px solid var(--rose);padding-left:14px}
+  .sec ul{margin:0;padding-left:18px;font-size:13.5px;color:#374151;line-height:1.75}
+  .kv{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;font-size:13px;margin-bottom:20px}
+  .kv dt{color:var(--faint);font-weight:600}
+  .kv dd{margin:0;color:#374151}
+  .disclaimer{background:var(--amber-soft);border:1px solid #f5d9a8;border-radius:9px;padding:10px 13px;font-size:11.5px;color:#8a5a12;line-height:1.6}
+  .modal-actions{display:flex;gap:9px;margin-top:22px;flex-wrap:wrap}
+  .ext{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;padding:9px 14px;border-radius:9px;border:1px solid var(--border-strong);background:#fff;color:var(--text)}
+  .ext:hover{border-color:var(--primary);color:var(--primary)}
+  .ext svg{width:14px;height:14px}
+  .ext.pri{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .ext.pri:hover{background:#4338ca;color:#fff}
+
+  /* guide */
+  .guide{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;padding-bottom:20px}
+  .gcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .gcard .gh{display:flex;align-items:center;gap:11px;margin-bottom:6px}
+  .gicon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:17px;font-weight:800;color:#fff;flex:none}
+  .gcard h3{font-size:16px;margin:0;letter-spacing:-.01em}
+  .gcard .grole{font-size:11.5px;color:var(--muted);margin:0 0 14px}
+  .gcard h5{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);margin:15px 0 7px;font-weight:750}
+  .code{
+    background:#1e2230;color:#d7dce8;border-radius:9px;padding:11px 12px;font-size:11.5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.75;position:relative;white-space:pre-wrap;word-break:break-word
+  }
+  .code .cmt{color:#7f8aa5}
+  .copyc{position:absolute;top:7px;right:7px;background:#313749;border:0;color:#b8c0d4;font-size:10px;padding:4px 7px;border-radius:5px}
+  .copyc:hover{background:#414860;color:#fff}
+  .glist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+  .glist li{font-size:11px;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:3px 8px;color:#4b5563}
+  .gcard .gtip{font-size:12.5px;color:#4b5563;line-height:1.7;margin:0}
+  .gcard .gtip b{color:var(--text)}
+  .strength{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;margin-top:14px}
+  .s-high{background:var(--green-soft);color:var(--green)} .s-mid{background:var(--amber-soft);color:var(--amber)} .s-tech{background:var(--sky-soft);color:var(--sky)}
+
+  .sop{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .sop h2{font-size:18px;margin:0 0 4px;letter-spacing:-.02em}
+  .sop .lead{font-size:13px;color:var(--muted);margin:0 0 18px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .step{background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:14px;position:relative}
+  .step .num{width:24px;height:24px;border-radius:7px;background:var(--primary);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;margin-bottom:9px}
+  .step h4{font-size:13px;margin:0 0 5px}
+  .step p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.6}
+
+  .reality{
+    background:linear-gradient(135deg,#1e2230,#2a2f42);color:#e7eaf3;border-radius:var(--radius);
+    padding:24px 26px;margin-bottom:22px;box-shadow:var(--shadow)
+  }
+  .reality h2{font-size:17px;margin:0 0 5px;color:#fff;display:flex;align-items:center;gap:8px}
+  .reality .lead{font-size:12.5px;color:#9aa3bb;margin:0 0 18px}
+  .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .rcell{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:14px}
+  .rcell b{font-size:21px;display:block;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+  .rcell span{font-size:11.5px;color:#9aa3bb;line-height:1.5;display:block;margin-top:3px}
+  .reality .foot{font-size:11.5px;color:#8b94ad;margin:16px 0 0;line-height:1.6;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
+
+  footer{border-top:1px solid var(--border);padding:24px 0 40px;color:var(--faint);font-size:11.5px;line-height:1.7}
+  /* feed */
+  .feed-banner{
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+    background:linear-gradient(105deg,#eef0ff,#f5f0ff);border:1px solid var(--primary-line);
+    border-radius:var(--radius);padding:16px 20px;margin:6px 0 30px;
+  }
+  .fb-text{display:flex;flex-direction:column;gap:3px}
+  .fb-text b{font-size:14px;color:var(--primary)}
+  .fb-text span{font-size:12px;color:#5b5f8a;line-height:1.6}
+  .fb-btn{background:var(--primary);color:#fff;border:0;border-radius:9px;padding:9px 15px;font-size:12.5px;font-weight:700;white-space:nowrap}
+  .fb-btn:hover{background:#4338ca}
+  .feed-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:14px}
+  .feed-section-head h2{font-size:18px;margin:0;letter-spacing:-.02em}
+  .feed-section-head p{font-size:12.5px;color:var(--muted);margin:3px 0 0}
+  .refresh-btn,.text-link{border:1px solid var(--border);background:#fff;color:var(--muted);font-size:12px;font-weight:650;padding:7px 12px;border-radius:8px;white-space:nowrap}
+  .refresh-btn:hover{color:var(--primary);border-color:var(--primary)}
+  .text-link{border:0;background:transparent;color:var(--primary)}
+  .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+  .proj{
+    background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:17px 18px;
+    box-shadow:var(--shadow);transition:.2s;cursor:pointer;position:relative;animation:rise .35s ease both
+  }
+  .proj:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--border-strong)}
+  .proj .p-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .proj .p-logo{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;flex:none}
+  .proj .p-name{font-weight:750;font-size:15px;letter-spacing:-.01em}
+  .proj .p-maker{font-size:11.5px;color:var(--muted);margin-top:1px}
+  .proj .p-rev{margin-left:auto;text-align:right;flex:none}
+  .proj .p-rev b{display:block;font-size:14px;color:var(--green);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .proj .p-rev span{font-size:10px;color:var(--faint)}
+  .proj .p-what{font-size:13px;color:#374151;line-height:1.6;margin:0 0 11px}
+  .proj .p-tags{display:flex;gap:5px;flex-wrap:wrap}
+  .proj .p-tag{font-size:10.5px;background:var(--surface-2);border:1px solid var(--border);color:var(--muted);padding:2px 7px;border-radius:5px}
+  .proj .p-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:11px;color:var(--faint)}
+  .proj .p-foot .ev{font-weight:700}
+  .ev-a{color:var(--green)} .ev-b{color:var(--amber)} .ev-c{color:var(--muted)}
+  .p-fav{border:0;background:transparent;font-size:16px;color:var(--faint);padding:0;line-height:1}
+  .p-fav.on{color:var(--rose)}
+  .qfilters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+  .quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;padding-bottom:20px}
+  .quote{
+    background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:18px 20px;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;animation:rise .35s ease both
+  }
+  .quote .q-mark{font-size:32px;line-height:.8;color:var(--primary);opacity:.28;font-family:Georgia,serif;font-weight:700}
+  .quote .q-text{font-size:14.5px;line-height:1.65;color:#1f2430;font-weight:600;margin:2px 0 12px}
+  .quote .q-who{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:10px}
+  .quote .q-avatar{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:800;flex:none}
+  .quote .q-take{background:var(--primary-soft);border-radius:8px;padding:9px 11px;font-size:12px;color:#41458a;line-height:1.6}
+  .quote .q-take b{color:var(--primary)}
+  .quote .q-foot{display:flex;align-items:center;justify-content:space-between;margin-top:11px;font-size:11px;color:var(--faint)}
+  .quote .q-src{color:var(--sky)}
+  .qfilter-btn{border:1px solid var(--border);background:#fff;color:var(--muted);font-size:12px;font-weight:600;padding:5px 11px;border-radius:7px}
+  .qfilter-btn.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .pj-modal-sec{margin-bottom:16px}
+  .pj-modal-sec h4{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);margin:0 0 6px;font-weight:750}
+  .pj-modal-sec p{font-size:13.5px;color:#374151;line-height:1.7;margin:0}
+  .quote-block{background:var(--surface-2);border-left:3px solid var(--primary);border-radius:0 8px 8px 0;padding:12px 14px;margin-bottom:16px}
+  .quote-block h4{color:var(--primary)}
+  .quote-block p{font-size:13px;color:#4b5563;line-height:1.75;font-style:italic}
+  .mine-block{background:var(--primary-soft);border-radius:8px;padding:12px 14px;margin-bottom:16px}
+  .mine-block h4{color:var(--primary)}
+  .mine-block p{font-size:13.5px;color:#374151;line-height:1.7}
+  .pj-grp{display:inline-block;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--primary-soft);color:var(--primary);letter-spacing:.01em}
+  /* ---- 抄思路专区 ---- */
+  .copy-callout{background:linear-gradient(135deg,#eef2ff,#faf5ff);border:1px solid #c7d2fe;border-radius:14px;padding:18px 20px;margin-top:4px}
+  .copy-callout>b{font-size:13px;color:#4338ca}
+  .copy-callout p{font-size:14px;line-height:1.75;color:#312e81;margin:8px 0}
+  .copy-callout span{font-size:11.5px;color:#6366f1}
+  .copy-callout a{color:#4338ca;font-weight:650;text-decoration:none}
+  .templates{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+  .tpl{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:.15s;animation:fadeUp .35s ease both}
+  .tpl:hover{border-color:var(--primary);box-shadow:0 6px 20px rgba(79,70,229,.09);transform:translateY(-2px)}
+  .tpl-hd{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+  .tpl-ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:17px;flex:none}
+  .tpl-title{font-size:14px;font-weight:750;color:#111827}
+  .tpl-sub{font-size:11px;color:var(--faint);margin-top:1px}
+  .tpl-desc{font-size:12.5px;color:var(--muted);line-height:1.6;margin:8px 0}
+  .tpl-swap{font-size:11.5px;color:#4338ca;background:#eef2ff;border-radius:7px;padding:7px 9px;line-height:1.6}
+  .tpl-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11px;color:var(--faint)}
+  .tpl-foot b{color:var(--primary)}
+  .copy-warn{margin-top:38px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:18px 20px}
+  .copy-warn h3{font-size:14px;color:#92400e;margin:0 0 10px}
+  .copy-warn ul{margin:0;padding-left:20px}
+  .copy-warn li{font-size:13px;line-height:1.75;color:#78350f;margin-bottom:8px}
+  .daily-pill{display:inline-block;background:#fee2e2;color:#b91c1c;font-size:10px;font-weight:750;padding:2px 7px;border-radius:5px;margin-left:6px;vertical-align:middle}
+  .tpl-mod-sec{margin-top:14px}
+  .tpl-mod-sec h4{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);margin:0 0 6px;font-weight:750}
+  .tpl-mod-sec p,.tpl-mod-sec li{font-size:13.5px;color:#374151;line-height:1.7;margin:0}
+  .tpl-mod-sec ul{padding-left:18px;margin:0}
+  /* ---- 排行榜 / 抱怨→方向 ---- */
+  .rank-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:.15s;animation:fadeUp .35s ease both}
+  .rank-card:hover{border-color:var(--primary);box-shadow:0 6px 20px rgba(79,70,229,.09);transform:translateY(-2px)}
+  .rank-hd{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+  .rank-ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;flex:none}
+  .rank-title{font-size:14px;font-weight:750;color:#111827}
+  .rank-meta{font-size:11px;color:var(--faint);margin-top:1px}
+  .rank-desc{font-size:12.5px;color:var(--muted);line-height:1.6;margin:8px 0}
+  .rank-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+  .rank-tags span{font-size:10.5px;background:#eef2ff;color:#4338ca;padding:3px 8px;border-radius:6px;font-weight:600}
+  .idea-list{display:flex;flex-direction:column;gap:12px}
+  .idea{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px;animation:fadeUp .35s ease both}
+  .idea-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .idea-title{font-size:15px;font-weight:750;color:#111827}
+  .fit-pill{font-size:10.5px;font-weight:750;padding:3px 9px;border-radius:6px;background:#dcfce7;color:#166534}
+  .fit-pill.mid{background:#fef3c7;color:#92400e}
+  .idea-row{margin-top:9px;font-size:13px;line-height:1.7}
+  .idea-row b{color:var(--faint);font-size:11px;text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:3px}
+  .idea-complaint{background:#fef2f2;border-left:3px solid #ef4444;border-radius:0 7px 7px 0;padding:9px 12px;color:#7f1d1d;font-size:12.5px;line-height:1.7}
+  .idea-insight{color:#374151}
+  .idea-action{background:var(--primary-soft);border-radius:8px;padding:9px 12px;color:#3730a3}
+  .idea-src{font-size:11px;color:var(--faint);margin-top:10px}
+  /* ---- 高手心法 / 观点碰撞 ---- */
+  .method-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:.15s;animation:fadeUp .35s ease both}
+  .method-card:hover{border-color:var(--primary);box-shadow:0 6px 20px rgba(79,70,229,.09);transform:translateY(-2px)}
+  .method-hd{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+  .method-ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;flex:none}
+  .method-tag{font-size:10px;color:#4338ca;background:#eef2ff;padding:2px 7px;border-radius:5px;font-weight:700;display:inline-block;margin-bottom:4px}
+  .method-title{font-size:14px;font-weight:750;color:#111827;line-height:1.4}
+  .method-master{font-size:11px;color:var(--faint);margin-top:3px}
+  .method-desc{font-size:12.5px;color:var(--muted);line-height:1.6;margin:8px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .method-foot{margin-top:10px;font-size:11px;color:var(--primary);font-weight:650}
+  .debate-list{display:flex;flex-direction:column;gap:16px}
+  .debate{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px 20px;animation:fadeUp .35s ease both}
+  .debate-hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .debate-ico{font-size:22px}
+  .debate-title{font-size:16px;font-weight:750;color:#111827}
+  .debate-sides{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .side{border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.7}
+  .side.a{background:#eff6ff;border:1px solid #dbeafe;color:#1e3a5f}
+  .side.b{background:#fef2f2;border:1px solid #fee2e2;color:#7f1d1d}
+  .side-who{font-size:11px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:5px}
+  .side.a .side-who{color:#1d4ed8} .side.b .side-who{color:#b91c1c}
+  .side-src{font-size:10.5px;margin-top:7px;opacity:.75}
+  .side-src a{color:inherit}
+  .debate-prompt{background:linear-gradient(135deg,#faf5ff,#eef2ff);border:1px solid #ddd6fe;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.7;color:#4c1d95;margin-top:12px}
+  .debate-prompt b{color:#6d28d9}
+  .myview-box{margin-top:12px}
+  .myview-box label{font-size:11.5px;font-weight:700;color:var(--faint);display:block;margin-bottom:6px}
+  .myview-box textarea{width:100%;min-height:76px;border:1px solid var(--border-strong);border-radius:9px;padding:11px 12px;font-size:13px;line-height:1.6;color:var(--text);font-family:inherit;resize:vertical;background:#fff}
+  .myview-box textarea:focus{outline:none;border-color:var(--primary)}
+  .debate-actions{display:flex;gap:8px;margin-top:8px;align-items:center}
+  .btn-collide{background:var(--text);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s}
+  .btn-collide:hover{opacity:.88}
+  .btn-clear{background:transparent;color:var(--faint);border:0;font-size:11.5px;cursor:pointer;padding:6px}
+  .btn-clear:hover{color:#dc2626}
+  .view-saved{font-size:11px;color:#059669;font-weight:650}
+  .collision{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 14px;margin-top:12px;animation:fadeUp .3s ease both}
+  .collision-hd{font-size:11px;font-weight:800;color:#b45309;margin-bottom:8px;letter-spacing:.03em}
+  .collision-row{margin-top:8px;font-size:12.5px;line-height:1.7}
+  .collision-row b{font-size:11px;padding:2px 7px;border-radius:5px;margin-right:6px;font-weight:800}
+  .collision-row.yours b{background:#dcfce7;color:#166534}
+  .collision-row.mine b{background:#eef2ff;color:#4338ca}
+  .hidden{display:none !important}
+  @media(max-width:720px){
+    h1{font-size:27px} nav button{padding:7px 10px;font-size:12px} .hd-right .fav-count span{display:none}
+    .search-row{flex-direction:column} .btn-primary{padding:12px} .wrap{padding:0 16px}
+    .stats{gap:18px} .preview{grid-template-columns:1fr}
+    .feed-banner{flex-direction:column;align-items:flex-start} .fb-btn{width:100%}
+    .feed-section-head h2{font-size:16px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span>
+      <span>灵感雷达<small>Indie Radar</small></span>
+    </div>
+    <nav>
+      <button data-tab="feed" class="active">今日灵感</button>
+      <button data-tab="copy">抄思路</button>
+      <button data-tab="domains">全领域案例</button>
+      <button data-tab="rankings">排行榜</button>
+      <button data-tab="ideas">抱怨→方向</button>
+      <button data-tab="masters">高手心法</button>
+      <button data-tab="debate">观点碰撞</button>
+      <button data-tab="cases">案例库</button>
+      <button data-tab="guide">怎么扒信息</button>
+      <button data-tab="favs">我的收藏</button>
+    </nav>
+    <div class="hd-right">
+      <div class="fav-count" title="已收藏的案例">★ <b id="favNum">0</b> <span>个收藏</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ FEED TAB (DEFAULT) ============ -->
+  <div id="tab-feed">
+    <section class="hero" style="padding-bottom:18px">
+      <span class="eyebrow"><span class="dot"></span> 打开就看 · 不用输入任何东西</span>
+      <h1>别人在做什么，<em>他们怎么说</em></h1>
+      <p class="sub">这里是我从 X、Indie Hackers、Product Hunt 上扒来的近期真实项目和开发者原话。往下翻就行，看到感兴趣的点星标存起来。想按想法查案例，再去「案例库」。</p>
+      <div class="stats">
+        <div class="stat"><b id="feedProjN">—</b><span>真实案例</span></div>
+        <div class="stat"><b id="feedQuoteN">—</b><span>开发者观点</span></div>
+        <div class="stat"><b id="dailyDate">—</b><span>更新至</span></div>
+        <div class="stat"><b id="dailyNum">—</b><span>每日新增</span></div>
+      </div>
+    </section>
+
+    <div class="feed-banner">
+      <div class="fb-text">
+        <b>每天自动更新 · 只增不减 · 每天早上 9 点</b>
+        <span>每天新抓到的案例插到最前面，原来的一个都不删——案例库只会越滚越大。除了每天自动更新，你随时可以让我再批量补一批，或顺着「排行榜」里那 11 个真实榜单自己挖。现在共 8 个板块：今日灵感、抄思路、全领域案例、排行榜、抱怨→方向、高手心法、观点碰撞、案例库，内容都分「原文原话 + 我的看法」两层。想改频率跟我说一声即可。</span>
+      </div>
+      <button class="fb-btn" id="setupPushBtn">了解定期推送</button>
+    </div>
+
+    <div class="feed-section-head">
+      <div><h2>① 在赚钱的小项目</h2><p id="feedProjHint">25 个真实案例 · 点卡片看「原文原话 + 我的看法」两层</p></div>
+      <button class="refresh-btn" id="shuffleBtn" title="重新排序">↻ 换一批顺序</button>
+    </div>
+    <div class="qfilters" id="projectFilters"></div>
+    <div class="projects" id="projectFeed"></div>
+
+    <div class="feed-section-head" style="margin-top:38px">
+      <div><h2>② 开发者原话 · 观点卡</h2><p>从公开帖子里提炼的观点，附原话出处。点一下可筛选主题</p></div>
+    </div>
+    <div class="qfilters" id="quoteFilters"></div>
+    <div class="quotes" id="quoteFeed"></div>
+
+    <div class="feed-section-head" style="margin-top:38px">
+      <div><h2>③ 经典案例 · 值得反复看</h2><p>下面这些是沉淀下来的大案例，完整拆解在「案例库」</p></div>
+      <button class="text-link" data-go="cases">进入案例库 →</button>
+    </div>
+    <div class="grid" id="classicFeed"></div>
+  </div>
+
+  <!-- ============ COPY TAB ============ -->
+  <div id="tab-copy" class="hidden">
+    <section class="hero" style="padding-bottom:16px">
+      <span class="eyebrow"><span class="dot"></span> 抄作业 · 把别人验证过的形态换成你的</span>
+      <h1>不是抄产品，<em>是抄形态</em></h1>
+      <p class="sub">「戒色做得好，那我做戒烟、戒酒行不行？」——行。因为赚钱的是同一个形态：一个症状 / 一个想戒的行为 + 一个 AppStore 搜索词 + 年付订阅。这一页把形态拆成可替换的零件，每个都挂着一个真实赚钱的样本。点开看完整拆解和出处。</p>
+    </section>
+
+    <div class="copy-callout">
+      <b>先记住这篇文章里那句最值话的话：</b>
+      <p>"一个症状"本质上是<b>一群人，在同一个时刻，想做同一个动作</b>。先找到这群人每天从哪里进来，是搜索框还是短视频，再决定做哪个症状。量从哪来想清楚了，做什么反而好选。</p>
+      <span>来源：<a href="https://stringers.io/demo/article/067.html" target="_blank" rel="noopener">什么值得做 067 · 一个症状做一个 App ↗</a></span>
+    </div>
+
+    <div class="feed-section-head" style="margin-top:30px">
+      <div><h2>① 可替换的形态模板</h2><p>点卡片看：这个形态谁验证过、赚多少、怎么换成你的、坑在哪</p></div>
+    </div>
+    <div class="templates" id="templateFeed"></div>
+
+    <div class="feed-section-head" style="margin-top:38px">
+      <div><h2>② 按你要戒的东西 / 适合的症状，看现成样本</h2><p>都是上面那些形态的真实实例，数据带出处和证据等级</p></div>
+    </div>
+    <div class="qfilters" id="copyFilters"></div>
+    <div class="projects" id="copyFeed"></div>
+
+    <div class="copy-warn">
+      <h3>抄之前，先看这三个真实教训</h3>
+      <ul>
+        <li><b>撒网，不是豪赌。</b>做戒酒的 Ivan 一个人上了 22 个同类 App，成的只有 1 个，另外 21 个加起来不到 40 条评分。按「两个月看有没有自然量和第一笔收入，没有就做下一个」的节奏来。</li>
+        <li><b>选靠搜索的词，别选靠达人喂的词。</b>戒烟 Smokify 靠短视频 3 月冲到 $4,166，10 月只剩 $321；戒酒 Sober Tracker 靠搜索，一路稳涨到 $5,010。你没达人网络，就做用户会主动搜的词。</li>
+        <li><b>只写「识别建议」，不写「诊断」。</b>你自己说的——医学背景用来判断需求和建立信任，不用来做医疗功能。所有案例里做得稳的，都明确标注「估算、非医疗测量」。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ DOMAINS TAB ============ -->
+  <div id="tab-domains" class="hidden">
+    <section class="hero" style="padding-bottom:16px">
+      <span class="eyebrow"><span class="dot"></span> 多领域 · 不止 AI，网站/App/工具都算</span>
+      <h1>别人靠什么<em>在各行各业收钱</em></h1>
+      <p class="sub">不再只看 AI。效率、教育、电商、开发者工具、财务、内容创作、游戏娱乐——每个都是真人真项目、带收入数字和出处。点卡片看「原文原话 + 我的看法」，可按领域筛。</p>
+      <div class="stats">
+        <div class="stat"><b id="domainN">—</b><span>跨领域案例</span></div>
+        <div class="stat"><b>7</b><span>覆盖领域</span></div>
+        <div class="stat"><b id="domainDate">—</b><span>整理于</span></div>
+        <div class="stat"><b>A/B/C</b><span>证据分级</span></div>
+      </div>
+    </section>
+    <div class="qfilters" id="domainFilters"></div>
+    <div class="projects" id="domainFeed"></div>
+  </div>
+
+  <!-- ============ RANKINGS TAB ============ -->
+  <div id="tab-rankings" class="hidden">
+    <section class="hero" style="padding-bottom:16px">
+      <span class="eyebrow"><span class="dot"></span> 排行榜 · 去哪看、看什么、怎么用来找点子</span>
+      <h1>别瞎找，<em>去这些榜单看</em></h1>
+      <p class="sub">你要的「排行榜」——不是我编的排名，而是真实存在、每天有人更新的行业榜单和数据站。每个都告诉你：能看什么、怎么用它找方向、可信度几何、坑在哪。点卡片看完整用法。</p>
+    </section>
+    <div class="qfilters" id="rankFilters"></div>
+    <div class="templates" id="rankFeed"></div>
+    <div class="copy-callout" style="margin-top:26px">
+      <b>怎么用这些榜单（我的建议）</b>
+      <p>每周固定花 30 分钟：① 刷 TrustMRR 的 $1K–$10K 档看谁在冒头；② 看 Hacker News / Reddit 有没有同一个抱怨重复出现；③ 翻 App Store 畅销榜的单症状健康 App，记下没见过的名字。三处都指向同一个方向时，就值得深挖。</p>
+    </div>
+  </div>
+
+  <!-- ============ IDEAS TAB ============ -->
+  <div id="tab-ideas" class="hidden">
+    <section class="hero" style="padding-bottom:16px">
+      <span class="eyebrow"><span class="dot"></span> 抱怨 → 方向 · 从真实吐槽里长出来的机会</span>
+      <h1>别人的抱怨，<em>就是你的清单</em></h1>
+      <p class="sub">这些都来自真实的一星差评、收入曲线和创始人复盘。每条 = 一句原话/数据 + 我提炼的机会 + 一个你能马上做的动作。按「适配度」筛，先挑「高」的看。</p>
+      <div class="stats">
+        <div class="stat"><b id="ideaN">—</b><span>可执行方向</span></div>
+        <div class="stat"><b>12</b><span>来自真实抱怨</span></div>
+        <div class="stat"><b id="ideaDate">—</b><span>整理于</span></div>
+        <div class="stat"><b>高</b><span>优先适配度</span></div>
+      </div>
+    </section>
+    <div class="qfilters" id="ideaFilters"></div>
+    <div class="idea-list" id="ideaFeed"></div>
+  </div>
+
+  <!-- ============ MASTERS TAB ============ -->
+  <div id="tab-masters" class="hidden">
+    <section class="hero" style="padding-bottom:16px">
+      <span class="eyebrow"><span class="dot"></span> 高手心法 · 刘小排 / 哥飞 / 生财实战派</span>
+      <h1>别只抄产品，<em>先抄高手的脑子</em></h1>
+      <p class="sub">你要的「专家级、能跟我碰撞」的东西在这。两块：① 值得关注的真实网站，刘小排、阿彪他们怎么做起来的；② 8 条方法论心法，全是原文原话 + 我拆成你能用的步骤。点卡片看详细。</p>
+      <div class="stats">
+        <div class="stat"><b id="masterCaseN">—</b><span>高手案例</span></div>
+        <div class="stat"><b id="masterMethodN">—</b><span>方法论心法</span></div>
+        <div class="stat"><b id="masterDate">—</b><span>整理于</span></div>
+        <div class="stat"><b>原话</b><span>保留原文</span></div>
+      </div>
+    </section>
+    <div class="feed-section-head"><div><h2>① 值得关注的真实网站</h2><p>生财圈友 / 出海高手做出来的东西，点卡片看原文 + 我的看法</p></div></div>
+    <div class="projects" id="masterCaseFeed"></div>
+    <div class="feed-section-head" style="margin-top:30px"><div><h2>② 专家方法论心法</h2><p>找需求 / 做产品 / 搞流量 / 用 AI —— 全是原话 + 可落地步骤</p></div></div>
+    <div class="templates" id="masterMethodFeed"></div>
+    <div class="copy-callout" style="margin-top:26px">
+      <b>怎么用心法（我的建议）</b>
+      <p>别一次全读。你每次要做一个决定前，来这找对应的那条：不知道做什么 → 看「找需求」；想动手了 → 看「做产品」；东西没人看 → 看「搞流量」。每条底下我写了「我的看法」，专门对着你的健康方向和「做着做着没兴趣」的问题讲的。看完有不同意见，去「观点碰撞」页把它写下来。</p>
+    </div>
+  </div>
+
+  <!-- ============ DEBATE TAB ============ -->
+  <div id="tab-debate" class="hidden">
+    <section class="hero" style="padding-bottom:16px">
+      <span class="eyebrow"><span class="dot"></span> 观点碰撞 · 写下你的判断，跟我对着撞</span>
+      <h1>高手也会<em>互相打架</em></h1>
+      <p class="sub">每个命题都摆了两方高手的原话（他们真的意见相反），再给你一个能写自己观点的地方。写完点「碰撞一下」——我会把你写的和我写的摆在一起对照，存的稿子只在你这台设备上。</p>
+      <div class="stats">
+        <div class="stat"><b id="debateN">—</b><span>可辩命题</span></div>
+        <div class="stat"><b id="myViewN">—</b><span>我已写的观点</span></div>
+        <div class="stat"><b>本地</b><span>仅存此设备</span></div>
+        <div class="stat"><b>A/B</b><span>两方原话</span></div>
+      </div>
+    </section>
+    <div class="debate-list" id="debateFeed"></div>
+    <div class="copy-callout" style="margin-top:26px">
+      <b>为什么要有这一页</b>
+      <p>你说过想有自己的观点进去碰撞。这一步很关键——光看高手的结论，你会觉得「都对」，但只有逼自己写下「我站哪边、为什么」，这些心法才真正变成你的。写得不成熟没关系，关键是留下判断，过几周再回来看自己变了没有。</p>
+    </div>
+  </div>
+
+  <!-- ============ CASES TAB ============ -->
+  <div id="tab-cases" class="hidden">
+    <section class="hero">
+      <span class="eyebrow"><span class="dot"></span> 为个体开发者做的案例雷达</span>
+      <h1>别人正在做什么，<em>你能直接抄什么</em></h1>
+      <p class="sub">收录全球个体开发者真实做出来的 AI 工具与付费网页，带营收、渠道与证据等级。输入你的想法，雷达会帮你找到最值得参考的对标案例。</p>
+      <div class="stats">
+        <div class="stat"><b id="statN">—</b><span>真实案例</span></div>
+        <div class="stat"><b>6</b><span>信息渠道</span></div>
+        <div class="stat"><b>¥ / $</b><span>营收单位随原文</span></div>
+        <div class="stat"><b>2026.12</b><span>数据整理时间</span></div>
+      </div>
+    </section>
+
+    <section class="matcher">
+      <div class="matcher-head">
+        <div>
+          <h2>灵感匹配器</h2>
+          <p>描述你的想法，或点下面的关键词，雷达按相关度给案例排序</p>
+        </div>
+        <span class="kbd">输入即筛选</span>
+      </div>
+      <div class="search-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+          <input id="ideaInput" placeholder="例如：帮自由职业者自动整理客户证言的小工具 / AI 生成简历照片..." autocomplete="off" />
+        </div>
+        <button class="btn" id="clearBtn">清空</button>
+        <button class="btn btn-primary" id="matchBtn">匹配灵感</button>
+      </div>
+      <div class="chips" id="chips"></div>
+    </section>
+
+    <div class="filters">
+      <div class="fgroup" id="catFilters"><span class="glabel">赛道</span></div>
+      <span class="divider"></span>
+      <div class="fgroup" id="modelFilters"><span class="glabel">模式</span></div>
+      <span class="divider"></span>
+      <div class="fgroup">
+        <span class="glabel">排序</span>
+        <select class="sortsel" id="sortSel">
+          <option value="match">相关度优先</option>
+          <option value="revenue">营收从高到低</option>
+          <option value="copy">可复制性优先</option>
+          <option value="recent">最新优先</option>
+        </select>
+      </div>
+    </div>
+    <p class="result-line" id="resultLine"></p>
+    <div class="grid" id="cardGrid"></div>
+  </div>
+
+  <!-- ============ GUIDE TAB ============ -->
+  <div id="tab-guide" class="hidden">
+    <section class="hero" style="padding-top:36px">
+      <span class="eyebrow"><span class="dot"></span> 方法论 · 你可以自己长期跑</span>
+      <h1>怎么把全球同行的作品<em>持续扒出来</em></h1>
+      <p class="sub">六个渠道，每个都给可直接用的搜索语法、关注清单和判读要点。核心原则：看重复出现的痛点，不看单点吐槽；看支付证据，不看点赞数。</p>
+    </section>
+
+    <div class="reality">
+      <h2>⚠ 先看现实数据，别被幸存者偏差带跑</h2>
+      <p class="lead">下面这些是头部案例。但整体的样子是这样的 —— 数据来自 TrustMRR 经支付验证的样本（截至 2026 年 11 月）：</p>
+      <div class="rgrid">
+        <div class="rcell"><b>$190</b><span>1350+ 个有收入的 AI 产品，月收入中位数</span></div>
+        <div class="rcell"><b>24.6%</b><span>AI 产品跨过 $1000/月 的比例</span></div>
+        <div class="rcell"><b>0.5%</b><span>能到 $10万/月 的比例（约 7 家）</span></div>
+        <div class="rcell"><b>80%</b><span>AI 产品毛利中位数，试错成本很低</span></div>
+        <div class="rcell"><b>54.6%</b><span>前 1% 拿走的全部 MRR 占比</span></div>
+      </div>
+      <p class="foot">结论：AI 让「赚到第一笔钱」更容易，但没让「做到头部」更容易。把 radar 当灵感来源和验证工具，别当收入预期。来源：hubwiz.com 转述 BigIdeasDB / TrustMRR 统计。</p>
+    </div>
+
+    <div class="sop">
+      <h2>每周 30 分钟 SOP</h2>
+      <p class="lead">固定节奏比一次性猛刷有效得多。照这个循环跑，一个月就能攒出自己的对标库。</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h4>扫新品（周一 10 分钟）</h4><p>Product Hunt 每日 Top + Show HN，看评论里「还缺什么」。</p></div>
+        <div class="step"><div class="num">2</div><h4>扫痛点（周三 10 分钟）</h4><p>X 和 Reddit 按搜索语法找抱怨，同一问题出现 3 次才记下。</p></div>
+        <div class="step"><div class="num">3</div><h4>看复盘（周五 10 分钟）</h4><p>Indie Hackers 营收帖和关注博主的 MRR 截图，存进收藏。</p></div>
+        <div class="step"><div class="num">4</div><h4>交叉验证</h4><p>一个产品至少 2 个独立来源 + 看证据等级，再决定要不要抄。</p></div>
+        <div class="step"><div class="num">5</div><h4>存进雷达</h4><p>把有价值的点「收藏」，下次做决定时直接调出来比。</p></div>
+        <div class="step"><div class="num">6</div><h4>判断新旧</h4><p>看首发日期、域名注册时间、最近是否还在更新，避免抄已经过时的模式。</p></div>
+      </div>
+    </div>
+
+    <div class="guide" id="guideGrid"></div>
+  </div>
+
+  <!-- ============ FAVS TAB ============ -->
+  <div id="tab-favs" class="hidden">
+    <section class="hero" style="padding-top:36px">
+      <span class="eyebrow"><span class="dot"></span> 本地保存 · 只存在你的浏览器</span>
+      <h1>你的<em>对标案例库</em></h1>
+      <p class="sub">在案例库点右上角星标收藏。这里的东西存在本机浏览器，换设备不会同步。</p>
+    </section>
+    <div class="grid" id="favGrid"></div>
+  </div>
+
+  <footer>
+    数据来源：Indie Hackers、Product Hunt、各创始人公开 newsletter / X 帖、aihustletracker、getburnrate、maketocreate、hubwiz 等公开信息整理，整理时间 2026 年 12 月。营收数字多为创始人自报或媒体转述，已标注证据等级，购买决策请自行核实。「能学 / 能抄 / 机会信号」为基于公开事实的提炼，非创始人原话。
+  </footer>
+</main>
+
+<!-- modal -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<!-- 外部数据文件（主逻辑只读不写） -->
+<script src="daily-data.js"></script>
+<script src="domains-data.js"></script>
+<script src="rankings-data.js"></script>
+<script src="ideas-data.js"></script>
+<script src="masters-data.js"></script>
+<script>
+/* ================= 近期真实项目（灵感流） ================= */
+const FRESH = [
+  {
+    id:"f-kleo", name:"Kleo", initials:"KL", color:"linear-gradient(135deg,#0a66c2,#004182)",
+    maker:"3 位创作者（用 Claude Code 做）", handle:"@makefunai", xurl:"https://x.com/makefunai", url:"",
+    revenue:"$62K MRR", revSub:"上线不到 2 个月", evidence:"C", when:"2026-12-03",
+    what:"LinkedIn 内容运营工具：基于热门帖子生成个性化草稿、追踪曝光互动、排期发布。不只是「一键写帖」，而是把热门研究 + AI 改写 + 效果分析 + 定时发布打包成一条工作流。",
+    tags:["LinkedIn","AI 写作","工作流","3人小队"],
+    why:"面向顾问、教练、自由职业者这些身份明确的人群，用可量化的结果（曝光、互动）解释付费理由。",
+    learn:"AI 产品的价值不在「生成能力」，而在把某个平台上的完整工作流封装起来、给出可测量结果。",
+    src:"SoloEZ 周刊 168 期转述", srcurl:"https://www.soloez.com/weekly/soloez-168"
+  },
+  {
+    id:"f-colorcraft", name:"ColorCraft", initials:"CC", color:"linear-gradient(135deg,#f59e0b,#ea580c)",
+    maker:"John Kirby", handle:"@JKirbyyy", xurl:"https://x.com/JKirbyyy", url:"",
+    revenue:"$2,694 MRR", revSub:"30 天 $3,021 · 143 订阅", evidence:"A", when:"2026-11-21",
+    what:"一句话生成涂色书（也做故事书、漫画、谜题书），导出适合 Amazon KDP 的内页 PDF 和封面。创始人做了 10 年产品经理，用 Claude 前不会写代码。",
+    tags:["AI 内容","KDP","订阅","零基础开发"],
+    why:"发现免费额度限制是个伪问题：一张图成本约 $0.005，他却把免费次数从 10 砍到 5 再到 1，后来改成需信用卡的 7 天试用（约 $0.12 成本 vs 每月 $14 订阅）。",
+    learn:"先算清单次免费使用的真实成本，再定免费策略；同时搞清楚用户要尝试几次才会付费——他的数据里，10 次以内付费率几乎为 0，10-30 次才到 14.5%。",
+    src:"Indie Hackers / TrustMRR 读 Stripe", srcurl:"https://www.indiehackers.com/post/2-450-signups-1-373-tried-it-80-paid-one-solo-founders-funnel-and-the-0-005-image-he-d-been-rationing-xW6Zg7aH4cZdMS9vMG9g"
+  },
+  {
+    id:"f-heatalgo", name:"HeatAlgo", initials:"HA", color:"linear-gradient(135deg,#0284c7,#0c4a6e)",
+    maker:"匿名独立开发者（波兰）", handle:"", xurl:"", url:"",
+    revenue:"~$740 / 11月", revSub:"49 付费客户 · 12 国", evidence:"C", when:"2026-11",
+    what:"上传房屋平面图，AI 读出房间，用确定性引擎按欧洲标准 EN 12831-1 做逐房间热损计算。原本工程师要算几天，现在几分钟。免费计算器 + 业主按项目付费 + 安装商订阅。",
+    tags:["垂直行业","AI+确定性计算","B2B","12种语言"],
+    why:"前人踩坑换来的关键取舍：AI 只负责读图，数学用普通代码算——又便宜又每次结果一致。客户大多从 Google 来，没投广告。",
+    learn:"别让 AI 干它不擅长的精确计算；把 AI 放在「理解非结构化输入」的位置，确定性部分用代码。前 3 个项目死掉的经验比这个产品的收入更值钱。",
+    src:"Indie Hackers 亲自复盘", srcurl:"https://www.indiehackers.com/post/i-dropped-out-of-college-burned-money-on-two-startups-and-killed-a-third-myself-the-fourth-finally-grows-every-month-8617EPN3x1vfOf75S6Y3"
+  },
+  {
+    id:"f-recus", name:"Recus", initials:"RC", color:"linear-gradient(135deg,#7c3aed,#4c1d95)",
+    maker:"@jeetvanii", handle:"@jeetvanii", xurl:"https://x.com/jeetvanii", url:"",
+    revenue:"$2,000 MRR", revSub:"Twitter 贡献几乎为零", evidence:"C", when:"2026-11",
+    what:"给网站做 AI 自动化测试：给一个 URL，它学习你的界面和关键流程，在真实浏览器里跑探索性测试，生成带操作日志、视频、截图、Playwright trace 的 bug 报告，可推 Slack。",
+    tags:["AI 测试","QA","开发工具","非社媒获客"],
+    why:"早期收入几乎不来自社媒，说明直接访问、搜索和口碑也能撑起 MRR。不必默认社交是唯一引擎。",
+    learn:"社媒只是渠道之一；先看清你的真实转化来源。另外「让 AI 先理解界面再生成检查」比传统脚本自动化维护成本低，是个清晰的产品切口。",
+    src:"SoloEZ 周刊 168 期转述原帖", srcurl:"https://www.soloez.com/weekly/soloez-168"
+  },
+  {
+    id:"f-podhoc", name:"Podhoc", initials:"PH", color:"linear-gradient(135deg,#e11d48,#9f1239)",
+    maker:"@pelayocodes（单人）", handle:"@pelayocodes", xurl:"https://x.com/pelayocodes", url:"",
+    revenue:"€1,080 MRR", revSub:"从 €331 涨上来的", evidence:"C", when:"2026-11",
+    what:"把网页文章、YouTube 视频、PDF 或粘贴的文字变成可听的播客，选音色、语言、风格、时长即可下载或收听。支持 73 种语言、私有播客、Apple Watch / Garmin / Telegram。",
+    tags:["文本转音频","单人","免费+订阅","NotebookLM 替代"],
+    why:"定位成「碎片时间消化长内容」的替代方案，核心价值不只是 TTS，而是概念提取、内容重构和按学习偏好适配。",
+    learn:"用免费档覆盖英西语和公开样片导流，付费靠语言数 / 风格数 / 私有内容 / 自动化深度分层——这是很标准的单人 SaaS 阶梯。",
+    src:"SoloEZ 周刊 168 期转述原帖", srcurl:"https://www.soloez.com/weekly/soloez-168"
+  },
+  {
+    id:"f-budget", name:"Budget Bestie", initials:"BB", color:"linear-gradient(135deg,#ec4899,#be185d)",
+    maker:"女性向预算 App", handle:"@rsalimx", xurl:"https://x.com/rsalimx", url:"",
+    revenue:"$20K / 月", revSub:"单条短视频 3000 万+ 播放", evidence:"C", when:"2026-11-30",
+    what:"把抽象的预算管理变成有叙事感的故事化体验，靠一条短视频爆了 3000 万播放。",
+    tags:["消费级 App","短视频获客","女性向","叙事化"],
+    why:"和 Recus 形成鲜明对比：一个靠情绪张力在短视频传播，一个靠搜索和直接需求。两条路都能通，关键是选对和你产品匹配的渠道。",
+    learn:"工具类也可以靠内容出圈——把枯燥的功能包装成有情绪、有故事、可分享的体验，比罗列功能点更容易被传播。",
+    src:"SoloEZ 周刊 168 期转述原帖", srcurl:"https://www.soloez.com/weekly/soloez-168"
+  },
+  {
+    id:"f-shipped21", name:"$1K–$10K/月 群体", initials:"21", color:"linear-gradient(135deg,#0f9d6e,#047857)",
+    maker:"Shipped & Paid 收入报告样本", handle:"", xurl:"", url:"",
+    revenue:"21 个 app", revSub:"中位数 $2,695/月", evidence:"A", when:"2026-11-30",
+    what:"一份对 68 个 AI 构建应用的收入统计：其中 21 个落在每月 $1,000–9,999 区间，17 个经支付渠道验证。用得最多的工具是 Claude Code(10)、OpenAI Codex(5)、Cursor(4)；最常被提到的获客渠道是 X(13)、SEO(10)、公开构建(7)、Reddit(6)。",
+    tags:["行业数据","AI 构建","获客渠道","中位数"],
+    why:"这是比头部案例更有参考价值的「腰部样本」——它告诉你普通人做出来大概是什么量级、用什么工具、靠什么渠道。",
+    learn:"把目标定在「每月 $1K–$10K」这个区间是现实的。渠道上 X 和 SEO 依然是主力，但 Reddit 正在成为可观的第三极。",
+    src:"Shipped & Paid 2026 年 11 月收入报告", srcurl:"https://shippedandpaid.com/revenue/1k-to-10k-a-month"
+  }
+];
+
+/* ================= 扩展案例库：健康 / 习惯 / 窄工具（原文 + 我的看法分层） ================= */
+const MORE = [
+  {
+    id:"m-gainframe", name:"GainFrame", initials:"GF", color:"linear-gradient(135deg,#14b8a6,#0d9488)",
+    maker:"Michael Rode（@mjrode）· 一人", handle:"@mjrode", xurl:"https://x.com/mjrode", url:"https://gainframe.app",
+    revenue:"$2,498 MRR", revSub:"480 订阅 · 一人公司", evidence:"A", when:"2026-11-23", grp:"健康身体",
+    what:"上传健身进度照，AI 估算体脂和肌肉、做前后对比，再给一份计划。分数明确标注为应用估算、非医疗测量。免费下载 + Pro 订阅（$5.99/月、$39.99/年）。",
+    tags:["健身","照片估算","一人","SEO获客"],
+    quote:"Paid ads first ($5,674 over three months), then stopped on 10 May 2026. After that, a blog and free tools on gainframe.app, comic carousels on TikTok and Instagram, and a founding-creator programme.（先投广告，三个月花掉 $5,674，5 月 10 日全停；之后靠博客、免费工具、TikTok/Instagram 漫画内容和创始人计划。）",
+    why:"广告没回本就果断停掉，转向自己能掌控的搜索和内容。收入经 RevenueCat 验证（TrustMRR 读数是 $2,498/月），创始人自报净利润率约 60%。",
+    learn:"可复制的不是「AI 看照片测体脂准不准」，而是「照片进 → 估算出 → 对准一个用户本来就在追踪的目标」。他 2026 年 2 月才上线，几个月就跑起来——注意这个赛道他刻意避开了医疗宣称。",
+    src:"ProofOfIncome / TrustMRR 读 RevenueCat", srcurl:"https://www.proofofincomeai.com/case-gainframe"
+  },
+  {
+    id:"m-personalbest", name:"Personal Best", initials:"PB", color:"linear-gradient(135deg,#0ea5e9,#0369a1)",
+    maker:"Shaun Donnelly（伦敦）· 一人", handle:"", xurl:"", url:"",
+    revenue:"$3,630 MRR", revSub:"50 万下载 · 年收入 $45K", evidence:"A", when:"2025-12-31", grp:"健康身体",
+    what:"iPhone/iPad/Apple Watch App，读取 Apple Health 里已有的运动数据（Strava、Peloton、Nike Run Club 写入的），做成统计、动画回放、目标、榜单和可分享的图片。零额外设置。",
+    tags:["健身","HealthKit","ASO","长线复利"],
+    quote:"Monthly recurring revenue finished the year at $3,630, up 31% from $2,769 a year earlier. Total sales for 2025 came in at $45,000... this growth happened while downloads actually fell, from 180,000 in 2024 to 137,000 in 2025, with monthly active users holding steady at around 42,000.（收入涨了，下载反而降了，月活稳在 4.2 万。）",
+    why:"他 2020 年当业余项目做，2022 年才加订阅，约两年才有第一个付费用户。2025 年增长几乎全来自 App Store 内部：Apple 推荐、自然搜索、ASO，没投广告。",
+    learn:"两条硬道理：① 收入与下载可以反向走，留存和转化比拉新重要；② 建在用户已经信任的平台之上（读 Apple Health），零设置就是最大的护城河。这是「慢功夫复利」的样本，别指望三个月见钱。",
+    src:"Startup Founder Stories / Codakuma 2025 复盘（RevenueCat 数据）", srcurl:"https://startupfounderstories.com/stories/shaun-donnelly-personal-best-3630-mrr"
+  },
+  {
+    id:"m-pepai", name:"Pep AI", initials:"PA", color:"linear-gradient(135deg,#8b5cf6,#5b21b6)",
+    maker:"Cedric Roberge（22 岁学生）· 一人", handle:"", xurl:"", url:"",
+    revenue:"$60K MRR", revSub:"近 2000 订阅 · 47 天破 $10K", evidence:"B", when:"2026-05", grp:"健康身体",
+    what:"GLP-1 减重针和肽类的记录工具：记剂量、剩余库存、注射部位、副作用、体重，明确声明不是医疗建议。用 Replit + Claude 快速搭建，2026 年 2 月中上线。",
+    tags:["GLP-1","极窄人群","社区验证","达人大规模"],
+    quote:"one Reddit post drove more than 300 downloads in 48 hours, and the launch reached 2,000 users and more than $4,000 revenue in two weeks（一条 Reddit 帖 48 小时带来 300+ 下载；两周 2000 用户、超 $4,000 收入）……首个小时就有人付费。",
+    why:"第一版只解决「把混乱的记录理清楚」，不是医疗建议引擎。先去 Reddit/Discord 找到已经在抱怨记录麻烦的人。后来一个月花 $30K 找达人、当月带来约 $60K 收入——但那是在社区验证之后。",
+    learn:"这是「选人群比拼功能更重要」的极端样本：买家正承受高风险、反复出现的记录痛点。注意他的顺序——先免费社区验证，再上付费达人。别倒过来。健康产品务必写明「非医疗建议」。",
+    src:"Startup Founder Stories / MRR Story", srcurl:"https://startupfounderstories.com/stories/cedric-roberge-pep-ai-60k-mrr-glp1-tracker"
+  },
+  {
+    id:"m-bpmonitor", name:"Easy BP Monitor", initials:"BP", color:"linear-gradient(135deg,#ef4444,#b91c1c)",
+    maker:"Borys Kusmirek · 一人", handle:"", xurl:"", url:"https://apps.apple.com/app/easy-blood-pressure-monitor/",
+    revenue:"$236 MRR", revSub:"153 订阅 · 累计 $3,340", evidence:"A", when:"2026-12-02", grp:"健康身体",
+    what:"用手机摄像头扫血压计屏幕，自动读出收缩压/舒张压/脉搏，不用手输。可关联用药、生成 PDF 报告给医生、同步 Apple Health、无需账号、数据本地存、34 种语言。",
+    tags:["血压","拍照识别","ASO","无账号"],
+    quote:"Growth is 100% organic (ASO) — no paid ads dependency. No infra costs (near-100% margin) and low maintenance. Big evergreen niche (blood pressure tracking).（增长 100% 来自 ASO，无付费广告依赖；无基础设施成本、接近 100% 毛利、维护成本低。）",
+    why:"这正是你提到的「拍照识别」思路——但它识别的是血压计屏幕上的数字（结构化、可验证），而不是模糊的一盘菜。这是它能成立的关键。",
+    learn:"选「可验证的识别对象」，别选「靠猜的识别对象」。数据本地存、无账号、能导出 PDF 给医生——这些细节把工具变成「值得付费」。100% ASO 获客说明长尾搜索词的力量。",
+    src:"TrustMRR 读 RevenueCat", srcurl:"http://trustmrr.com/startup/easy-blood-pressure-monitor"
+  },
+  {
+    id:"m-livity", name:"Livity", initials:"LV", color:"linear-gradient(135deg,#334155,#0f172a)",
+    maker:"Martynas Narijauskas（前 Vinted 员工）· 一人", handle:"", xurl:"", url:"",
+    revenue:"€1M+ 年收入", revSub:"同比 5 倍 · 零外部融资", evidence:"B", when:"2026", grp:"健康身体",
+    what:"隐私优先的睡眠与健康追踪：所有生物特征计算都在本机完成，健康数据不离开手机。把 Apple Watch/iPhone 的 HRV、睡眠阶段、压力数据变成恢复、睡眠和训练分数。PRO €3.99/周–€32.99/年。",
+    tags:["睡眠","隐私优先","on-device","自筹营销"],
+    quote:"他把自己的 Vinted 股票卖掉来资助营销；已退出 Apple 小企业计划（年营收超 $1M、佣金从 15% 变 30%），他称这是 the best problem to have。",
+    why:"在一个被说成「商品化」的赛道里，单人、零融资、靠消费者增长直觉跑赢了拿风投的对手。2024 年近零 → 2025 年中约 €250K → 2026 年破 €1M。",
+    learn:"分发的杠杆比产品更关键。「隐私 / on-device」本身能成为差异点，但真正拉开差距的是增长能力。这也是个提醒：健康赛道做得好是能到七位数的，不是只有小钱。",
+    src:"ARR Club", srcurl:"https://www.arr.club/livity/livity-passed-1m-revenue-in-2026"
+  },
+  {
+    id:"m-needled", name:"Needled", initials:"ND", color:"linear-gradient(135deg,#6366f1,#3730a3)",
+    maker:"一人（合作创作者做 TikTok）", handle:"", xurl:"", url:"",
+    revenue:"$78 MRR", revSub:"$35/月净利 · 62% 试用转化", evidence:"A", when:"2026-11", grp:"健康身体",
+    what:"GLP-1 注射追踪：记每次注射和体重、看笔里还剩几针、到点提醒，并按公开药代数据估算当前药物浓度。不存药名和剂量。$4.99/月 或 $29.99/年。",
+    tags:["GLP-1","极窄切口","TikTok","在售"],
+    quote:"822 downloads in the last 6 months; 78% finish onboarding and 62% of trials convert to paid. I have never paid for acquisition.（6 个月 822 次下载，78% 完成引导，62% 试用转付费；从没为获客花过钱。）",
+    why:"极窄的切口 + 明确的重复动作（记注射），转化漏斗很健康。但 MRR 从 9 月起走平，下载从每周 50 掉到 13——这正是「越小越好」的代价：天花板低，项目正在出售。",
+    learn:"窄是双刃剑：能让你快速起来，也决定你能走多远。买它之前先想清楚「这个人群够不够大、会不会消失」。Apple 对健康 App 审核很严，这是个真实的运营风险。",
+    src:"SideProjectors（RevenueCat 可核）", srcurl:"https://www.sideprojectors.com/project/117711/needled-glp-1-injection-tracker"
+  },
+  {
+    id:"m-zenit", name:"Zenit", initials:"ZN", color:"linear-gradient(135deg,#a855f7,#6b21a8)",
+    maker:"Pedro Perez（西班牙）· 一人 7 个 App 之一", handle:"", xurl:"", url:"",
+    revenue:"$4,358 MRR", revSub:"754 订阅 · 挂牌 $125K", evidence:"A", when:"2026-11-23", grp:"习惯心理",
+    what:"心理健康 App：每日心情记录、情绪签到、习惯养成，一只友好的猫头鹰做引导。9 个月做到 754 订阅。$9.99/月或$49.99/年。",
+    tags:["心理健康","角色化","硬付费墙","订阅"],
+    quote:"charges before it shows anything: every feature sits behind a subscription. There is no free tier.（先收费再展示：所有功能都在订阅之后，没有免费档。）",
+    why:"在最拥挤的 Health & Fitness 订阅品类里，靠一个角色（猫头鹰）+ 硬付费墙做到 $4,358 MRR，37 个评分 4.6 星。",
+    learn:"「一个角色 / 人格」能同时成为记忆点和留存钩子——对比 Habit Pixel 的像素画、Waterllama 的羊驼。硬付费墙是激进但可行的定价实验，值得小步试。",
+    src:"Oddig RevenueCat 拆解", srcurl:"https://oddig.com/reports/zenit-revenue-teardown"
+  },
+  {
+    id:"m-habitkit", name:"HabitKit", initials:"HK", color:"linear-gradient(135deg,#22c55e,#15803d)",
+    maker:"Sebastian（德国）· 一人", handle:"@sebastianroehl", xurl:"", url:"https://habitkit.app",
+    revenue:"$35.5K MRR", revSub:"2025 年 $15K · 翻倍", evidence:"A", when:"2026-12-06", grp:"习惯心理",
+    what:"极简习惯追踪 App（Flutter，一人开发）。前 6 个月下载不到 12 个，如今 30 万+下载，月运行成本仅几百美元。",
+    tags:["习惯","极简","Stripe验证","一人"],
+    quote:"HabitKit had fewer than 12 downloads in its first six months. Today it reports $15K MRR from more than 300K downloads and costs only a few hundred dollars a month to run.（前六个月不到 12 个下载，如今 $15K MRR、30 万下载，月成本几百美元。）",
+    why:"最「无聊」的品类，靠极简 + 长期坚持做到单人 $35.5K MRR（Stripe 验证）。67% 的习惯类 App 靠 App Store 搜索获客。",
+    learn:"习惯类用户频繁换 App、按设计选——这反而给「一个记忆点 + 极简」的新人留了门。基础打卡免费、深度统计/无限习惯收费。前 6 个月几乎没人用，别在那阶段就放弃。",
+    src:"Profitable.app / ProvenStartups", srcurl:"https://profitable.app/companies/habitkit.app"
+  },
+  {
+    id:"m-habitpixel", name:"Habit Pixel", initials:"HP", color:"linear-gradient(135deg,#f59e0b,#b45309)",
+    maker:"Hirvesh Munogee（毛里求斯）· 一人", handle:"", xurl:"", url:"",
+    revenue:"$1,007 MRR", revSub:"8 个月 · 零付费投放", evidence:"B", when:"2026-01-03", grp:"习惯心理",
+    what:"像素风习惯打卡：每次打卡填一个像素，连续打卡长成一幅像素画。iOS + Android 跨平台，他自己一直坚持不了习惯才做的。",
+    tags:["习惯","游戏化","PPP定价","本地化"],
+    quote:"别 ship 一个 tracker，ship 一个用户带不走的产物。（Case Distillery 提炼）功能一个周末能抄完，但 6 个月里用户自己画出来的像素格搬不走。",
+    why:"MRR 曲线：$28（6 月）→ $208（11 月初）→ $840（12 月）→ $1,007（1 月）。最后 60 天同时叠了四个动作：PPP 定价、12 语本地化、黑五 5 折、Uneed 上线卡在元旦决议季。",
+    learn:"护城河是「用户已经画出来的那张像素格」——用艺术表达的切换成本。PPP 定价一个下午就能被抄，像素格抄不走。这是「在做的事之外，给用户留下一样带不走的东西」的典范。",
+    src:"Indie Hackers / Case Distillery", srcurl:"https://www.indiehackers.com/post/684b6c056d"
+  },
+  {
+    id:"m-sobertracker", name:"Sober Tracker", initials:"ST", color:"linear-gradient(135deg,#3b82f6,#1d4ed8)",
+    maker:"Ivan Terekhin（@Vanka，格鲁吉亚）· 一人", handle:"@Vanka", xurl:"", url:"",
+    revenue:"$3,000 / 28天", revSub:"整个产品组合", evidence:"B", when:"2026-05", grp:"习惯心理",
+    what:"隐私优先的戒酒追踪：数清醒天数、算省下的钱、看进度。他还有一个健康小 App 组合（Smoke / Water / WinFast / Anxiety Pulse / Supplement Tracker / Ctrl+Neck）。",
+    tags:["戒断","隐私优先","产品组合","ASO"],
+    quote:"I just wanted something that was mine. Private. Simple. Focused.（我只想要一个属于我的、私密的、简单的、专注的东西。）——Launch first, optimize later：先上线，攒 10 天真实数据再迭代。",
+    why:"从自己戒酒的真实挣扎出发。MVP 只有三个功能：天数计数器、省钱计算器、进度追踪。没有社交、没有云同步、没有账号。从 $300 MRR 涨到 $3,000/28 天。",
+    learn:"「隐私优先 + 极简」本身就是卖点——别人的产品塞满社交和通知，你反着做。另一个打法值得学：一个痛点做成一个小 App，多个小 App 组成组合，比做一个大而全的更适合一人。",
+    src:"MRR Story", srcurl:"https://www.mrrstory.com/stories/from-10day-to-3kmo-his-simple-subscription-switch"
+  },
+  {
+    id:"m-caldef", name:"Caldef", initials:"CD", color:"linear-gradient(135deg,#f97316,#c2410c)",
+    maker:"Cedric（菲律宾市场）· 一人", handle:"", xurl:"", url:"https://caldefapp.com/",
+    revenue:"$280 MRR", revSub:"8000 下载 · 转化仅 1.6%", evidence:"B", when:"2026-09", grp:"饮食记录",
+    what:"AI 食物热量追踪：打字或拍照识别菲律宾/非西方食物，本地化引导，$3/月面向新兴市场。创始人自己曾肥胖+高血压，用它两个月减重 13kg。",
+    tags:["饮食","反面教训","低价市场","个人故事"],
+    quote:"Almost all my growth came from reaching more people, not from converting them better. My conversion rate barely moved from 1.4% to 1.6.（增长几乎全来自触达更多人，转化率几乎没动——每个下载只值 $0.035 MRR。）",
+    why:"下载涨 8 倍、MRR 涨 8 倍，听起来不错，但 130 订阅、$280 MRR、1.6% 转化——这是个诚实的「看起来热闹、实际赚得少」样本。5 个月、$0 广告。",
+    learn:"个人故事（减重 13kg、血压恢复正常）是最强获客点——人们不要企业化的健康 App，要「有人走过我这条路」做的工具。但故事不能替代付费墙：1.6% 转化说明漏斗必须专门优化。这也是拍照算热量类目的真实收入上限提醒。",
+    src:"Indie Hackers（创始人 5 个月复盘）", srcurl:"https://www.indiehackers.com/post/from-1-000-to-8-000-downloads-and-35-to-280-mrr-5-months-of-growing-an-ai-calorie-tracker-with-0-ads-ec8983e67f"
+  },
+  {
+    id:"m-fitkofer", name:"FitKofer", initials:"FK", color:"linear-gradient(135deg,#0ea5e9,#075985)",
+    maker:"塞尔维亚单人开发者", handle:"", xurl:"", url:"https://www.fitkofer.rs/brojac",
+    revenue:"$207 MRR", revSub:"52 订阅 · 近30天 $333", evidence:"A", when:"2026-12-07", grp:"饮食记录",
+    what:"面向塞尔维亚语使用者的热量追踪：本地食物数据库、条码扫描、拍照识别、营养标签 OCR、快速文本输入。RSD 499/月。启动成本约 $124，75% 工作自动化。",
+    tags:["饮食","本地化","OCR标签","低成本"],
+    quote:"Pick a country big apps serve badly. Build the local food list they are missing. Add photo and label reading to save typing. Price in the local currency.（选一个大 App 服务得很差的国家和语言，建它们缺的本地食物清单，加拍照和标签识别省去打字，用本币定价。）",
+    why:"大 App 不懂本地菜，这就是缝隙。TrustMRR 读 RevenueCat：近 30 天 $333、MRR $207、累计 $1,726。收入不高但真实、成本极低。",
+    learn:"你的「医学背景 + 中文/本地场景」完全可以这样用：做通用大厂照顾不到的本地化饮食/健康工具。风险要认清：市场小、照片估算会错、大厂可能补上本地食物——所以护城河要放在本地数据和使用习惯上。",
+    src:"PrintCash with AI / TrustMRR", srcurl:"https://printcashwithai.com/stacks/calorie-tracker-for-serbian-and-balkan-food-fitkofer"
+  },
+  {
+    id:"m-bearable", name:"Bearable", initials:"BE", color:"linear-gradient(135deg,#06b6d4,#0e7490)",
+    maker:"Bearable（团队规模未披露）", handle:"", xurl:"", url:"",
+    revenue:"~$5K/月（估算）", revSub:"1.07 万评分 · 4.6★", evidence:"C", when:"2026", grp:"饮食记录",
+    what:"症状、心情、经期追踪：把慢性病/健康问题和日常习惯、饮食关联起来，帮用户找出「什么让我的症状变差」。",
+    tags:["症状追踪","关联分析","估算收入"],
+    quote:"第三方估算 ~$5K/月（区间 $4K–$8K），来自 app-intelligence 推算，非创始人自报，只作方向参考。",
+    why:"属于「把记录变成洞察」的健康工具——用户不是要记数字，是要知道「什么让我的症状变差」。",
+    learn:"这类「关联分析」型工具，正好落在你医学背景能发挥的地方：你能判断哪些关联有意义、哪些是伪科学——这是你区别于普通开发者的真壁垒。但收入数字是估算，别当真。",
+    src:"Bumetric 估算", srcurl:"https://bumetric.com/p/a:com.bearable"
+  },
+  {
+    id:"m-fasting", name:"Fasting Tracker", initials:"FT", color:"linear-gradient(135deg,#f59e0b,#92400e)",
+    maker:"Municorn Limited", handle:"", xurl:"", url:"",
+    revenue:"~$5K/月（估算）", revSub:"4807 评分 · 4.7★", evidence:"C", when:"2026", grp:"习惯心理",
+    what:"轻断食计时器，跟踪断食窗口与身体状态。同类的 Zero（轻断食 + 付费指导）被估到约 $300K/月。",
+    tags:["轻断食","习惯","估算收入"],
+    quote:"第三方估算 ~$5K/月，12 个月预测 $5.2K–$10.8K；同赛道 Zero 估算约 $300K/月。均为 app-intelligence 推算，非支付验证。",
+    why:"习惯类通用打法：免费计时器让习惯先形成，付费卖指导、统计、无限项目。这是一个被验证过很多次的模型。",
+    learn:"「免费养成习惯 + 付费卖深度」是健康习惯类的标准结构。难点不在功能，在让用户坚持到第 21 天——这也是你该想清楚的核心问题。",
+    src:"Bumetric 估算", srcurl:"https://bumetric.com/p/6470460463"
+  },
+  {
+    id:"m-calorie-truth", name:"拍照算热量的真相", initials:"!", color:"linear-gradient(135deg,#dc2626,#7f1d1d)",
+    maker:"NIH / NIDDK 研究 + 中美媒体实测", handle:"", xurl:"", url:"",
+    revenue:"避坑依据", revSub:"4 款主流 app 实测", evidence:"A", when:"2026-07", grp:"避坑判断",
+    what:"NIH 附属研究测 MyFitnessPal / LoseIt / CalAI / Appediet：每餐平均低估 250–345 大卡、约 30g 脂肪。中国媒体实测：同一顿饭各 app 相差最高 500 大卡，西葫芦被识别成牛油果。",
+    tags:["反面教材","拍照识别","避坑","研究"],
+    quote:"AI 未必告诉你精确数字，但如果每天拍下所有入口之物，那些被忽略的加餐就再也藏不住了。——浙江省立同德医院内分泌科王晓丽（光明网 2026-09）",
+    why:"这直接决定了你「拍照识别」该怎么做：别把卖点放在「算得准」（目前没人做到），放在「让用户看见自己吃了什么」。一个真实病例里，反复减重失败的人发现问题根本不是正餐，而是办公室里的奶茶和零食。",
+    learn:"识别对象要可验证（包装标签、条码、血压计屏幕），别依赖平面视觉去猜中餐的油和勾芡。这是你做健康工具最该守住的技术判断——把这件事想透，你就已经比大多数跟风者领先了。",
+    src:"ScienceDaily（NIDDK 研究）/ 光明网实测", srcurl:"https://sciencedaily.com/releases/2026/07/260726015237.htm"
+  },
+  {
+    id:"m-benchmark", name:"一人公司收入基准", initials:"SB", color:"linear-gradient(135deg,#64748b,#334155)",
+    maker:"BigIdeasDB（3700+ 产品聚类）", handle:"", xurl:"", url:"",
+    revenue:"行业数据", revSub:"$500–5000/月是现实目标", evidence:"A", when:"2026-08", grp:"避坑判断",
+    what:"800+ 产品在 $500–$5K MRR 区间，均值 $1,698、中位 $1,265；全部产品中位数只有 $50/月。$20K+ 的 130+ 产品大多已经雇人。",
+    tags:["行业数据","收入基准","现实预期"],
+    quote:"The biggest group by a wide margin is the bottom one, and its median is $50 a month. That is the base rate. Any plan that assumes you skip that tier is a plan built on the exception.（最大的一组是最底层，中位数每月 $50——这是基准率。任何假设你能跳过这一层的计划，都建立在例外之上。）",
+    why:"做产品前该有的预期锚：$1K–$5K MRR 是「一人、低成本、一两年稳定干」的真实收入。上面那些 $60K 的是极少数，不是你该对标的目标。",
+    learn:"把目标定在 $1K–$5K/月。限制因素是客服负担而不是工程能力——从第一天就设计成低接触。这条数据能帮你躲开幸存者偏差。",
+    src:"BigIdeasDB", srcurl:"https://bigideasdb.com/one-person-business-ideas-2026"
+  },
+  {
+    id:"m-vertical-health", name:"值得做的赛道排名", initials:"VR", color:"linear-gradient(135deg,#8b5cf6,#4c1d95)",
+    maker:"BigIdeasDB / AppPricer（13.6 万+ 评论分析）", handle:"", xurl:"", url:"",
+    revenue:"选品依据", revSub:"垂直健康排第一", evidence:"C", when:"2026", grp:"避坑判断",
+    what:"给单人开发者的赛道排名：垂直健康健身（产后、病症专属）、理财助手、单一功能 AI 工具、考前冲刺、宠物/植物。共同点是每日习惯、明确的省钱、或无法忽视的截止日。",
+    tags:["选品","垂直健康","方法论"],
+    quote:"Generic fitness apps are a graveyard. Narrow ones aren't. A postpartum recovery app or a diabetes-specific meal tracker solves a problem broad platforms ignore, and users who feel understood stick around.（通用健身 App 是坟场，窄的不是。产后恢复、糖尿病专属饮食追踪解决大平台忽略的问题，感到被理解的用户会留下来。）",
+    why:"这从数据层面印证了「窄健康 > 泛工具」的判断。定价惯例 $4.99–$19.99/月。",
+    learn:"你的医学背景最适合「病症专属」的健康工具——但停在记录/教育/提醒，不碰诊断治疗。选一个有明确重复动作的人群，比做一个万能健康 App 有希望得多。",
+    src:"AppPricer", srcurl:"https://www.apppricer.com/blog/profitable-app-niches"
+  },
+  {
+    id:"m-microtol", name:"微工具真实时间线", initials:"MT", color:"linear-gradient(135deg,#0ea5e9,#1e40af)",
+    maker:"Jake's Insights（Product Hunt 样本）", handle:"", xurl:"", url:"",
+    revenue:"行业数据", revSub:"90 天破 $500 MRR", evidence:"C", when:"2026-05", grp:"避坑判断",
+    what:"2026 年 Q1 有 87 个微 SaaS 在发布 90 天内突破 $500 MRR，多数由单人开发、6 周内做出。首个付费客户平均要 8–12 周（含构建、发布、发布后推广）。",
+    tags:["微工具","时间线","Product Hunt"],
+    quote:"Product Hunt alone won't sustain growth — it's a launch spike, not a distribution channel; the devs who win pair it with SEO or a niche community.（Product Hunt 本身撑不起增长——它是发布峰值，不是分发渠道；赢家都把它和 SEO 或垂直社区搭配。）",
+    why:"发布后流量会掉 80–90%，多数人在这里放弃。撑过去的人靠 SEO、垂直社区、认真回帖，在 3–5 个月做到 $500–$1,500 MRR。",
+    learn:"别把一次爆发当成功。把「发布后的无聊中段」当成常态，提前想好 SEO 或社区这种能复利的分发渠道。这是你从「做了几个没兴趣」走向「做出能活的产品」要跨的坎。",
+    src:"Jake's Insights", srcurl:"https://jakeinsight.com/side-income/2026-05-08-build-a-microtool-and-list-on-product-hunt-for-inc"
+  }
+];
+
+/* ================= 开发者观点卡 ================= */
+const QUOTES = [
+  {
+    id:"q-ship", who:"Pieter Levels", initials:"PL", color:"#4f46e5", topic:"行动",
+    quote:"快速发布，快速验证。代码只是发布的手段，不是目的。",
+    take:"别把时间花在打磨完美代码上。先做出来给人看、给人用，用反馈决定下一步。",
+    src:"Lex Fridman 播客", srcurl:"https://juejin.cn/post/7650396420198678568"
+  },
+  {
+    id:"q-5050", who:"Jon Yongfook（Bannerbear 月入 $4.8 万）", initials:"JY", color:"#0284c7", topic:"时间分配",
+    quote:"Almost from the beginning I have employed a 50:50 split between coding and marketing for my SaaS product.",
+    take:"写代码和做营销各占一半，一周写一周推，两周一个循环。技术好不等于有人知道你的产品。",
+    src:"Bannerbear 作者博客 / 稀土掘金整理", srcurl:"https://juejin.cn/post/7650396420198678568"
+  },
+  {
+    id:"q-ads", who:"Tony Dinh（TypingMind 年入 $1M+）", initials:"TD", color:"#7c3aed", topic:"获客",
+    quote:"I tried to run paid ads and sponsorships, but the results were terrible, so I stopped.",
+    take:"他没花钱买流量，增长几乎全来自 Reddit 口碑和 X 日常发帖；现在每天工作 4 小时，还把发推算作工作。",
+    src:"Tony Dinh Substack / 稀土掘金整理", srcurl:"https://juejin.cn/post/7650396420198678568"
+  },
+  {
+    id:"q-painkiller", who:"Marc Lou", initials:"ML", color:"#e11d48", topic:"选题",
+    quote:"Focus on painkillers, not vitamins.",
+    take:"做止痛药，不做维生素——优先解决用户迫切、愿意马上掏钱的问题，而不是「有也不错」的功能。",
+    src:"《My solopreneur story》/ Mingnify 整理", srcurl:"https://mingnify.com/zh/blog/p/marc-lou-indie-hacker/"
+  },
+  {
+    id:"q-shipfast", who:"Marc Lou", initials:"ML", color:"#e11d48", topic:"行动",
+    quote:"Start, then think. Don't fall in love with your code.",
+    take:"先做再想，哪怕想法看起来很蠢也要快速落地；别迷恋自己的代码，市场不认就换。",
+    src:"Mingnify 整理 Marc Lou 经验", srcurl:"https://mingnify.com/zh/blog/p/marc-lou-indie-hacker/"
+  },
+  {
+    id:"q-models", who:"Marc Lou", initials:"ML", color:"#e11d48", topic:"心态",
+    quote:"Find your models.",
+    take:"创业初期孤独、没反馈时容易迷茫。先找到你的榜样（Marc 的是 Pieter Levels 和 Danny Postma），照着方向走能坚持下去。",
+    src:"Mingnify 整理 Marc Lou 经验", srcurl:"https://mingnify.com/zh/blog/p/marc-lou-indie-hacker/"
+  },
+  {
+    id:"q-evidence", who:"公开构建方法（SoloBiz 提炼）", initials:"BIP", color:"#0f9d6e", topic:"公开构建",
+    quote:"如果没有截图、没有数字、没有演示，那不是公开构建，那是公开说话。",
+    take:"贴证据不贴公告。可核实的收入截图、演示、修 bug 过程，才是陌生人愿意相信并转化成的东西。",
+    src:"SoloBiz《公开开发》", srcurl:"https://solobiz.cc/zh/stories/build-in-public-method"
+  },
+  {
+    id:"q-badmonth", who:"Marc Lou 2026-10 复盘", initials:"ML", color:"#e11d48", topic:"公开构建",
+    quote:"R.I.P. ShipFast and CodeFast（ShipFast 从月入 12.6 万美元跌到 2,000 美元）",
+    take:"坏月份照贴，再贴你打算怎么办。只分享胜利那是广告；分享整盘生意，你才有品牌。观众跟的是创始人，不是产品。",
+    src:"SoloBiz《公开开发》", srcurl:"https://solobiz.cc/zh/stories/build-in-public-method"
+  },
+  {
+    id:"q-audience", who:"Launch Playbook 研究（aimarketinglift）", initials:"LP", color:"#d97706", topic:"获客",
+    quote:"先有受众，再发产品。成功的独立产品不是产品足够好突然火了，而是发布前已经有一群人在等。",
+    take:"不过别被「17 天百万 ARR」误导——Levels 在 PhotoAI 前做了近十年、几十个产品。可复制的是持续发布和提前积累。",
+    src:"AI Marketing Lift 发布打法", srcurl:"https://aimarketinglift.com/blog/indie-developer-launch-playbook"
+  },
+  {
+    id:"q-community", who:"387 个产品发布研究", initials:"387", color:"#0891b2", topic:"获客",
+    quote:"Indie Hackers 深度参与帖转化率 23.1%，Product Hunt 只有 3.1%。",
+    take:"用户更信一段真实旅程，而不是精致的宣传海报。先花 2-4 周在社区回答问题、帮助别人，再发自己的故事。",
+    src:"AI Marketing Lift 引用研究", srcurl:"https://aimarketinglift.com/blog/indie-developer-launch-playbook"
+  },
+  {
+    id:"q-trap", who:"Launch Playbook 研究", initials:"LP", color:"#d97706", topic:"公开构建",
+    quote:"Build in Public 最容易吸引来的，往往是其他开发者。",
+    take:"先问一句：我正在吸引的人，是不是未来会买我产品的人？如果你卖给律师或电商卖家，开发者粉丝可能不会变成收入。",
+    src:"AI Marketing Lift 发布打法", srcurl:"https://aimarketinglift.com/blog/indie-developer-launch-playbook"
+  },
+  {
+    id:"q-content", who:"一人公司内容指南", initials:"OC", color:"#6366f1", topic:"公开构建",
+    quote:"一篇深度博客 → 拆成 5-10 条推文 → newsletter 一个板块 → 5 分钟视频 → Reddit/IH 帖 → 中文版发即刻/V2EX。",
+    take:"内容为王但要复用。一次创作在多个渠道流转，才能让一个人也维持持续曝光。",
+    src:"One Person Company 完全指南", srcurl:"https://www.onepersoncompany.one/tutorials/building-in-public"
+  }
+];
+
+/* ================= 真实案例数据 ================= */
+const CASES = [
+  {
+    id:"photoai", name:"Photo AI", initials:"PA", color:"linear-gradient(135deg,#7c3aed,#4f46e5)",
+    maker:"Pieter Levels", handle:"@levelsio", xurl:"https://x.com/levelsio", url:"https://photoai.com",
+    cat:"AI 图像", model:"订阅", evidence:"B", date:"2023-02", revRank:96,
+    revenue:"$132K–138K / 月", revenueNote:"2025 年 11 月，占其总收入约 70%",
+    desc:"上传照片生成专业写真。一个人、一台笔记本，做出年入数百万美元的产品组合，Photo AI 是其中的主力。",
+    tags:["AI 写真","头像","订阅","SEO","build in public"],
+    learn:"把自己做成分发渠道——几十万 X 粉丝 + 长期公开构建，上线即有预验证的受众。技术反而极简：PHP + jQuery + 单个 index.php，不搞 SPA 和微服务。",
+    copy:"把成熟的 AI 能力套到一个高频、结果可见的刚需场景（证件照 / 写真）；落地页放真实前后对比图；用低价订阅 + 一次性打包售卖。",
+    signal:"细分场景仍可复制：宠物写真、电商模特图、简历照、婚纱照。护城河不在模型，在于细分关键词的 SEO 占位和转化漏斗。",
+    caution:"他的 X 粉丝是 12 年积累的结果，这个渠道不可直接复制。别只看到 $138K/月，看不到背后的分发资产。",
+    apps:["AI 写真","头像生成","证件照","图片生成","摄影","个人 IP"]
+  },
+  {
+    id:"typingmind", name:"TypingMind", initials:"TM", color:"linear-gradient(135deg,#0ea5e9,#2563eb)",
+    maker:"Tony Dinh", handle:"@tdinh_me", xurl:"https://x.com/tdinh_me", url:"https://www.typingmind.com",
+    cat:"AI 工具", model:"订阅", evidence:"B", date:"2023", revRank:92,
+    revenue:"$130K–160K / 月", revenueNote:"2025 年，年入 $1M+，每天工作约 4 小时",
+    desc:"给 OpenAI / Anthropic API 做一个更好用的前端。把「套壳」做成专业产品，团队版订阅已占月收入一半以上。",
+    tags:["AI 客户端","BYOK","团队订阅","SEO","越南"],
+    learn:"BYOK（自带 API Key）模式很关键：免费用户不带成本，重度用户自己付 token 费。产品做成前端而非转售算力，毛利和健康度都更好。",
+    copy:"给主流模型做一个体验更好的壳 / 聚合客户端；加团队版和管理后台拉高 ARPU；用 SEO 吃「ChatGPT 客户端」这类高意图搜索词。",
+    signal:"模型越来越多，「多模型统一前端 + BYOK」是持续成立的品类。地理套利（在越南按美元定价）也是真实可用的成本优势。",
+    caution:"强依赖上游 API 政策与定价，一旦官方客户端补齐功能，差异化会被压缩。",
+    apps:["AI 客户端","聊天界面","BYOK","API 工具","团队协作","提示词管理"]
+  },
+  {
+    id:"headshotpro", name:"HeadshotPro", initials:"HP", color:"linear-gradient(135deg,#f59e0b,#ea580c)",
+    maker:"Danny Postma", handle:"@dannypostma", xurl:"https://x.com/DannyPostma", url:"https://www.headshotpro.com",
+    cat:"AI 图像", model:"订阅", evidence:"B", date:"2023", revRank:94,
+    revenue:"$3.6M ARR", revenueNote:"约 $300K/月；不到一年做到 $1M ARR",
+    desc:"AI 职业照生成器。靠 SEO 占住「AI headshot」这个品类词，联盟营销单独贡献 $50K+/月，40K+ 用户。",
+    tags:["AI 职业照","SEO","联盟营销","品类占位","细分垄断"],
+    learn:"创始人此前把 Headlime 做到 $20K MRR 后以 $1M 卖出，这套「做一个细分品类冠军」的方法论被复用了。联盟分销 15%+ 的收入是他自己搭的，不是自然发生。",
+    copy:"选一个商业场景明确、用户愿意为结果付费的窄品类；死磕一个高意图关键词做到搜索第一；上线就搭联盟计划找 KOL 分销。",
+    signal:"细分品类的「第一个名字」仍有价值：不同职业、不同地区、不同用途的职业照都可以再切一层。",
+    caution:"赛道已经很拥挤，头部 SEO 位被占位后，新进入者获客成本会明显更高。",
+    apps:["AI 职业照","头像","简历","职场工具","证件照","招聘"]
+  },
+  {
+    id:"testimonial", name:"Testimonial.to", initials:"TT", color:"linear-gradient(135deg,#10b981,#059669)",
+    maker:"Damon Chen", handle:"@damengchen", xurl:"https://x.com/damengchen", url:"https://testimonial.to",
+    cat:"SaaS 工具", model:"订阅", evidence:"B", date:"2021", revRank:85,
+    revenue:"$800K+ ARR", revenueNote:"2023 年公开数据",
+    desc:"帮营销团队收集视频 / 文字证言。Product Hunt 用 $199 终身买断首发，靠产品自身带传播。",
+    tags:["证言收集","产品驱动增长","终身买断","联盟","营销工具"],
+    learn:"产品即渠道：每个嵌入的「Wall of Love」挂件都在给产品打广告，这是产品驱动增长的教科书设计。$35K 买下 testimonial.io 域名说明他对品牌词的重视。",
+    copy:"找到一个「用户用了就会自然地展示给别人」的产品形态，把传播嵌进产品本身；先用 lifetime deal 快速回笼现金和口碑，再转订阅。",
+    signal:"Social proof 是长期刚需，可以给特定行业（餐饮、电商、课程）做垂直版；挂件本身就是分发入口这个思路能迁移到很多工具。",
+    caution:"数据来自 2023 年，可能已过时；终身买断会牺牲长期收入稳定性。",
+    apps:["客户证言","评价收集","营销工具","UGC","口碑","嵌入挂件"]
+  },
+  {
+    id:"pdfai", name:"PDF.ai", initials:"PDF", color:"linear-gradient(135deg,#ef4444,#dc2626)",
+    maker:"Damon Chen", handle:"@damengchen", xurl:"https://x.com/damengchen", url:"https://pdf.ai",
+    cat:"AI 工具", model:"订阅", evidence:"B", date:"2023", revRank:80,
+    revenue:"$500K+ ARR", revenueNote:"2023 年；与 Testimonial.to 合计 $1.3M+",
+    desc:"和 PDF 对话。同一个创始人用产品矩阵的方式，从营销工具跨到 AI 工具赛道。",
+    tags:["PDF","文档问答","AI 工具","产品矩阵","SEO"],
+    learn:"产品矩阵思路：一个创始人经营多个小产品，用同一套建站 / 支付 / SEO 能力复用，降低单点风险。",
+    copy:"把大模型包装成人人都会用的交互（「和文件聊天」），配一个能吃到搜索流量的域名和页面；用已有产品的用户交叉导流。",
+    signal:"通用 PDF 已经红海，但垂直文档场景（合同、财报、论文、说明书）仍有机会，尤其是需要结构化输出的场景。",
+    caution:"通用文档问答正被大厂内置功能吞噬，务必切细分场景。",
+    apps:["PDF","文档问答","阅读器","合同分析","知识库","搜索"]
+  },
+  {
+    id:"base44", name:"Base44", initials:"B44", color:"linear-gradient(135deg,#6366f1,#8b5cf6)",
+    maker:"Maor Shlomo", handle:"", xurl:"", url:"https://base44.com",
+    cat:"AI 开发", model:"订阅", evidence:"A", date:"2025-06", revRank:99,
+    revenue:"$80M 现金收购", revenueNote:"6 个月被 Wix 收购；退出时 25 万用户、月利润约 $200K",
+    desc:"让非技术用户用自然语言生成网站和应用。上线 3 周拿到 1 万用户，6 个月被 Wix 以 8000 万美元现金收购。",
+    tags:["AI 建站","Vibe Coding","快速退出","标杆案例"],
+    learn:"真正的护城河是速度：从 0 到被收购不到 200 天。他先做到有 traction 才招 8 个人，团队不是启动前提。另有最高 $90M 的 earn-out 取决于 2029 年前的业绩。",
+    copy:"不要抄体量，抄形态：「文字生成完整应用」这个产品范式可以切到具体行业（内部工具、活动页、表单）。先做窄、做快、验证付费。",
+    signal:"AI 应用层的退出窗口是真实存在的。YC 把「第一个十人百亿公司」列进了 2025 秋季_request for startups，赛道热度 confirmed。",
+    caution:"非典型的极端成功案例，属于结果导向的幸存者。团队后来扩到 8 人，并非严格意义上的长期单人项目。",
+    apps:["AI 建站","低代码","No-code","应用生成","Vibe Coding","自动化"]
+  },
+  {
+    id:"mksaas", name:"MkSaaS", initials:"MK", color:"linear-gradient(135deg,#14b8a6,#0d9488)",
+    maker:"Fox", handle:"@indie_maker_fox", xurl:"https://x.com/indie_maker_fox", url:"https://mksaas.com",
+    cat:"模板 / 数字产品", model:"买断", evidence:"B", date:"2025-04", revRank:78,
+    revenue:"$117,914 累计", revenueNote:"2024.10–2026.1 全部产品合计；2025 年 11 月单月首破 $20K",
+    desc:"一个快速搭建 AI SaaS 网站的 Next.js 模板。上班族利用业余时间做，一次性买断、不限站点数。",
+    tags:["模板","买断","AI SaaS","上班族副业","build in public"],
+    learn:"他先靠一个非 AI 的目录模板赚到第一批客户，再切 AI SaaS 模板——顺序很重要。在 X 上公开构建几乎承担了全部营销。自报数据、未扣除成本。",
+    copy:"把你反复搭的那一套脚手架（登录 / 支付 / 邮件 / AI SDK 示例）打包成模板卖断；一次开发、无限次销售，边际成本接近零。",
+    signal:"卖「铲子」给 AI 开发者依然是最稳的副业路径之一：买家有明确付费能力，且不需要你自己运营一个 SaaS。",
+    caution:"营收是他所有产品的合计、自报、税前；他本人也说核心产品增长见顶，副业时间有限。",
+    apps:["模板","Boilerplate","Next.js","SaaS 脚手架","数字产品","建站"]
+  },
+  {
+    id:"shipfast", name:"ShipFast", initials:"SF", color:"linear-gradient(135deg,#f43f5e,#e11d48)",
+    maker:"Marc Lou", handle:"@marc_louvion", xurl:"https://x.com/marc_louvion", url:"https://shipfa.st",
+    cat:"模板 / 数字产品", model:"买断", evidence:"B", date:"2023", revRank:82,
+    revenue:"约 $20K / 月", revenueNote:"2025–2026 区间公开数据，占其产品矩阵一部分",
+    desc:"Next.js SaaS 启动模板，登录、支付、数据库、邮件、部署都配好，买断制。Marc Lou 多产品矩阵里的现金牛之一。",
+    tags:["模板","买断","Next.js","多产品矩阵","冷启动"],
+    learn:"Marc 3 年发了 25 个项目、12 个盈利（约 48% 命中率）。他的做法不是找一个完美产品，而是用数量对冲单品风险，快速发布、快速砍掉。",
+    copy:"把你最熟的技术栈做成「能直接收钱的起跑线」；用买断降低决策门槛；每个新产品都给老产品导流，形成矩阵。",
+    signal:"模板赛道拥挤但长尾稳定，关键是选一个具体人群（AI SaaS、某行业）并把交付做扎实。",
+    caution:"48% 命中率是建立在 25 次尝试和 10 万+ 粉丝分发上的，不是「做 2 个就有 1 个成功」。",
+    apps:["模板","Boilerplate","Next.js","SaaS","快速上线","副业"]
+  },
+  {
+    id:"trustmrr", name:"TrustMRR", initials:"TR", color:"linear-gradient(135deg,#0ea5e9,#6366f1)",
+    maker:"Marc Lou", handle:"@marc_louvion", xurl:"https://x.com/marc_louvion", url:"https://trustmrr.com",
+    cat:"SaaS 工具", model:"佣金", evidence:"B", date:"2025", revRank:88,
+    revenue:"$33.3K / 月", revenueNote:"2026 年 2 月，已成为其第一大收入来源",
+    desc:"订阅产品的 MRR 可信展示页 + 初创收购市场，收 3% 交易佣金。从「卖工具」升级成「做交易撮合」。",
+    tags:["MRR 验证","交易平台","佣金","收购市场","生态位升级"],
+    learn:"这是最值得学的一条路径：从挖金 → 卖铲子 → 建交易所。当他手里有一批独立开发者用户，做撮合抽佣就成了自然延伸，且比卖代码天花板更高。",
+    copy:"在你已有的受众里找「交易」场景——买卖产品、买卖模板、买卖流量；用佣金模式代替一次性收费，收入随生态增长。",
+    signal:"独立产品的收购市场正在形成，这个位置目前还没有绝对垄断者。对已经积累受众的人特别友好。",
+    caution:"需要先有信任和流量基础，纯新账号直接做平台几乎不可能冷启动。",
+    apps:["MRR","收入验证","收购","交易市场","SaaS 数据","佣金"]
+  },
+  {
+    id:"codefast", name:"CodeFast", initials:"CF", color:"linear-gradient(135deg,#8b5cf6,#6366f1)",
+    maker:"Marc Lou", handle:"@marc_louvion", xurl:"https://x.com/marc_louvion", url:"https://codefa.st",
+    cat:"教育 / 内容", model:"买断", evidence:"B", date:"2024", revRank:76,
+    revenue:"约 $15K–22K / 月", revenueNote:"公开区间，2025–2026",
+    desc:"面向想快速做出能收钱产品的实战编程课，只教上线必须的东西：Next.js、支付、登录、部署。",
+    tags:["课程","买断","编程教育","副业","数字产品"],
+    learn:"「反理论、只教能上线的最小闭环」这个定位非常清晰。课程和模板互为漏斗：买模板的人想学，学完的人买模板。",
+    copy:"把你的「从 0 到第一个美元」的过程录成课，不卖体系、只卖结果；和你的工具 / 模板互相导流。",
+    signal:"AI 时代「人人都能做产品」带来大量想快速上手的新手，实战型短课有持续需求。",
+    caution:"课程需要持续更新跟上工具链变化，否则很快过时。",
+    apps:["课程","编程教学","教程","知识付费","Next.js","副业"]
+  },
+  {
+    id:"peoplewant", name:"PeopleWant", initials:"PW", color:"linear-gradient(135deg,#3b82f6,#0ea5e9)",
+    maker:"Mathieu", handle:"", xurl:"", url:"https://www.producthunt.com/p/peoplewant/peoplewant",
+    cat:"情报 / 元工具", model:"订阅", evidence:"C", date:"2026-09", revRank:60,
+    revenue:"$19 / 周 · $49 / 月 · $199 / 年", revenueNote:"Product Hunt 页面公开定价，营收未公开",
+    desc:"每天扫描 61 个来源约 5 万条公开对话（Reddit、X、GitHub、App Store 评论、HN 等），把「已被人反复提出的问题」变成带证据的创意雷达。",
+    tags:["找点子","痛点雷达","元工具","证据驱动","AI 决策"],
+    learn:"它本身就是你要做的这类「雷达」的成熟形态。关键设计：不让 AI 凭空生成点子，而是让模型对真人帖子逐个判断，至少 3 个独立的人描述同一问题才进入雷达——证据链是产品核心。",
+    copy:"这就是可以直接参考 / 对标的品类。做中文版或垂直行业版：接入中文社媒 + 垂直社区，输出带原文链接的痛点清单。",
+    signal:"「帮开发者找点子」本身是被验证的付费品类。你不一定要自己做一个，但值得连续观察它的评分逻辑和数据源。",
+    caution:"营收数据未公开（证据等级 C），定价激进，属于较新的产品（2026 年 9 月），长期留存未知。",
+    apps:["找点子","痛点","灵感","市场研究","Reddit","创意验证","SaaS 点子"]
+  },
+  {
+    id:"datafast", name:"DataFast", initials:"DF", color:"linear-gradient(135deg,#22c55e,#16a34a)",
+    maker:"Marc Lou", handle:"@marc_louvion", xurl:"https://x.com/marc_louvion", url:"https://datafa.st",
+    cat:"SaaS 工具", model:"订阅", evidence:"B", date:"2024", revRank:74,
+    revenue:"$19.7K / 月", revenueNote:"2026 年 2 月公开数据",
+    desc:"极简数据分析，把 Stripe、网站访问和用户数据放进一个干净仪表盘，帮小团队快速判断是否在增长。",
+    tags:["数据分析","极简","Stripe","小团队","订阅"],
+    learn:"做「减法版」的大工具：不追求功能全覆盖，只回答「我在不在增长」这一个高频问题。定位清晰的轻量工具反而更容易被独立开发者接受。",
+    copy:"找一个巨头做得太重的小需求，做极致简单、5 分钟看懂的版本；绑定 Stripe 这类能直接体现价值的数据源。",
+    signal:"隐私友好、轻量、无 Cookie 的分析工具持续有需求，尤其配合欧盟合规场景。",
+    caution:"分析工具同质化严重，需要在数据源接入或可视化角度做出差异。",
+    apps:["数据分析","统计","仪表盘","Stripe","增长","流量"]
+  },
+  {
+    id:"bolt", name:"Bolt.new", initials:"BT", color:"linear-gradient(135deg,#a855f7,#6366f1)",
+    maker:"StackBlitz（团队约 35 人）", handle:"", xurl:"", url:"https://bolt.new",
+    cat:"AI 开发", model:"订阅", evidence:"A", date:"2024-10", revRank:98,
+    revenue:"$40M ARR（2025-03）", revenueNote:"5 个月；非个体项目，作为赛道速度参照",
+    desc:"浏览器里的全栈 AI 应用生成器。上线第一周 $1M run-rate，60 天 $20M ARR，是史上增长第二快的软件产品。",
+    tags:["AI 建站","Vibe Coding","团队标杆","增长速度","参照系"],
+    learn:"虽然是团队项目，但它定义了速度基准：AI-first 的工具产品，一旦命中需求，增长曲线是传统 SaaS 的数倍。看它就能判断「AI 应用层」这个大方向还有多少空间。",
+    copy:"不要对标人数，对标交互：把「描述需求 → 立刻看到能跑的结果」这个循环做短。你的优势是能切它还顾不上的窄场景。",
+    signal:"StackBlitz 用 AI-firsst 产品重构自己，说明老工具也有被 AI 重生的一致机会。",
+    caution:"明确标注：约 35 人团队，不是个体开发者，收录仅作赛道速度参照，请勿当作可复制样本。",
+    apps:["AI 建站","应用生成","Vibe Coding","低代码","开发环境","IDE"]
+  },
+  {
+    id:"headlime", name:"Headlime", initials:"HL", color:"linear-gradient(135deg,#ec4899,#f43f5e)",
+    maker:"Danny Postma", handle:"@dannypostma", xurl:"https://x.com/DannyPostma", url:"https://headlime.com",
+    cat:"AI 工具", model:"订阅", evidence:"B", date:"2022", revRank:70,
+    revenue:"$1M 收购价", revenueNote:"卖出时 $20K MRR",
+    desc:"AI 营销文案生成器。创始人做到 $20K MRR 后以 $1M 卖出，然后用这笔钱和方法论做了 HeadshotPro。",
+    tags:["AI 文案","营销工具","退出","可复制方法论","小 bets"],
+    learn:"这是「做小、验证、卖掉、再来一次」的完整闭环。退出不是终点，而是下一个项目的弹药和方法论验证。",
+    copy:"别把第一个产品当终身事业。目标设成「做到能卖掉的小规模」，用退出换时间和信誉，再切更大的场景。",
+    signal:"AI 写作赛道虽卷，但「写完能用、付费闭环短」的垂直文案工具（邮件、广告、商品描述）仍有空间。",
+    caution:"数据为多年前公开信息；$1M 是收购价而非年收入。",
+    apps:["AI 写作","文案","营销工具","邮件","广告","生成器"]
+  }
+];
+
+/* ================= 渠道指南数据 ================= */
+const GUIDES = [
+  {
+    name:"X / Twitter", short:"X", color:"linear-gradient(135deg,#111827,#374151)", role:"最快看到「正在发生什么」——发布、MRR 截图、幕后复盘",
+    code:`# 痛点搜索（把 <你的领域> 换成目标人群的词）
+"I wish there was" <你的领域>
+"is there a tool for" <你的领域>
+"how do you handle" <具体任务> lang:en
+"so annoying" <你的领域> min_faves:20
+
+# 高级运算符
+since:2025-01-01   until:2026-01-01   filter:media
+-filter:retweets   -filter:replies     lang:en`,
+    accounts:["@levelsio","@marc_louvion","@dannypostma","@tdinh_me","@johnrushx","@arvidkahl","@robwalling","@patio11","@dvassallo","@shl","@thejustinwelsh","@damengchen","@tibo_maker","@swyx","@steipete","@tuturetom","@GoSailGlobal","@lyc_zh","@dev_afei","@PennyJoly","@emilochen","@sven_ai"],
+    tip:"<b>看回复比看原文更重要。</b>原文是情绪，回复里「我现在用 Excel 手动搞」才是金矿。把高频抱怨记进表格，按主题分组。建 Twitter List 分组，每天 15 分钟扫一遍。注意：点赞 ≠ 付费意愿，发帖人也不一定是付钱的人。",
+    strength:"信号强 · 时效性最高", cls:"s-high"
+  },
+  {
+    name:"Product Hunt", short:"PH", color:"linear-gradient(135deg,#da552f,#ff6b42)", role:"看刚上线的新品，以及 maker 在评论区写的增长细节",
+    code:`# 站内搜索
+site:producthunt.com "AI" "lifetime deal"
+site:producthunt.com "built in public" MRR
+
+# 每日动作
+Top 5 产品 → 读评论 → 记下「还缺什么」
+点 maker 主页 → 看他的 follow-up 评论`,
+    accounts:["每日 Top 榜","Show HN 联动","Maker 评论区","PeopleWant（元工具）"],
+    tip:"<b>评论区是免费的用户访谈。</b>用户在这里直接说「要是有 X 功能我就付钱」。很多 maker 会在评论里透露首发数据、定价策略和渠道，比新闻稿真实得多。",
+    strength:"信号强 · 适合看趋势", cls:"s-high"
+  },
+  {
+    name:"Indie Hackers", short:"IH", color:"linear-gradient(135deg,#0f172a,#1e293b)", role:"最可靠的营收复盘来源，看真实数字和踩坑记录",
+    code:`# 站内搜索
+<产品名> MRR
+"how I built" <细分赛道>
+revenue milestone solo founder
+
+# 优先读
+Interviews 板块 / Revenue 公开帖 / 月度复盘`,
+    accounts:["Interviews 板块","Revenue 板块","Milestones","Products"],
+    tip:"<b>创始人自己贴的 Stripe 截图可信度最高。</b>媒体转述的数字要打折看。重点看两件事：他 how did he get the first 100 users，以及哪一步差点放弃——后者才是真正能学的。",
+    strength:"证据可靠 · 深度最好", cls:"s-high"
+  },
+  {
+    name:"Reddit", short:"R", color:"linear-gradient(135deg,#ff4500,#ff6b35)", role:"痛点金矿——长帖给足上下文，垂直板块竞争最少",
+    code:`# 在 subreddit 内搜索（不要滚 feed）
+"is there a tool"   "I wish someone would build"
+"how do you"        "does anyone know a way"
+
+# 排序选 top of month，不要 all-time
+# all-time 的高赞帖多半已被解决或过时`,
+    accounts:["r/SaaS","r/indiehackers","r/startups","r/Entrepreneur","r/webdev","r/backend","r/devops","r/aws","r/Bookkeeping","r/Accounting","r/agency","r/smallbusiness","r/restaurantowners"],
+    tip:"<b>同一个痛点必须在至少 2 个板块出现才算信号。</b>单一社区的一条抱怨只是个例。行业垂直板块（会计、餐饮、代理公司）里藏着最少人竞争、最具体的问题——因为大多数创业者只看科技板块。",
+    strength:"痛点浓度最高", cls:"s-high"
+  },
+  {
+    name:"Hacker News", short:"HN", color:"linear-gradient(135deg,#ff6600,#ff8c42)", role:"Ask HN 问需求，Show HN 评论区看「还缺什么」",
+    code:`# 搜索（HN Algolia）
+Ask HN tools I wish existed
+Ask HN how do you handle <task>
+Show HN <你的赛道>
+
+# 判读
+保留：描述最近做过的具体任务 + 现有 workaround
+忽略：纯工具偏好争论 / 泛泛的「有人该做这个」`,
+    accounts:["Ask HN","Show HN","Who is hiring","Kill it with fire"],
+    tip:"<b>upvotes 是关注度，不是付费意愿。</b>HN 用户偏技术，非技术类 SaaS 必须去目标客户所在社区再验证一次。最能干的评论长这样：他上周做了什么、用了什么工具、哪里慢、哪里贵——细节越多越真。",
+    strength:"技术类信号强 · 偏技术人群", cls:"s-tech"
+  },
+  {
+    name:"GitHub", short:"GH", color:"linear-gradient(135deg,#24292f,#4a5058)", role:"看开源实现和 star 曲线，判断技术可行性与新旧",
+    code:`# 发现
+Trending / topic:ai-saas / topic:indie-hacker
+搜索：<痛点关键词> language:<你的语言>
+
+# 判新旧
+看 first commit 日期、最近 commit
+看 star 增长曲线（突然陡增 = 正被关注）
+看 issue 区 "is there a way to..."`,
+    accounts:["Trending","Topics","Issues","Discussions"],
+    tip:"<b>issue 区是需求清单。</b>用户在这里提的「能不能加 X」和「有没有办法做 Y」是带着使用场景的真问题。开源项目还能直接借鉴实现——这是唯一一个你能合法照搬代码的渠道（注意遵守许可证）。",
+    strength:"技术验证 · 可借鉴实现", cls:"s-tech"
+  }
+];
+
+/* ================= 逻辑 ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const favKey = "indie-radar-favs-v1";
+let favs = new Set(JSON.parse(localStorage.getItem(favKey) || "[]"));
+let state = { tab:"feed", idea:"", cat:"全部", model:"全部", sort:"match", projGrp:"全部" };
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\\\"":"&quot;","'":"&#39;"}[c]));}
+function saveFavs(){localStorage.setItem(favKey,JSON.stringify([...favs]));updateFavNum();}
+function updateFavNum(){$("#favNum").textContent=favs.size;}
+function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);saveFavs();renderAll();if($("#overlay").classList.contains("show"))openModal(id);}
+
+/* 匹配算法：中英文关键词命中，标签/字段加权 */
+function tokenize(q){
+  const s=q.toLowerCase().trim();
+  const parts=s.split(/[\s,，。、\/；;：:]+/).filter(Boolean);
+  const grams=[];
+  for(const p of parts){
+    if(/[\u4e00-\u9fa5]/.test(p)&&p.length>2){
+      for(let i=0;i<=p.length-2;i++)grams.push(p.slice(i,i+2));
+    }
+  }
+  return [...new Set([...parts,...grams])].filter(t=>t.length>=1);
+}
+function matchScore(c,tokens){
+  if(!tokens.length)return {score:0,hits:[]};
+  const blob=[c.name,c.maker,...c.tags,c.desc,c.learn,c.copy,c.signal,c.cat,...(c.apps||[])].join(" ").toLowerCase();
+  let score=0;const hits=[];
+  tokens.forEach(t=>{
+    if(!t)return;
+    let w=0;
+    if(c.tags.some(tag=>tag.toLowerCase().includes(t)))w+=6;
+    if((c.apps||[]).some(a=>a.toLowerCase().includes(t)))w+=5;
+    if(c.name.toLowerCase().includes(t))w+=4;
+    if(c.cat.toLowerCase().includes(t))w+=3;
+    if(blob.includes(t))w+=2;
+    if(w){score+=w;hits.push(t);}
+  });
+  return {score,hits:[...new Set(hits)]};
+}
+function applyFilters(list){
+  let out=list.filter(c=>(state.cat==="全部"||c.cat===state.cat)&&(state.model==="全部"||c.model===state.model));
+  if(state.idea.trim()){
+    const tokens=tokenize(state.idea);
+    out=out.map(c=>({c,...matchScore(c,tokens)})).filter(x=>x.score>0);
+    if(state.sort==="match")out.sort((a,b)=>b.score-a.score);
+    out=out.map(x=>x.c);
+  }
+  if(state.sort==="revenue")out.sort((a,b)=>b.revRank-a.revRank);
+  else if(state.sort==="copy")out.sort((a,b)=>(b.copyable||copyRank(b))-(a.copyable||copyRank(a)));
+  else if(state.sort==="recent")out.sort((a,b)=>b.date.localeCompare(a.date));
+  return out;
+}
+function copyRank(c){
+  const s=(c.copy+c.caution).toLowerCase();
+  let r=3; if(/仍可复制|可以复制|可复制|垂直|细分/.test(s))r+=1; if(/不可|很难|依赖粉丝|人数|非典型|红海/.test(s))r-=1;
+  return r;
+}
+
+function cardHTML(c,score,hits){
+  const fav=favs.has(c.id);
+  const match=score!=null?`<div class="matchbar">匹配度 ${Math.min(99,Math.round(score/12*100))}% · 命中：${hits.slice(0,4).map(h=>`<em>${esc(h)}</em>`).join("、")||"—"}<div class="mline"><i style="width:${Math.min(100,Math.round(score/12*100))}%"></i></div></div>`:"";
+  return `<article class="card" data-id="${c.id}">
+    <button class="fav-btn ${fav?"on":""}" data-fav="${c.id}" title="${fav?"取消收藏":"收藏"}">
+      <svg viewBox="0 0 24 24" fill="${fav?"currentColor":"none"}" stroke="currentColor" stroke-width="2"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1z"/></svg>
+    </button>
+    <div class="card-top">
+      <div class="logo" style="background:${c.color}">${c.initials}</div>
+      <div class="card-title">
+        <h3>${esc(c.name)}</h3>
+        <p class="maker">${c.maker}${c.handle?` · <a href="${c.xurl}" target="_blank" rel="noopener">${c.handle}</a>`:""}</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge b-cat">${esc(c.cat)}</span>
+      <span class="badge b-rev">${esc(c.revenue)}</span>
+      <span class="badge b-model">${esc(c.model)}</span>
+      <span class="badge b-ev" title="证据等级：A=平台/收购数据，B=创始人自报有源，C=媒体转述">证据 ${c.evidence}</span>
+    </div>
+    <p class="desc">${esc(c.desc)}</p>
+    <div class="preview">
+      <div class="pv learn"><div class="t"><i></i>能学什么</div><p>${esc(c.learn)}</p></div>
+      <div class="pv copy"><div class="t"><i></i>能抄什么</div><p>${esc(c.copy)}</p></div>
+    </div>
+    ${match}
+  </article>`;
+}
+function renderCases(){
+  const scored=applyFilters(CASES.map(c=>({c,...matchScore(c,tokenize(state.idea))})));
+  const grid=$("#cardGrid");
+  if(!scored.length){grid.innerHTML=`<div class="empty"><div class="ico">◎</div><h3>没有匹配的案例</h3><p>换个描述，或点上面的关键词试试</p></div>`;}
+  else{
+    grid.innerHTML=scored.map(x=>{
+      const c=x.c;const m=matchScore(c,tokenize(state.idea));
+      return cardHTML(c,state.idea.trim()?m.score:null,m.hits);
+    }).join("");
+  }
+  $("#resultLine").innerHTML=`显示 <b>${scored.length}</b> / ${CASES.length} 个案例${state.idea.trim()?` · 关键词「<b>${esc(state.idea.trim())}</b>」`:""}`;
+}
+function renderFavs(){
+  const list=CASES.filter(c=>favs.has(c.id));
+  const fresh=ALLPROJ.filter(p=>favs.has("fresh:"+p.id));
+  let html="";
+  if(fresh.length){
+    html+=`<div style="grid-column:1/-1;font-size:13px;font-weight:700;color:var(--muted);margin:2px 0 0">近期项目</div>`;
+    html+=fresh.map(p=>`<article class="proj" data-proj="${p.id}"><div class="p-top"><div class="p-logo" style="background:${p.color}">${p.initials}</div><div><div class="p-name">${esc(p.name)}</div><div class="p-maker">${esc(p.maker)}</div></div><div class="p-rev"><b>${esc(p.revenue)}</b><span>${esc(p.revSub)}</span></div></div><p class="p-what">${esc(p.what)}</p><div class="p-foot"><span>证据 ${p.evidence} · ${esc(p.when)}</span><button class="p-fav on" data-pfav="${p.id}">★</button></div></article>`).join("");
+  }
+  if(list.length){
+    html+=`<div style="grid-column:1/-1;font-size:13px;font-weight:700;color:var(--muted);margin:${fresh.length?"18px":"2px"} 0 0">经典案例</div>`;
+    html+=list.map(c=>cardHTML(c)).join("");
+  }
+  $("#favGrid").innerHTML=html||`<div class="empty"><div class="ico">☆</div><h3>还没有收藏</h3><p>在今天灵感或案例库点星标，把值得参考的存进来</p></div>`;
+}
+function renderGuide(){
+  $("#guideGrid").innerHTML=GUIDES.map((g,i)=>`<div class="gcard">
+    <div class="gh"><div class="gicon" style="background:${g.color}">${g.short}</div><h3>${g.name}</h3></div>
+    <p class="grole">${g.role}</p>
+    <h5>可直接用的搜索语法</h5>
+    <div class="code"><button class="copyc" data-copy="${i}">复制</button>${esc(g.code).replace(/#.*$/gm,m=>`<span class="cmt">${m}</span>`)}</div>
+    <h5>关注 / 板块清单</h5>
+    <ul class="glist">${g.accounts.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>
+    <h5>判读要点</h5>
+    <p class="gtip">${g.tip}</p>
+    <span class="strength ${g.cls}">● ${g.strength}</span>
+  </div>`).join("");
+}
+function openModal(id){
+  const c=CASES.find(x=>x.id===id);if(!c)return;
+  $("#modal").innerHTML=`
+    <div class="modal-head">
+      <div class="logo" style="background:${c.color}">${c.initials}</div>
+      <div><h2>${esc(c.name)}</h2><p class="sub2">${esc(c.maker)} ${c.handle?`· ${c.handle}`:""} · ${esc(c.cat)}</p></div>
+      <button class="close" id="closeModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="m-badges">
+      <span class="badge b-rev">${esc(c.revenue)}</span>
+      <span class="badge b-model">${esc(c.model)}</span>
+      <span class="badge b-ev">证据等级 ${c.evidence}</span>
+      <span class="badge b-cat">上线 ${esc(c.date)}</span>
+    </div>
+    <div class="sec"><h4>一句话</h4><p>${esc(c.desc)}</p></div>
+    <div class="sec"><h4>营收 / 证据</h4><p>${esc(c.revenueNote)}</p></div>
+    <dl class="kv">
+      <dt>信息渠道</dt><dd>${esc(c.tags.join(" · "))}</dd>
+      <dt>证据说明</dt><dd>${c.evidence==="A"?"平台数据 / 收购等可核实事实":c.evidence==="B"?"创始人自报，有来源和日期，未审计":"媒体转述或公开页面，营收未经证实"}</dd>
+    </dl>
+    <div class="sec learn"><h4>① 能学什么</h4><p>${esc(c.learn)}</p></div>
+    <div class="sec copyit"><h4>② 能抄什么</h4><p>${esc(c.copy)}</p></div>
+    <div class="sec signal"><h4>③ 机会信号</h4><p>${esc(c.signal)}</p></div>
+    <div class="sec caution"><h4>④ 别踩的坑</h4><p>${esc(c.caution)}</p></div>
+    <div class="disclaimer">以上「能学 / 能抄 / 机会信号 / 坑」是基于公开事实的提炼与分析，不是创始人原话，也不构成投资建议。营收数字请以原始来源为准。</div>
+    <div class="modal-actions">
+      <a class="ext pri" href="${c.url}" target="_blank" rel="noopener">访问产品 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      ${c.xurl?`<a class="ext" href="${c.xurl}" target="_blank" rel="noopener">创始人 X</a>`:""}
+      <button class="ext" id="modalFav" data-fav="${id}">${favs.has(id)?"★ 已收藏（点击取消）":"☆ 收藏这个案例"}</button>
+    </div>`;
+  $("#overlay").classList.add("show");
+  $("#closeModal").onclick=closeModal;
+  $("#modalFav").onclick=()=>toggleFav(id);
+}
+function closeModal(){$("#overlay").classList.remove("show");}
+
+/* ---------- 灵感流渲染 ---------- */
+let feedShuffle = 0;
+let quoteTopic = "全部";
+const DAILY = window.DAILY || [];
+const DOMAINS = window.DOMAINS || [];
+const RANKINGS = window.RANKINGS || [];
+const IDEAS = window.IDEAS || [];
+const MASTER_CASES = window.MASTER_CASES || [];
+const MASTER_METHODS = window.MASTER_METHODS || [];
+const DEBATES = window.DEBATES || [];
+const ALLPROJ=[...DAILY,...MORE,...FRESH,...DOMAINS,...MASTER_CASES];
+
+/* ---- 抄思路：可替换的产品形态模板 ---- */
+const TEMPLATES = [
+  {
+    id:"t-streak", icon:"🔥", color:"#fef3c7", title:"连续打卡 + 复发记录", sub:"戒色 / 戒烟 / 戒酒 / 戒糖 / 戒游戏",
+    desc:"同一个内核换掉「戒的对象」就是一个新 App：连续天数、破戒记录、省下的钱、冲动来时给一个动作。App 名字直接就是搜索词。",
+    swap:"可换零件：戒什么 × 游戏化皮肤（monke/树/曲线）× 冲动时的动作 × 本地语言",
+    cases:["d-sober","d-quitadult","d-monke","d-wagiff","d-smokify"],
+    detail:"已验证样本：Sober Tracker 戒酒 $5,010/30天（789 订阅）、戒色 App $24K ARR 售出 $70K、Monke Reset $491/30天、Wagiff 阿拉伯语戒色 $21,700/月。反面：Smokify 戒烟从 $4,166 掉到 $321。",
+    how:["去 App Store 搜「quit + 你要戒的东西」，看前 12 条里有多少是近一年上架的——多，说明还在进人。","优先做成人自己掏钱、慢性反复的对象；避开戒色 / 失恋这类没有达人网络就喂不动的词。","把买断改成订阅试试：Sober Tracker 就是改订阅当月从 $442 翻到 $857。","两个月没有自然量和第一笔收入，就换下一个词，别死磕。"],
+    trap:"硬付费墙 + 12 屏问卷会招来一星差评（「花 10 分钟填完，最后告诉我要付钱」）。给 3–7 天试用或免费层。"
+  },
+  {
+    id:"t-symptom", icon:"🩺", color:"#dbeafe", title:"一个症状一个 App", sub:"偏头痛 / 颈椎 / 下颌疼 / 肠易激 / 膀胱",
+    desc:"给一个慢性、反复、成年人自己掏钱的症状做记录工具，发作那一刻一下就能记，给一个「今天风险高 / 做这 3 个动作」的即时结果。",
+    swap:"可换零件：症状 × 发作时的动作 × 诱因数据 × 本地语言（德 / 西 / 阿语都有空位）",
+    cases:["d-migraine","d-blocksite"],
+    detail:"已验证样本：偏头痛追踪 $307K/年、利润 $195.4K（波兰一人）；颈椎 $267K/年。上线一年内的新 App 仍能上 13 个市场的畅销榜——下颌疼、膀胱、多囊、腹胀、打鼾这些冷门慢性问题。",
+    how:["三条筛选：慢性反复 / 成年人自己付钱 / 发作时有一个此刻就要的动作。用你的医学背景判断这三条。","苹果搜这个词，前十如果都是 2020 年前的老 App、差评在骂难用和贵，就是机会。","为发作那一刻设计：暗色、大字号、一下记完（老牌 Migraine Buddy 的差评全在骂发作时填不动表）。","App 名、副标题直接用症状词，先 ASO，别指望 Product Hunt。"],
+    trap:"只写「识别建议」不写「诊断」。偏头痛那条虽然赚钱，但七成是年付、续费率还没验证过。"
+  },
+  {
+    id:"t-baby", icon:"🍼", color:"#fce7f3", title:"育儿记录 + 家庭共享", sub:"喂奶 / 睡眠 / 换尿布 / 用药 / 里程碑",
+    desc:"给新手父母一个凌晨四点迷迷糊糊也能一下记完的工具，并且必须两个人一起用——一份订阅管全家。注意：能收钱的是记录工具，不是育儿知识课。",
+    swap:"可换零件：记什么 × 共享对象（伴侣 / 老人 / 保姆）× 给医生的报告 × 语言",
+    cases:["d-bloomli","d-malyatko","d-buma"],
+    detail:"对照样本：Buma $1,260 MRR（Stripe 校验），卖点是「一份订阅管全家」；Malyatko $150 MRR，把广告当 ASO 研究工具；Bloomli 育儿 2 分钟课 1000 用户只有 2 个付费——内容型不收钱。",
+    how:["产品原则直接抄 Malyatko：不注册、不 quiz、几次点击记完、记录免费、为几周没睡好的妈妈设计。","把「一个人用的记录」改成「必须两个人一起用」，付费意愿明显提高。","用你的背景做「给医生看的报告」：喂药记录、过敏原、血压，一键导出。","ASO 用小预算逐国测词：每月 2–3 个国家 $300–400，词排到前 1–3 就停广告吃自然量。"],
+    trap:"育儿类获客成本高——Malyatko 每月花 $350 广告只赚 $150（故意的，为了测 ASO）。别当捷径。"
+  },
+  {
+    id:"t-scan", icon:"📷", color:"#dcfce7", title:"拍照识别 + 可验证数字", sub:"配料表 / 药盒 / 血压计屏幕 / 小票",
+    desc:"你原来想的是「拍照算热量」——方向对，卖点错。拍一盘菜 AI 只能猜；拍印在包装上的字和数字是可验证的。把识别对象换成有标准答案的东西。",
+    swap:"可换零件：拍什么（配料表 / 药盒 / 屏幕 / 小票）× 给谁看（痛风 / 高血压 / GLP-1）× 输出（能不能吃 / 记进健康 App）",
+    cases:["d-lenscal","d-labscan","d-shortcut"],
+    detail:"已验证样本：食品标签扫描 $70.84 MRR（14 订阅，仅靠 ASO）、LensCal 拍照算热量 $530 MRR（红海，Foodnoms 做了 6.5 年才 $50K MRR）。反面：NIH 研究测四款主流拍照算热量 App，每餐平均低估 250–345 大卡。",
+    how:["列一张「有标准答案可验证」的清单：营养成分表、配料表、药盒、血压计 / 血糖仪屏幕、外卖小票。","人群收窄一格：痛风看嘌呤、高血压看钠、GLP-1 用药者记注射——规则明确的场景，你的医学背景说了算。","先用 iOS 快捷指令做「拍一下 → 记进健康 App」一条流水线给自己用，成本几乎为零，验证你自己会不会天天用。","别把所有配料都做，做「痛风不能吃的配料表扫描」这种规则明确的窄场景。"],
+    trap:"拍照算热量是准确率黑洞 + 红海，别把卖点放在「算得准」。放在「让用户看见自己吃了什么」。"
+  },
+  {
+    id:"t-page", icon:"🌐", color:"#f3e8ff", title:"一个网页工具，不一定要 App", sub:"Bubble / Lovable / 单页站 + 搜索流量",
+    desc:"你问是不是一定要 AI 产品——不是。一个 Bubble 做的网页、零广告、靠一条 YouTube 搜索长尾视频，能做到年入 $125K。形态比技术重要。",
+    swap:"可换零件：锁什么 / 查什么 × 搭建方式（Bubble / Lovable / 静态站）× 长尾内容入口",
+    cases:["d-blocksite","d-wagiff"],
+    detail:"已验证样本：色情屏蔽网页工具 $125K/年、利润 $108K、广告费 $0，靠一条 YouTube 搜索高排名视频；Wagiff 最早用 Lovable 搭在二级域名上，做到 Google Play 14.5 万安装。",
+    how:["先做网页 / 落地页，别一上来就上架 App Store——启动快一个数量级。","去 Google 和 App Store 搜你人群的抱怨句，看有没有人已经在搜、现有结果有多烂。","做一条能被搜到的长尾内容（视频或文章），比投广告划算。","验证有人用、有人付，再考虑做成 App。"],
+    trap:"网页工具容易被复制，护城河来自搜索排名和你的专业可信度，不是代码。"
+  }
+];
+function renderProjectFilters(){
+  const grps=["全部","每日新增","出海高手","效率工具","教育","电商跨境","开发者工具","财务金融","内容创作","游戏娱乐","健康身体","习惯心理","饮食记录","避坑判断","近期项目"];
+  $("#projectFilters").innerHTML=grps.map(g=>`<button class="qfilter-btn ${g===state.projGrp?"on":""}" data-pgrp="${g}">${g}</button>`).join("");
+}
+function renderProjects(){
+  let list=state.projGrp==="全部"?[...ALLPROJ]:ALLPROJ.filter(p=>p.grp===state.projGrp||(!p.grp&&state.projGrp==="近期项目"));
+  if(feedShuffle) list=list.slice(1).concat(list.slice(0,1));
+  $("#projectFeed").innerHTML=list.map((p,i)=>`
+    <article class="proj" data-proj="${p.id}" style="animation-delay:${i*0.03}s">
+      <div class="p-top">
+        <div class="p-logo" style="background:${p.color}">${p.initials}</div>
+        <div><div class="p-name">${esc(p.name)} ${p.grp?`<span class="pj-grp">${esc(p.grp)}</span>`:""}</div><div class="p-maker">${esc(p.maker)}</div></div>
+        <div class="p-rev"><b>${esc(p.revenue)}</b><span>${esc(p.revSub)}</span></div>
+      </div>
+      <p class="p-what">${esc(p.what)}</p>
+      <div class="p-tags">${p.tags.map(t=>`<span class="p-tag">${esc(t)}</span>`).join("")}</div>
+      <div class="p-foot"><span>证据 <b class="ev-${p.evidence.toLowerCase()}">${p.evidence}</b> · ${esc(p.when)}</span><button class="p-fav" data-pfav="${p.id}" title="收藏">☆</button></div>
+    </article>`).join("");
+  $("#feedProjN").textContent=ALLPROJ.length;
+  $("#feedProjHint").textContent=ALLPROJ.length+" 个真实案例 · 其中 "+DAILY.length+" 个每天自动更新 · 点卡片看「原文原话 + 我的看法」两层";
+  const dd=$("#dailyDate");if(dd&&window.DAILY_DATE)dd.textContent=window.DAILY_DATE.replace(/-/g,".");
+  const dn=$("#dailyNum");if(dn)dn.textContent=DAILY.length;
+}
+function renderQuoteFilters(){
+  const topics=["全部",...new Set(QUOTES.map(q=>q.topic))];
+  $("#quoteFilters").innerHTML=topics.map(t=>`<button class="qfilter-btn ${t===quoteTopic?"on":""}" data-qtopic="${t}">${t}</button>`).join("");
+}
+function renderQuotes(){
+  const list=quoteTopic==="全部"?QUOTES:QUOTES.filter(q=>q.topic===quoteTopic);
+  $("#quoteFeed").innerHTML=list.map((q,i)=>`
+    <article class="quote" style="animation-delay:${i*0.025}s">
+      <div class="q-mark">"</div>
+      <div class="q-text">${esc(q.quote)}</div>
+      <div class="q-who"><span class="q-avatar" style="background:${q.color}">${esc(q.initials)}</span>${esc(q.who)}</div>
+      <div class="q-take"><b>怎么用：</b>${esc(q.take)}</div>
+      <div class="q-foot"><span class="q-src">${esc(q.src)}</span><a href="${q.srcurl}" target="_blank" rel="noopener">看出处 ↗</a></div>
+    </article>`).join("");
+  $("#feedQuoteN").textContent=QUOTES.length;
+}
+function openProj(id){
+  const p=ALLPROJ.find(x=>x.id===id);if(!p)return;
+  const hasQuote=!!p.quote;
+  const rawBlock=hasQuote?`<div class="quote-block"><h4>① 原文 / 原话（原汁原味）</h4><p>${esc(p.quote)}</p></div>`:"";
+  const mineHeading=hasQuote?"② 我的看法":"我的看法";
+  $("#modal").innerHTML=`
+    <div class="modal-head">
+      <div class="logo" style="background:${p.color}">${p.initials}</div>
+      <div><h2>${esc(p.name)} ${p.grp?`<span class="pj-grp">${esc(p.grp)}</span>`:""}</h2><p class="sub2">${esc(p.maker)} · ${esc(p.when)} · 证据等级 ${p.evidence}</p></div>
+      <button class="close" id="closeModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="m-badges"><span class="badge b-rev">${esc(p.revenue)}</span><span class="badge b-model">${esc(p.revSub)}</span>${p.tags.map(t=>`<span class="badge b-cat">${esc(t)}</span>`).join("")}</div>
+    <div class="pj-modal-sec"><h4>在做什么</h4><p>${esc(p.what)}</p></div>
+    ${rawBlock}
+    <div class="mine-block"><h4>${mineHeading}</h4><p><b>值得注意：</b>${esc(p.why)}</p><p style="margin-top:9px"><b>能学什么：</b>${esc(p.learn)}</p></div>
+    <div class="disclaimer">证据等级：${p.evidence==="A"?"经支付渠道验证或报告统计":p.evidence==="B"?"创始人自报有源":"媒体/周刊转述，未独立核实"}。收入不等于利润，成本与退款情况未公开。来源：${esc(p.src)}。</div>
+    <div class="modal-actions">
+      <a class="ext pri" href="${p.srcurl}" target="_blank" rel="noopener">看原始出处 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      ${p.xurl?`<a class="ext" href="${p.xurl}" target="_blank" rel="noopener">作者 X</a>`:""}
+      ${p.url?`<a class="ext" href="${p.url}" target="_blank" rel="noopener">产品主页</a>`:""}
+      <button class="ext" id="modalPfav" data-pfav="${p.id}">${favs.has("fresh:"+p.id)?"★ 已收藏":"☆ 收藏"}</button>
+    </div>`;
+  $("#overlay").classList.add("show");
+  $("#closeModal").onclick=closeModal;
+  $("#modalPfav").onclick=()=>toggleFreshFav(p.id);
+}
+function toggleFreshFav(id){
+  const k="fresh:"+id;
+  favs.has(k)?favs.delete(k):favs.add(k);
+  saveFavs();renderProjects();openProj(id);
+}
+function renderClassics(){
+  const picks=CASES.slice(0,6);
+  $("#classicFeed").innerHTML=picks.map(c=>cardHTML(c)).join("");
+}
+/* ---------- 抄思路专区渲染 ---------- */
+let copyGrp="全部";
+function renderTemplates(){
+  $("#templateFeed").innerHTML=TEMPLATES.map((t,i)=>`
+    <article class="tpl" data-tpl="${t.id}" style="animation-delay:${i*0.04}s">
+      <div class="tpl-hd"><div class="tpl-ico" style="background:${t.color}">${t.icon}</div><div><div class="tpl-title">${esc(t.title)}</div><div class="tpl-sub">${esc(t.sub)}</div></div></div>
+      <p class="tpl-desc">${esc(t.desc)}</p>
+      <div class="tpl-swap">${esc(t.swap)}</div>
+      <div class="tpl-foot"><span>${t.cases.length} 个真实样本</span><b>点开怎么抄 →</b></div>
+    </article>`).join("");
+}
+function renderCopyFilters(){
+  const grps=["全部","戒瘾打卡","育儿家庭","拍照识别","网页工具"];
+  $("#copyFilters").innerHTML=grps.map(g=>`<button class="qfilter-btn ${g===copyGrp?"on":""}" data-cgrp="${g}">${g}</button>`).join("");
+}
+function renderCopyFeed(){
+  const map={
+    "戒瘾打卡":["d-sober","d-quitadult","d-monke","d-wagiff","d-smokify"],
+    "育儿家庭":["d-bloomli","d-malyatko","d-buma"],
+    "拍照识别":["d-lenscal","d-labscan","d-shortcut"],
+    "网页工具":["d-blocksite","d-wagiff"]
+  };
+  const ids=copyGrp==="全部"?null:map[copyGrp];
+  const list=ids?ALLPROJ.filter(p=>ids.includes(p.id)):ALLPROJ.filter(p=>p.id&&p.id.startsWith("d-"));
+  $("#copyFeed").innerHTML=list.map((p,i)=>`
+    <article class="proj" data-proj="${p.id}" style="animation-delay:${i*0.03}s">
+      <div class="p-top">
+        <div class="p-logo" style="background:${p.color}">${p.initials}</div>
+        <div><div class="p-name">${esc(p.name)}</div><div class="p-maker">${esc(p.maker)}</div></div>
+        <div class="p-rev"><b>${esc(p.revenue)}</b><span>${esc(p.revSub)}</span></div>
+      </div>
+      <p class="p-what">${esc(p.what)}</p>
+      <div class="p-tags">${p.tags.map(t=>`<span class="p-tag">${esc(t)}</span>`).join("")}</div>
+      <div class="p-foot"><span>证据 <b class="ev-${p.evidence.toLowerCase()}">${p.evidence}</b> · ${esc(p.when)}</span><button class="p-fav" data-pfav="${p.id}" title="收藏">☆</button></div>
+    </article>`).join("");
+}
+function openTemplate(id){
+  const t=TEMPLATES.find(x=>x.id===id);if(!t)return;
+  const casesHTML=t.cases.map(pid=>{
+    const p=ALLPROJ.find(x=>x.id===pid);
+    return p?`<li><b>${esc(p.name)}</b> · ${esc(p.revenue)} · <a href="${p.srcurl}" target="_blank" rel="noopener" style="color:var(--primary)">看出处 ↗</a></li>`:"";
+  }).join("");
+  $("#modal").innerHTML=`
+    <div class="modal-head">
+      <div class="logo" style="background:${t.color};font-size:20px">${t.icon}</div>
+      <div><h2>${esc(t.title)}</h2><p class="sub2">${esc(t.sub)}</p></div>
+      <button class="close" id="closeModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="pj-modal-sec"><h4>这个形态是什么</h4><p>${esc(t.desc)}</p></div>
+    <div class="quote-block"><h4>① 真实数据（别人验证过的）</h4><p>${esc(t.detail)}</p></div>
+    <div class="tpl-mod-sec"><h4>已验证样本</h4><ul>${casesHTML}</ul></div>
+    <div class="mine-block"><h4>② 我的看法 · 可替换的零件</h4><p>${esc(t.swap)}</p></div>
+    <div class="tpl-mod-sec"><h4>怎么换成你的（具体步骤）</h4><ul>${t.how.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>
+    <div class="copy-warn" style="margin-top:14px"><h3>坑</h3><ul style="padding-left:18px;margin:0"><li style="margin:0">${esc(t.trap)}</li></ul></div>
+    <div class="disclaimer">以上是我的提炼与分析，不是创始人原话。每个样本的收入数字和证据等级请点对应卡片或出处查看；收入不等于利润。</div>`;
+  $("#overlay").classList.add("show");
+  $("#closeModal").onclick=closeModal;
+}
+/* ---------- 多领域案例 ---------- */
+let domainGrp="全部";
+function renderDomainFilters(){
+  const grps=["全部",...new Set(DOMAINS.map(p=>p.grp))];
+  $("#domainFilters").innerHTML=grps.map(g=>`<button class="qfilter-btn ${g===domainGrp?"on":""}" data-dgrp="${g}">${esc(g)}</button>`).join("");
+}
+function renderDomainFeed(){
+  const list=domainGrp==="全部"?DOMAINS:DOMAINS.filter(p=>p.grp===domainGrp);
+  $("#domainFeed").innerHTML=list.map((p,i)=>`
+    <article class="proj" data-proj="${p.id}" style="animation-delay:${i*0.03}s">
+      <div class="p-top">
+        <div class="p-logo" style="background:${p.color}">${p.initials}</div>
+        <div><div class="p-name">${esc(p.name)} <span class="pj-grp">${esc(p.grp)}</span></div><div class="p-maker">${esc(p.maker)}</div></div>
+        <div class="p-rev"><b>${esc(p.revenue)}</b><span>${esc(p.revSub)}</span></div>
+      </div>
+      <p class="p-what">${esc(p.what)}</p>
+      <div class="p-tags">${p.tags.map(t=>`<span class="p-tag">${esc(t)}</span>`).join("")}</div>
+      <div class="p-foot"><span>证据 <b class="ev-${p.evidence.toLowerCase()}">${p.evidence}</b> · ${esc(p.when)}</span><button class="p-fav" data-pfav="${p.id}" title="收藏">☆</button></div>
+    </article>`).join("");
+  $("#domainN").textContent=DOMAINS.length;
+  if(window.DOMAINS_DATE){const d=$("#domainDate");if(d)d.textContent=window.DOMAINS_DATE.replace(/-/g,".");}
+}
+
+/* ---------- 排行榜 ---------- */
+let rankGrp="全部";
+function renderRankFilters(){
+  const grps=["全部",...new Set(RANKINGS.map(r=>r.type))];
+  $("#rankFilters").innerHTML=grps.map(g=>`<button class="qfilter-btn ${g===rankGrp?"on":""}" data-rgrp="${g}">${esc(g)}</button>`).join("");
+}
+function renderRankFeed(){
+  const list=rankGrp==="全部"?RANKINGS:RANKINGS.filter(r=>r.type===rankGrp);
+  $("#rankFeed").innerHTML=list.map((r,i)=>`
+    <article class="rank-card" data-rank="${r.id}" style="animation-delay:${i*0.04}s">
+      <div class="rank-hd"><div class="rank-ico" style="background:${r.color}">${esc(r.icon)}</div><div><div class="rank-title">${esc(r.name)}</div><div class="rank-meta">${esc(r.type)} · ${esc(r.cadence)} · ${esc(r.free)}</div></div></div>
+      <p class="rank-desc">${esc(r.what)}</p>
+      <div class="rank-tags">${r.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+      <div class="tpl-foot"><span>点开看怎么用 ↗</span><b>${esc(r.url.replace(/^https?:\/\//,"").split("/")[0])}</b></div>
+    </article>`).join("");
+}
+function openRank(id){
+  const r=RANKINGS.find(x=>x.id===id);if(!r)return;
+  $("#modal").innerHTML=`
+    <div class="modal-head">
+      <div class="logo" style="background:${r.color};color:#fff">${esc(r.icon)}</div>
+      <div><h2>${esc(r.name)}</h2><p class="sub2">${esc(r.type)} · 更新 ${esc(r.cadence)} · ${esc(r.free)}</p></div>
+      <button class="close" id="closeModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="pj-modal-sec"><h4>这是什么 / 能看什么</h4><p>${esc(r.what)}</p></div>
+    <div class="mine-block"><h4>① 怎么用它找方向</h4><ul style="padding-left:18px;margin:0">${r.how.map(s=>`<li style="margin-bottom:6px">${esc(s)}</li>`).join("")}</ul></div>
+    <div class="quote-block"><h4>② 这个榜单的价值</h4><p>${esc(r.signal)}</p></div>
+    <div class="tpl-mod-sec"><h4>注意 / 局限</h4><p>${esc(r.caveat)}</p></div>
+    <div class="modal-actions">
+      <a class="ext pri" href="${r.url}" target="_blank" rel="noopener">去这个榜单 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    </div>`;
+  $("#overlay").classList.add("show");
+  $("#closeModal").onclick=closeModal;
+}
+
+/* ---------- 抱怨 → 方向 ---------- */
+let ideaGrp="全部";
+function renderIdeaFilters(){
+  const grps=["全部","高","中"];
+  $("#ideaFilters").innerHTML=grps.map(g=>`<button class="qfilter-btn ${g===ideaGrp?"on":""}" data-igrp="${g}">${g==="全部"?"全部":g==="高"?"优先做(高)":"可考虑(中)"}</button>`).join("");
+}
+function renderIdeaFeed(){
+  const list=ideaGrp==="全部"?IDEAS:IDEAS.filter(p=>p.fit===ideaGrp);
+  $("#ideaFeed").innerHTML=list.map((p,i)=>`
+    <article class="idea" style="animation-delay:${i*0.03}s">
+      <div class="idea-hd"><span class="idea-title">${esc(p.title)}</span><span class="fit-pill ${p.fit==="中"?"mid":""}">适配度 ${esc(p.fit)}</span></div>
+      <div class="idea-row"><b>来自</b>${esc(p.source)} · ${esc(p.evidence)}</div>
+      <div class="idea-complaint">${esc(p.complaint)}</div>
+      <div class="idea-row idea-insight"><b>我提炼的机会</b>${esc(p.insight)}</div>
+      <div class="idea-row idea-action"><b>你能马上做的动作</b>${esc(p.action)}</div>
+      <div class="idea-src">标签：${p.tags.map(t=>esc(t)).join(" · ")}</div>
+    </article>`).join("");
+  $("#ideaN").textContent=IDEAS.length;
+  if(window.IDEAS_DATE){const d=$("#ideaDate");if(d)d.textContent=window.IDEAS_DATE.replace(/-/g,".");}
+}
+/* ---------- 高手心法 ---------- */
+function renderMasters(){
+  $("#masterCaseFeed").innerHTML=MASTER_CASES.map((p,i)=>`
+    <article class="proj" data-proj="${p.id}" style="animation-delay:${i*0.03}s">
+      <div class="p-top">
+        <div class="p-logo" style="background:${p.color}">${p.initials}</div>
+        <div><div class="p-name">${esc(p.name)} <span class="pj-grp">${esc(p.grp)}</span></div><div class="p-maker">${esc(p.maker)}</div></div>
+        <div class="p-rev"><b>${esc(p.revenue)}</b><span>${esc(p.revSub)}</span></div>
+      </div>
+      <p class="p-what">${esc(p.what)}</p>
+      <div class="p-tags">${p.tags.map(t=>`<span class="p-tag">${esc(t)}</span>`).join("")}</div>
+      <div class="p-foot"><span>证据 <b class="ev-${p.evidence.toLowerCase()}">${p.evidence}</b> · ${esc(p.when)}</span><button class="p-fav" data-pfav="${p.id}" title="收藏">☆</button></div>
+    </article>`).join("");
+  $("#masterMethodFeed").innerHTML=MASTER_METHODS.map((m,i)=>`
+    <article class="method-card" data-method="${m.id}" style="animation-delay:${i*0.03}s">
+      <div class="method-hd"><div class="method-ico" style="background:${m.color}">${m.icon}</div><div>
+        <span class="method-tag">${esc(m.tag)}</span>
+        <div class="method-title">${esc(m.title)}</div>
+        <div class="method-master">—— ${esc(m.master)}</div>
+      </div></div>
+      <p class="method-desc">${esc(m.quote)}</p>
+      <div class="method-foot">点开看原话 + 落地步骤 ↗</div>
+    </article>`).join("");
+  $("#masterCaseN").textContent=MASTER_CASES.length;
+  $("#masterMethodN").textContent=MASTER_METHODS.length;
+  if(window.MASTERS_DATE){const d=$("#masterDate");if(d)d.textContent=window.MASTERS_DATE.replace(/-/g,".");}
+}
+function openMethod(id){
+  const m=MASTER_METHODS.find(x=>x.id===id);if(!m)return;
+  $("#modal").innerHTML=`
+    <div class="modal-head">
+      <div class="logo" style="background:${m.color};color:#fff">${m.icon}</div>
+      <div><h2>${esc(m.title)}</h2><p class="sub2">${esc(m.master)} · ${esc(m.tag)}</p></div>
+      <button class="close" id="closeModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="quote-block"><h4>① 高手原话</h4><p>${esc(m.quote)}</p></div>
+    <div class="mine-block"><h4>② 拆成你能用的步骤</h4><ul style="padding-left:18px;margin:0">${m.steps.map(s=>`<li style="margin-bottom:7px">${esc(s)}</li>`).join("")}</ul></div>
+    <div class="tpl-mod-sec"><h4>③ 我的看法（对着你的情况）</h4><p>${esc(m.mine)}</p></div>
+    <div class="disclaimer">出处：${esc(m.src)}。有不同意见？去「观点碰撞」页写下你的判断。</div>
+    <div class="modal-actions"><a class="ext pri" href="${m.srcurl}" target="_blank" rel="noopener">看原始出处 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>`;
+  $("#overlay").classList.add("show");
+  $("#closeModal").onclick=closeModal;
+}
+
+/* ---------- 观点碰撞（观点存 localStorage，只在本机） ---------- */
+const VIEW_KEY="indieRadar_myViews_v1";
+function getMyViews(){try{return JSON.parse(localStorage.getItem(VIEW_KEY)||"{}");}catch(e){return {};}}
+function saveMyView(id,txt){const v=getMyViews();v[id]=txt;localStorage.setItem(VIEW_KEY,JSON.stringify(v));}
+function renderDebates(){
+  const views=getMyViews();
+  $("#debateFeed").innerHTML=DEBATES.map((d,i)=>{
+    const saved=views[d.id]||"";
+    return `<article class="debate" id="deb-${d.id}" style="animation-delay:${i*0.03}s">
+      <div class="debate-hd"><span class="debate-ico">${d.icon}</span><span class="debate-title">${esc(d.title)}</span></div>
+      <div class="debate-sides">
+        <div class="side a">
+          <div class="side-who">🅰 ${esc(d.a.who)}</div>
+          <div>${esc(d.a.view)}</div>
+          ${d.a.srcurl?`<div class="side-src"><a href="${d.a.srcurl}" target="_blank" rel="noopener">出处 ↗</a></div>`:""}
+        </div>
+        <div class="side b">
+          <div class="side-who">🅱 ${esc(d.b.who)}</div>
+          <div>${esc(d.b.view)}</div>
+          ${d.b.srcurl?`<div class="side-src"><a href="${d.b.srcurl}" target="_blank" rel="noopener">出处 ↗</a></div>`:""}
+        </div>
+      </div>
+      <div class="debate-prompt"><b>我抛给你的问题：</b>${esc(d.prompt)}</div>
+      <div class="myview-box">
+        <label>你的观点（写下你站哪边、为什么——不用成熟）</label>
+        <textarea id="ta-${d.id}" placeholder="例如：我觉得应该先……因为……">${esc(saved)}</textarea>
+        <div class="debate-actions">
+          <button class="btn-collide" data-collide="${d.id}">碰撞一下 →</button>
+          ${saved?`<span class="view-saved">✓ 已保存到本机</span>`:""}
+          <button class="btn-clear" data-clearview="${d.id}">清除</button>
+        </div>
+      </div>
+      <div id="col-${d.id}"></div>
+    </article>`;
+  }).join("");
+  $("#debateN").textContent=DEBATES.length;
+  $("#myViewN").textContent=Object.values(views).filter(v=>v&&v.trim()).length;
+}
+function collide(id){
+  const d=DEBATES.find(x=>x.id===id);if(!d)return;
+  const ta=$("#ta-"+id);const txt=(ta&&ta.value||"").trim();
+  if(!txt){if(ta)ta.focus();return;}
+  saveMyView(id,txt);
+  const box=$("#col-"+id);
+  box.innerHTML=`
+    <div class="collision">
+      <div class="collision-hd">⚡ 碰撞结果 · 你的判断 vs 我的判断</div>
+      <div class="collision-row yours"><b>你的观点</b>${esc(txt)}</div>
+      <div class="collision-row mine"><b>我的看法</b>${esc(d.mine)}</div>
+      <div class="collision-row" style="color:#92400e;font-size:11.5px;margin-top:10px">这份对照和你的原稿已存到本机浏览器，下次打开还在。想换个说法直接改上面的框再点一次。</div>
+    </div>`;
+  $("#myViewN").textContent=Object.values(getMyViews()).filter(v=>v&&v.trim()).length;
+}
+
+function renderFeed(){renderProjectFilters();renderProjects();renderQuoteFilters();renderQuotes();renderClassics();renderTemplates();renderCopyFilters();renderCopyFeed();renderDomainFilters();renderDomainFeed();renderRankFilters();renderRankFeed();renderIdeaFilters();renderIdeaFeed();renderMasters();renderDebates();}
+
+function renderFilters(){
+  const cats=["全部",...new Set(CASES.map(c=>c.cat))];
+  const models=["全部",...new Set(CASES.map(c=>c.model))];
+  $("#catFilters").innerHTML=`<span class="glabel">赛道</span>`+cats.map(x=>`<button class="fbtn ${x===state.cat?"on":""}" data-cat="${x}">${x}</button>`).join("");
+  $("#modelFilters").innerHTML=`<span class="glabel">模式</span>`+models.map(x=>`<button class="fbtn ${x===state.model?"on":""}" data-model="${x}">${x}</button>`).join("");
+}
+function switchTab(tab){
+  state.tab=tab;
+  ["feed","copy","domains","rankings","ideas","masters","debate","cases","guide","favs"].forEach(t=>$("#tab-"+t).classList.toggle("hidden",t!==tab));
+  $$("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  if(tab==="favs")renderFavs();
+  if(tab==="cases")renderCases();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderChips(){
+  const preset=["AI 写真","客户证言","模板","找点子","数据分析","订阅","SEO","联盟营销"];
+  $("#chips").innerHTML=`<span class="lbl">试试：</span>`+preset.map(p=>`<button class="chip" data-chip="${p}">${p}</button>`).join("");
+}
+function renderAll(){updateFavNum();renderFilters();renderCases();renderFavs();}
+
+/* 事件绑定 */
+$$("nav button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$("#shuffleBtn").onclick=()=>{feedShuffle++;renderProjects();};
+$("#quoteFilters").onclick=e=>{const b=e.target.closest("[data-qtopic]");if(b){quoteTopic=b.dataset.qtopic;renderQuoteFilters();renderQuotes();}};
+$("#projectFilters").onclick=e=>{const b=e.target.closest("[data-pgrp]");if(b){state.projGrp=b.dataset.pgrp;feedShuffle=0;renderProjectFilters();renderProjects();}};
+$("#setupPushBtn").onclick=()=>{
+  $("#modal").innerHTML=`<div class="modal-head"><div class="logo" style="background:linear-gradient(135deg,#4f46e5,#7c6cf5)">⏰</div><div><h2>定期推送怎么设</h2><p class="sub2">两种方式，你选一个</p></div><button class="close" id="closeModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div class="pj-modal-sec"><h4>方式一 · 在 WorkBuddy 里收简报（已开启）</h4><p>定时任务已建好：每天早上 9 点自动去 X / Indie Hackers / Product Hunt / Reddit 扒项目、观点和抱怨。每条都保留原汁原味的原文原话，再单独附上我的看法和建议，分两层摆清楚；内容固定在「赚钱项目 / 圈内原声 / 圈子在抱怨」三块。你不用做任何输入。想改频率直接跟我说。</p></div>
+  <div class="pj-modal-sec"><h4>方式二 · 发到邮箱</h4><p>需要先在 WorkBuddy「更多 - 我的邮箱」开通智能体邮箱。开通后我可以把同样内容的简报直接发到你邮箱，像订阅 newsletter 一样。</p></div>
+  <div class="disclaimer">当前邮箱推送未开通，所以还没法发邮件。先把定时简报跑起来，等邮箱开通了再切换渠道，内容是一样的。</div>
+  <div class="modal-actions"><button class="ext pri" id="closeModal2">知道了</button></div>`;
+  $("#overlay").classList.add("show");
+  $("#closeModal").onclick=closeModal;
+  $("#closeModal2").onclick=closeModal;
+};
+$("#ideaInput").addEventListener("input",e=>{state.idea=e.target.value;renderCases();});
+$("#matchBtn").onclick=()=>{state.idea=$("#ideaInput").value;renderCases();$("#cardGrid").scrollIntoView({behavior:"smooth",block:"start"});};
+$("#clearBtn").onclick=()=>{state.idea="";$("#ideaInput").value="";renderCases();};
+$("#chips").onclick=e=>{const b=e.target.closest("[data-chip]");if(b){state.idea=b.dataset.chip;$("#ideaInput").value=state.idea;renderCases();}};
+$("#catFilters").onclick=e=>{const b=e.target.closest("[data-cat]");if(b){state.cat=b.dataset.cat;renderFilters();renderCases();}};
+$("#modelFilters").onclick=e=>{const b=e.target.closest("[data-model]");if(b){state.model=b.dataset.model;renderFilters();renderCases();}};
+$("#sortSel").onchange=e=>{state.sort=e.target.value;renderCases();};
+document.addEventListener("click",e=>{
+  const go=e.target.closest("[data-go]");
+  if(go){switchTab(go.dataset.go);return;}
+  const tpl=e.target.closest("[data-tpl]");
+  if(tpl){openTemplate(tpl.dataset.tpl);return;}
+  const cg=e.target.closest("[data-cgrp]");
+  if(cg){copyGrp=cg.dataset.cgrp;renderCopyFilters();renderCopyFeed();return;}
+  const dg=e.target.closest("[data-dgrp]");
+  if(dg){domainGrp=dg.dataset.dgrp;renderDomainFilters();renderDomainFeed();return;}
+  const rg=e.target.closest("[data-rgrp]");
+  if(rg){rankGrp=rg.dataset.rgrp;renderRankFilters();renderRankFeed();return;}
+  const ig=e.target.closest("[data-igrp]");
+  if(ig){ideaGrp=ig.dataset.igrp;renderIdeaFilters();renderIdeaFeed();return;}
+  const rk=e.target.closest("[data-rank]");
+  if(rk){openRank(rk.dataset.rank);return;}
+  const pf=e.target.closest("[data-pfav]");
+  if(pf){e.stopPropagation();toggleFreshFav(pf.dataset.pfav);return;}
+  const pj=e.target.closest("[data-proj]");
+  if(pj){openProj(pj.dataset.proj);return;}
+  const me=e.target.closest("[data-method]");
+  if(me){openMethod(me.dataset.method);return;}
+  const co=e.target.closest("[data-collide]");
+  if(co){collide(co.dataset.collide);return;}
+  const cv=e.target.closest("[data-clearview]");
+  if(cv){
+    const v=getMyViews();delete v[cv.dataset.clearview];localStorage.setItem(VIEW_KEY,JSON.stringify(v));
+    renderDebates();return;
+  }
+  const fb=e.target.closest("[data-fav]");
+  if(fb){e.stopPropagation();toggleFav(fb.dataset.fav);return;}
+  const card=e.target.closest(".card");
+  if(card){openModal(card.dataset.id);return;}
+  const cb=e.target.closest("[data-copy]");
+  if(cb){
+    const txt=GUIDES[+cb.dataset.copy].code.replace(/<[^>]+>/g,"");
+    navigator.clipboard.writeText(txt).then(()=>{cb.textContent="已复制 ✓";setTimeout(()=>cb.textContent="复制",1500);}).catch(()=>{cb.textContent="请手动复制";});
+    return;
+  }
+});
+$("#overlay").addEventListener("click",e=>{if(e.target===$("#overlay"))closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+
+/* 初始化 */
+$("#statN").textContent=CASES.length;
+renderChips();renderGuide();renderAll();renderFeed();
+</script>
+</body>
+</html>
