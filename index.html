@@ -431,6 +431,68 @@
   .collision-row.yours b{background:#dcfce7;color:#166534}
   .collision-row.mine b{background:#eef2ff;color:#4338ca}
   .hidden{display:none !important}
+
+  /* ===== 创业心法局 council ===== */
+  .c-wrap{max-width:900px;margin:8px auto 60px}
+  .c-settings{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:18px}
+  .c-settings-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .c-settings-head b{font-size:14px;display:block}
+  .c-settings-head span{font-size:12px;color:var(--muted)}
+  .c-save-btn{padding:7px 14px;font-size:12px}
+  .c-setrow{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .c-setrow label{font-size:12px;font-weight:700;color:var(--muted);min-width:56px}
+  .c-input{border:1px solid var(--border-strong);border-radius:9px;padding:8px 11px;font-size:13px;color:var(--text);font-family:inherit;background:#fff;outline:0;flex:1;min-width:180px}
+  .c-input:focus{border-color:#7c3aed;box-shadow:0 0 0 3px #f1e9ff}
+  select.c-input{flex:0 1 210px}
+  .c-setfoot{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--faint);margin-top:4px}
+  .c-setfoot code{font-family:ui-monospace,monospace;font-size:10.5px;background:#f3f4f6;padding:1px 5px;border-radius:4px}
+  .c-savetip{color:var(--green);font-weight:700}
+  .c-help{margin-top:12px;font-size:12px;color:var(--muted)}
+  .c-help summary{cursor:pointer;color:#7c3aed;font-weight:600;list-style:none}
+  .c-help summary::-webkit-details-marker{display:none}
+  .c-help summary:before{content:"▸ ";color:#7c3aed}
+  .c-help[open] summary:before{content:"▾ "}
+  .c-help>div{margin-top:9px;line-height:1.85;background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:11px 13px}
+  .c-help code{font-family:ui-monospace,monospace;background:#f3f4f6;padding:1px 5px;border-radius:4px}
+  .c-compose{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
+  .c-uses{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px}
+  .c-uses .fbtn.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+  .c-uses .fbtn:hover{border-color:#7c3aed;color:#7c3aed}
+  .c-uses .fbtn.on:hover{color:#fff}
+  .c-hint{font-size:12px;color:var(--muted);margin-bottom:11px}
+  .c-textarea{width:100%;min-height:110px;border:1px solid var(--border-strong);border-radius:10px;padding:12px 13px;font-size:14px;line-height:1.65;color:var(--text);font-family:inherit;resize:vertical;background:#fff;outline:0}
+  .c-textarea:focus{border-color:#7c3aed;box-shadow:0 0 0 3px #f1e9ff}
+  .c-compose-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;flex-wrap:wrap}
+  .c-status{font-size:12.5px;color:var(--muted)}
+  .c-status a{color:#7c3aed;text-decoration:underline}
+  #councilAskBtn{background:linear-gradient(135deg,#7c3aed,#6d28d9);border:0;color:#fff;font-weight:700;padding:11px 22px;border-radius:9px}
+  #councilAskBtn:disabled{opacity:.6;cursor:not-allowed}
+  .c-result{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 26px;margin-top:18px}
+  .c-result .c-h2{font-size:19px;letter-spacing:-.02em;margin:26px 0 12px;padding-bottom:9px;border-bottom:2px solid var(--border)}
+  .c-result .c-h2:first-child{margin-top:0}
+  .c-result .c-h3{font-size:15px;font-weight:750;margin:20px 0 9px;color:#7c3aed;letter-spacing:-.01em}
+  .c-result .c-p{font-size:13.5px;line-height:1.75;margin:7px 0;color:var(--text)}
+  .c-result .c-li{font-size:13.5px;line-height:1.7;margin:5px 0 5px 4px;padding-left:4px;color:var(--text)}
+  .c-result .c-quote{font-size:12.5px;line-height:1.7;color:var(--muted);border-left:3px solid #c7c9f5;padding:4px 0 4px 12px;margin:9px 0;background:var(--surface-2)}
+  .c-result strong{font-weight:750;color:#4c1d95}
+  .c-result code{font-family:ui-monospace,monospace;font-size:12px;background:#f3f4f6;padding:1px 5px;border-radius:4px}
+  .c-result .c-gap{height:6px}
+  .c-table-wrap{overflow-x:auto;margin:12px 0}
+  .c-table{border-collapse:collapse;width:100%;font-size:12.5px}
+  .c-table th,.c-table td{border:1px solid var(--border);padding:8px 11px;text-align:left;vertical-align:top;line-height:1.6}
+  .c-table th{background:var(--primary-soft);font-weight:750;color:var(--text)}
+  .c-actions{display:flex;align-items:center;gap:14px;margin-top:14px}
+  .c-actions .btn{padding:8px 16px;font-size:12.5px}
+  .c-actions span{font-size:12px;color:var(--faint)}
+  @media(max-width:720px){
+    .c-setrow{flex-direction:column;align-items:stretch}
+    .c-setrow label{min-width:0}
+    select.c-input{flex:1}
+    .c-settings-head{flex-direction:column;align-items:flex-start}
+    .c-result{padding:18px 16px}
+    .c-compose-foot{flex-direction:column;align-items:stretch}
+    #councilAskBtn{width:100%}
+  }
   @media(max-width:720px){
     h1{font-size:27px} nav button{padding:7px 10px;font-size:12px} .hd-right .fav-count span{display:none}
     .search-row{flex-direction:column} .btn-primary{padding:12px} .wrap{padding:0 16px}
@@ -456,6 +518,7 @@
       <button data-tab="ideas">抱怨→方向</button>
       <button data-tab="masters">高手心法</button>
       <button data-tab="debate">观点碰撞</button>
+      <button data-tab="council" style="color:#7c3aed;font-weight:700">⚡ 创业心法局</button>
       <button data-tab="cases">案例库</button>
       <button data-tab="guide">怎么扒信息</button>
       <button data-tab="favs">我的收藏</button>
@@ -645,6 +708,73 @@
     </div>
   </div>
 
+  <!-- ============ COUNCIL TAB ============ -->
+  <div id="tab-council" class="hidden">
+    <section class="hero" style="padding-bottom:14px">
+      <span class="eyebrow"><span class="dot"></span> 创业心法局 · 三位 AI 创业者为你碰撞</span>
+      <h1>带着你的困惑进来，<em>带走能落地的判断</em></h1>
+      <p class="sub">刘小排（找需求做产品）、立行（Agent 工程落地）、亦仁（机会与商业模式）三位视角分头分析，主持人知独明收束成一句话判断 + 行动项。不是问答机器，是思维碰撞场。</p>
+    </section>
+
+    <div class="c-wrap">
+      <!-- 设置区 -->
+      <div class="c-settings">
+        <div class="c-settings-head">
+          <div><b>⚙ 接口设置</b><span>只需填一次，存在你这台设备的浏览器里，不上传任何服务器</span></div>
+          <button class="btn c-save-btn" id="councilSaveBtn" onclick="window.Council.save()">保存设置</button>
+        </div>
+        <div class="c-setrow">
+          <label>服务商</label>
+          <select id="councilProvider" class="c-input"></select>
+          <label>API Key</label>
+          <input id="councilKey" class="c-input" type="password" placeholder="sk-… 粘贴你的密钥" autocomplete="off" />
+        </div>
+        <div class="c-setrow" id="councilCustomRow" style="display:none">
+          <label>接口地址</label>
+          <input id="councilUrl" class="c-input" placeholder="https://…/v1/chat/completions" />
+          <label>模型名</label>
+          <input id="councilModel" class="c-input" placeholder="model name" />
+        </div>
+        <div class="c-setfoot">
+          <span id="councilEndpointHint">接口信息</span>
+          <span class="c-savetip" id="councilSaveTip"></span>
+        </div>
+        <details class="c-help">
+          <summary>没有 API Key？点这里看怎么申请（约 2 分钟）</summary>
+          <div>
+            1. 打开 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">DeepSeek 控制台</a>，手机号注册登录。<br/>
+            2. 点「创建 API key」，复制那串 <code>sk-</code> 开头的字符。<br/>
+            3. 粘贴到上面的 API Key 框，点「保存设置」。按量付费，几块钱能聊很久。<br/>
+            <b>隐私说明</b>：密钥只存在你浏览器的 localStorage，本网站是纯静态页面、没有服务器，密钥不会发给本站；它只会随你的问题直接发给你选的大模型服务商。
+          </div>
+        </details>
+      </div>
+
+      <!-- 输入区 -->
+      <div class="c-compose">
+        <div class="c-uses">
+          <button class="fbtn on" data-cuse="collide">碰撞想法</button>
+          <button class="fbtn" data-cuse="decide">拆解决策</button>
+          <button class="fbtn" data-cuse="demand">挖需求做产品</button>
+          <button class="fbtn" data-cuse="learn">内化思维模型</button>
+        </div>
+        <div class="c-hint" id="councilHint">评估一个点子：五类 idea 评级 + 三个一 + 为什么是我 + 机会判断</div>
+        <textarea id="councilQuestion" class="c-textarea" placeholder="例：我想做一个帮独立开发者自动整理客户证言的小工具，值不值得做？"></textarea>
+        <div class="c-compose-foot">
+          <span class="c-status" id="councilStatus">💡 选一种玩法，写下你的问题，点开始——三位创业者会分头分析再收束。</span>
+          <button class="btn btn-primary" id="councilAskBtn" onclick="window.Council.run()">⚡ 开始碰撞</button>
+        </div>
+      </div>
+
+      <!-- 结果区 -->
+      <div class="c-result hidden" id="councilResult"></div>
+      <div class="c-actions hidden" id="councilActions">
+        <button class="btn" id="councilCopyBtn" onclick="window.Council.copy()">复制全文</button>
+        <span>想要不同视角？改改问题或换个玩法再撞一次。</span>
+      </div>
+    </div>
+  </div>
+
   <!-- ============ CASES TAB ============ -->
   <div id="tab-cases" class="hidden">
     <section class="hero">
@@ -762,6 +892,7 @@
 <script src="ideas-data.js"></script>
 <script src="quotes-data.js"></script>
 <script src="masters-data.js"></script>
+<script src="council.js"></script>
 <script>
 /* ================= 近期真实项目（灵感流） ================= */
 const FRESH = [
@@ -1881,7 +2012,7 @@ function renderFilters(){
 }
 function switchTab(tab){
   state.tab=tab;
-  ["feed","copy","domains","rankings","ideas","masters","debate","cases","guide","favs"].forEach(t=>$("#tab-"+t).classList.toggle("hidden",t!==tab));
+  ["feed","copy","domains","rankings","ideas","masters","debate","council","cases","guide","favs"].forEach(t=>$("#tab-"+t).classList.toggle("hidden",t!==tab));
   $$("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
   if(tab==="favs")renderFavs();
   if(tab==="cases")renderCases();
@@ -1961,6 +2092,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 /* 初始化 */
 $("#statN").textContent=CASES.length;
 renderChips();renderGuide();renderAll();renderFeed();
+window.Council && window.Council.init();
 </script>
 </body>
 </html>

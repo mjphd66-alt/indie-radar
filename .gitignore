@@ -1,0 +1,9 @@
+# 临时/中间产物
+*.tmp
+*.bak
+candidates.json
+today.json
+
+# 系统文件
+.DS_Store
+Thumbs.db

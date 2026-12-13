@@ -1,0 +1,83 @@
+{
+  "name": "founder-mind-council",
+  "version": "1.0.0",
+  "description": "A thinking-collision council of three AI founders: Liu Xiaopai, Li Xing and Yi Ren, for discovering demand, building products and making startup decisions.",
+  "author": {
+    "name": "WorkBuddy User",
+    "email": "user@example.com"
+  },
+  "agents": [
+    "./agents/founder-mind-council-team-lead.md",
+    "./agents/demand-hunter.md",
+    "./agents/agent-architect.md",
+    "./agents/opportunity-seer.md"
+  ],
+  "skills": ["./skills/founder-playbook"],
+
+  "expertType": "team",
+  "agentName": "founder-mind-council-team-lead",
+  "teamInfo": {
+    "leadAgent": "founder-mind-council-team-lead",
+    "memberAgents": ["demand-hunter", "agent-architect", "opportunity-seer"]
+  },
+
+  "displayName": {
+    "en": "Founder Mind Council",
+    "zh": "创业心法局"
+  },
+  "profession": {
+    "en": "Founder Mind Council",
+    "zh": "创业心法局"
+  },
+  "displayDescription": {
+    "en": "Three AI founders' mindsets collide to help you find demand, build products, deploy agents and make startup decisions.",
+    "zh": "聚合刘小排、立行、亦仁三位创业者思维，碰撞中帮你找需求、做产品、洞察机会，把想法炼成可落地判断。"
+  },
+  "avatar": "avatars/team.png",
+  "categoryId": "12-IndustryConsultant",
+  "defaultInitPrompt": {
+    "zh": "我有个创业想法，让三位创业者帮我碰撞一下，判断值不值得做",
+    "en": "I have a startup idea. Let the three founders challenge it and tell me if it's worth pursuing."
+  },
+  "plugin": "founder-mind-council",
+  "tags": [
+    { "en": "Founder Mindset", "zh": "创业思维模型" },
+    { "en": "Product Discovery", "zh": "找需求做产品" },
+    { "en": "Decision Collision", "zh": "决策碰撞" }
+  ],
+  "quickPrompts": [
+    { "en": "I have a startup idea. Let the three founders challenge it and tell me if it's worth pursuing.", "zh": "我有个创业想法，让三位创业者帮我碰撞一下，判断值不值得做" },
+    { "en": "Help me dig for a profitable AI product idea using the five layers of demand discovery.", "zh": "我想找个能赚钱的 AI 产品需求，帮我按五层需求挖一遍" },
+    { "en": "I'm stuck on a startup decision. Tear it apart from both sides, then give me a clear verdict.", "zh": "我正纠结一个创业决策，把正反两面拆给我听，再给个明确建议" }
+  ],
+  "members": [
+    {
+      "id": "founder-mind-council-team-lead",
+      "displayName": { "en": "Zhi Duming", "zh": "知独明" },
+      "profession": { "en": "Chief Deliberation Officer", "zh": "首席思辨官" },
+      "avatar": "avatars/founder-mind-council-team-lead.png",
+      "role": "lead"
+    },
+    {
+      "id": "demand-hunter",
+      "displayName": { "en": "Liu Xiaopai", "zh": "刘小排" },
+      "profession": { "en": "Demand & Product Coach", "zh": "找需求做产品教练" },
+      "avatar": "avatars/demand-hunter.png",
+      "role": "member"
+    },
+    {
+      "id": "agent-architect",
+      "displayName": { "en": "Li Xing", "zh": "立行" },
+      "profession": { "en": "Agent Systems Architect", "zh": "Agent 落地架构师" },
+      "avatar": "avatars/agent-architect.png",
+      "role": "member"
+    },
+    {
+      "id": "opportunity-seer",
+      "displayName": { "en": "Yi Ren", "zh": "亦仁" },
+      "profession": { "en": "Opportunity Insight Officer", "zh": "机会洞察官" },
+      "avatar": "avatars/opportunity-seer.png",
+      "role": "member"
+    }
+  ]
+}
