@@ -34,7 +34,7 @@
     position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);
     backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--border);
   }
-  .hd{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .hd{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;padding:8px 0;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.02em;font-size:17px}
   .brand .mark{
     width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
@@ -42,7 +42,7 @@
   }
   .brand .mark svg{width:18px;height:18px}
   .brand small{font-weight:500;color:var(--faint);font-size:11px;display:block;letter-spacing:.06em;text-transform:uppercase;line-height:1}
-  nav{display:flex;gap:4px;background:#f0f1f4;padding:4px;border-radius:11px;max-width:54vw;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  nav{display:flex;flex-wrap:wrap;gap:4px;background:#f0f1f4;padding:4px;border-radius:11px;max-width:60vw}
   nav::-webkit-scrollbar{display:none}
   nav button{
     border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;
@@ -534,6 +534,7 @@
     </div>
     <nav>
       <button data-tab="feed" class="active">今日灵感</button>
+      <button data-tab="links" style="color:#0891b2;font-weight:700">🧭 工具导航</button>
       <button data-tab="copy">抄思路</button>
       <button data-tab="domains">全领域案例</button>
       <button data-tab="rankings">排行榜</button>
@@ -543,7 +544,6 @@
       <button data-tab="council" style="color:#7c3aed;font-weight:700">⚡ 创业心法局</button>
       <button data-tab="cases">案例库</button>
       <button data-tab="guide">怎么扒信息</button>
-      <button data-tab="links" style="color:#0891b2;font-weight:700">🧭 工具导航</button>
       <button data-tab="favs">我的收藏</button>
     </nav>
     <div class="hd-right">
