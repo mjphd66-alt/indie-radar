@@ -546,6 +546,7 @@
       <button data-tab="cases">案例库</button>
       <button data-tab="guide">怎么扒信息</button>
       <button data-tab="favs">我的收藏</button>
+      <button data-tab="saved" style="color:#be185d;font-weight:700">📚 我存的好文</button>
     </nav>
     <div class="hd-right">
       <div class="fav-count" title="已收藏的案例">★ <b id="favNum">0</b> <span>个收藏</span></div>
@@ -909,6 +910,20 @@
     <div class="grid" id="favGrid"></div>
   </div>
 
+  <!-- ============ SAVED TAB ============ -->
+  <div id="tab-saved" class="hidden">
+    <section class="hero" style="padding-top:36px">
+      <span class="eyebrow"><span class="dot"></span> 你发来的好文 · 全文原样存着</span>
+      <h1>我<em>存的好文</em></h1>
+      <p class="sub">你转发给我觉得有用的长文，我按原文分段存这里，不删不改。每篇前面都附我对你情况的提炼；点卡片展开读全文。</p>
+      <div class="stat-row" style="justify-content:flex-start;margin-top:16px">
+        <div class="stat"><b id="savedN">—</b><span>已存好文</span></div>
+        <div class="stat"><b id="savedDate">—</b><span>最近存入</span></div>
+      </div>
+    </section>
+    <div class="projects" id="savedFeed"></div>
+  </div>
+
   <footer>
     数据来源：Indie Hackers、Product Hunt、各创始人公开 newsletter / X 帖、aihustletracker、getburnrate、maketocreate、hubwiz 等公开信息整理，整理时间 2026 年 12 月。营收数字多为创始人自报或媒体转述，已标注证据等级，购买决策请自行核实。「能学 / 能抄 / 机会信号」为基于公开事实的提炼，非创始人原话。
   </footer>
@@ -928,6 +943,7 @@
 <script src="ideas-data.js"></script>
 <script src="quotes-data.js"></script>
 <script src="masters-data.js"></script>
+<script src="saved-data.js"></script>
 <script src="council.js"></script>
 <script>
 /* ================= 近期真实项目（灵感流） ================= */
@@ -1652,6 +1668,7 @@ const IDEAS = window.IDEAS || [];
 const MASTER_CASES = window.MASTER_CASES || [];
 const MASTER_METHODS = window.MASTER_METHODS || [];
 const DEBATES = window.DEBATES || [];
+const SAVED = window.SAVED || [];
 const FEED = window.FEED || [];
 const LINKS = window.LINKS || [];
 let liveTag = "全部";
@@ -2040,6 +2057,46 @@ function collide(id){
   $("#myViewN").textContent=Object.values(getMyViews()).filter(v=>v&&v.trim()).length;
 }
 
+/* ---------- 我存的好文 ---------- */
+function renderSaved(){
+  $("#savedFeed").innerHTML=SAVED.map((a,i)=>`
+    <article class="proj" data-saved="${a.id}" style="animation-delay:${i*0.03}s">
+      <div class="p-top">
+        <div class="p-logo" style="background:linear-gradient(135deg,#be185d,#9d174d)">📚</div>
+        <div><div class="p-name">${esc(a.titleCn||a.title)}</div><div class="p-maker">${esc(a.author)} · ${esc(a.source)}</div></div>
+        <div class="p-rev"><b style="color:#be185d;font-size:12px">${esc(a.readMin)}</b><span>${esc(a.when)} 存入</span></div>
+      </div>
+      <p class="p-what">${esc(a.oneLine)}</p>
+      <div class="p-tags">${a.tags.map(t=>`<span class="p-tag">${esc(t)}</span>`).join("")}</div>
+      <div class="p-foot"><span>${esc(a.title)} · ${a.sections.length} 段原文</span><span style="color:var(--primary);font-weight:650">展开读全文 + 我的提炼 ↗</span></div>
+    </article>`).join("");
+  $("#savedN").textContent=SAVED.length;
+  if(window.SAVED_DATE){const d=$("#savedDate");if(d)d.textContent=window.SAVED_DATE.replace(/-/g,".");}
+}
+function openSaved(id){
+  const a=SAVED.find(x=>x.id===id);if(!a)return;
+  const paras=t=>t.split(/\n{2,}/).filter(x=>x.trim()).map(p=>`<p style="font-size:13px;color:#4b5563;line-height:1.8;margin:0 0 12px;white-space:pre-line">${esc(p)}</p>`).join("");
+  $("#modal").innerHTML=`
+    <div class="modal-head">
+      <div class="logo" style="background:linear-gradient(135deg,#be185d,#9d174d);color:#fff">📚</div>
+      <div><h2>${esc(a.titleCn||a.title)}</h2><p class="sub2">${esc(a.title)} · ${esc(a.author)} · ${esc(a.when)} 存入</p></div>
+      <button class="close" id="closeModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="m-badges">${a.tags.map(t=>`<span class="p-tag">${esc(t)}</span>`).join("")}</div>
+    <div class="mine-block"><h4>① 我为什么存这篇 + 怎么用到你身上</h4>
+      <p style="margin-bottom:10px">${esc(a.mine.why)}</p>
+      <ul style="padding-left:18px;margin:0 0 10px">${a.mine.points.map(p=>`<li style="margin-bottom:7px">${esc(p)}</li>`).join("")}</ul>
+      <p style="border-top:1px solid var(--border);padding-top:10px">${esc(a.mine.forYou)}</p>
+    </div>
+    <div class="tpl-mod-sec" style="margin:18px 0 8px"><h4>② 原文全文（原样保存，共 ${a.sections.length} 段）</h4></div>
+    ${a.sections.map((s,idx)=>`<div class="quote-block" style="margin-bottom:14px"><h4 style="font-size:12px">${idx+1}. ${esc(s.h)}</h4>${paras(s.t)}</div>`).join("")}
+    <div class="disclaimer">全文为你转发时我原样存下（英文原文 + 你贴进来的中文翻译段都保留，未做删改）。${a.srcurl?`原文链接：<a href="${esc(a.srcurl)}" target="_blank" rel="noopener">${esc(a.srcurl)}</a>`:""}</div>
+    <div class="modal-actions"><button class="ext pri" id="closeModal2">关闭</button></div>`;
+  $("#overlay").classList.add("show");
+  $("#closeModal").onclick=closeModal;
+  $("#closeModal2").onclick=closeModal;
+}
+
 /* ---- 工具导航渲染 ---- */
 function renderLinks(){
   const cats=["全部",...new Set(LINKS.map(l=>l.cat))];
@@ -2062,7 +2119,7 @@ function renderLinks(){
         </a>`).join("")}</div>
     </section>`).join("");
 }
-function renderFeed(){renderLiveFilters();renderLive();renderLinks();renderProjectFilters();renderProjects();renderQuoteFilters();renderQuotes();renderClassics();renderTemplates();renderCopyFilters();renderCopyFeed();renderDomainFilters();renderDomainFeed();renderRankFilters();renderRankFeed();renderIdeaFilters();renderIdeaFeed();renderMasters();renderDebates();}
+function renderFeed(){renderLiveFilters();renderLive();renderLinks();renderProjectFilters();renderProjects();renderQuoteFilters();renderQuotes();renderClassics();renderTemplates();renderCopyFilters();renderCopyFeed();renderDomainFilters();renderDomainFeed();renderRankFilters();renderRankFeed();renderIdeaFilters();renderIdeaFeed();renderMasters();renderDebates();renderSaved();}
 
 function renderFilters(){
   const cats=["全部",...new Set(CASES.map(c=>c.cat))];
@@ -2072,7 +2129,7 @@ function renderFilters(){
 }
 function switchTab(tab){
   state.tab=tab;
-  ["feed","copy","domains","rankings","ideas","masters","debate","council","cases","guide","links","favs"].forEach(t=>$("#tab-"+t).classList.toggle("hidden",t!==tab));
+  ["feed","copy","domains","rankings","ideas","masters","debate","council","cases","guide","links","favs","saved"].forEach(t=>$("#tab-"+t).classList.toggle("hidden",t!==tab));
   $$("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
   if(tab==="favs")renderFavs();
   if(tab==="cases")renderCases();
@@ -2129,6 +2186,8 @@ document.addEventListener("click",e=>{
   if(pj){openProj(pj.dataset.proj);return;}
   const me=e.target.closest("[data-method]");
   if(me){openMethod(me.dataset.method);return;}
+  const sv=e.target.closest("[data-saved]");
+  if(sv){openSaved(sv.dataset.saved);return;}
   const co=e.target.closest("[data-collide]");
   if(co){collide(co.dataset.collide);return;}
   const cv=e.target.closest("[data-clearview]");
