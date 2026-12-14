@@ -8,6 +8,183 @@
 window.SAVED_DATE = "2026-12-14";
 window.SAVED = [
   {
+    id:"saved-dan-lost20s",
+    title:"I'm 30. If you feel lost in your 20s, read this",
+    titleCn:"我30岁了。如果你20多岁感到迷茫，读这篇",
+    author:"Dan Koe（@thedankoe）",
+    source:"Dan Koe Newsletter / X（用户 2026-12-14 转发）",
+    srcurl:"https://x.com/thedankoe",
+    when:"2026-12-14",
+    tags:["迷茫","技能","创业","做中学","身份认同","无限游戏","个人品牌"],
+    readMin:"约 20 分钟",
+    oneLine:"别再问「该学什么技能」——迷茫就是既没探索也没投入；出路是现在就造一个自己的东西，在造的过程里该学的自然会来。",
+    mine:{
+      why:"跟上一篇是同一个作者、同一个内核，但角度更贴你：上一篇讲「先改身份」，这篇直接回答你反复纠结的「我该学什么技能、做什么方向」。作者的答案很硬——技能是学不完也保不住的，唯一稳妥的是「快速学会任何技能并造出别人觉得有价值的东西」的能力。这正好解释了你的卡点：你过去几次都是先想学什么、准备什么，而不是先动手做个什么。",
+      points:[
+        "最实用的一条：学习顺序是反的。别先买课学完 Photoshop 所有功能再创作——先选一个要做的东西，卡住了再查教程、再问 AI。作者用吉他举例：别人花一个月学 A 和弦是什么，你已经把它用在一首歌里了。对你就是：别先纠结学哪套技术栈，先定一个要做的窄工具，边做边学。",
+        "James Marcia 的四象限解释了「迷茫」到底是什么：扩散（没探索也没投入）＝真迷茫；早闭（没探索就投入）＝接受了父母/公司给的路；延缓（探索但不投入）＝课程地狱、教程看完一个又一个，就是不上手；成就（探索后投入）＝选了就做。作者说（做自己的东西）能让你同时完成探索和投入——这跟我们雷达里 Levels「70 个产品成 4 个」、Niko「单站跑通漏斗」是同一件事的不同说法。",
+        "「什么技能值钱」是伪命题——五年前高薪的技能今天可能 AI 免费做了。值钱的标准随技术、文化、机会不断变化。真正不过时的能力：捕捉注意力、营销、销售、品牌，以及「快速学会并造出来」。这跟你健康方向的判断一致：你的壁垒不是某项技术，是医学背景 + 窄场景的判断力。",
+        "第 III 节的四象限很适合你自照：旁观者（只看不做）、齿轮（融入但没差异化，任何人都可替代＝大多数工作）、隐士（有差异化但没人看见＝饥饿的艺术家）、建造者（既造出只有你能造的，又放到需要的人面前）。作者说「该学什么技能」是烂问题，因为技能只会让你成为更好的齿轮或更有才的隐士。你有医学背景＝差异化素材，缺的是把它放到人前——这正是独立雷达在帮你补的。",
+        "他给了一个 30 分钟的练习（文末）：分别写「为什么选你（品牌）／谁会认识你（内容）／你为他们造什么（产品）」三组问题，实在想不出就把每组第一个答案圈起来——那就是起点。我建议你真拿出 30 分钟写一遍，写完发给我，我帮你对着案例库筛一遍可行性。",
+        "「对的事不是选出来的，是反复选错试出来的，直到你找到那件拉都拉不走的事。」这句跟我们之前存的 Niko 单站深耕、Levels 试 70 个完全咬合——别在起点追求选对，追求快速试完一个再试下一个。"
+      ],
+      forYou:"跟上一篇连起来看，两篇正好接成一条链：上一篇（反愿景/身份）解决「我是谁、我要摆脱什么」，这篇解决「那我到底做什么、怎么边做边学」。落到你身上就是三步：① 用上一篇的早上协议写下你受够了什么样的生活（反愿景）；② 用这篇文末 30 分钟练习圈出你的品牌/内容/产品起点——你的医学背景是现成的差异化；③ 拿这个起点去雷达「抱怨→方向」找具体需求，用路飞那套 7 步 SOP 做出来。一个提醒：作者说「唯一出路是创业」是他的立场，别把它当唯一真理；但对「做着做着没兴趣」的你，他开的药——先动手造、在造里面找意义——是对症的。"
+    },
+    sections:[
+      {
+        h:"引言 · 未来没有稳定这回事，其实一直都没有",
+        t:`DAN KOE
+
+@thedankoe
+I'm 30. If you feel lost in your 20s, read this
+In the near future...
+There will be no stable career.
+There will be no guaranteed job.
+There will be no one "profitable skill" you can learn.
+There will be no certain business model, product, or service you can offer.
+Actually... I take that back. That's already how it is. That's always how it has been.
+We were sold a lie that things were supposed to be certain. That we were just supposed to go to school, get a job, and everything would turn out just fine. And we ate it up.
+The greatest trap is to believe that you will ever reach a point where you've made it, where you can call it quits and coast for the rest of your life. Because if you understand entropy - that everything falls apart unless you keep putting energy into it - you understand that "stagnation equals death" isn't just a fortune cookie quote. It is the reality that the moment you stop moving, learning, and engaging in the process of trial and error, your mind and life start to fall into chaos.
+But this isn't anything new. It's simply exaggerated because AI is forcing a change in the way humans act in the world.
+In your 20s (or at any age, because the world is making everyone feel as uncertain as they were in their 20s), the main questions on your mind revolve around what you plan to do for the rest of your life.
+What skills do you learn?
+What work do you do for money?
+How do you spend your time, now that you don't have parents to support you or school as a buffer period before you enter the real world?
+I believe this is one of my most important letters.
+But many of you won't feel that way, because your mind will fight against you in the practice we run through near the end.
+All I ask is that you set aside time to internalize what I'm saying here, and stick through the deep uncertainty you will face when we attempt to figure out what you should do with your future.
+
+Promo:
+If you have a personal brand, or have been thinking about starting one but:
+Don't know what to talk about that gets people to follow you
+Feel like you're saying the same thing as everyone else
+Don't have unlimited ideas to post about - that help you become an authority
+I'm doing a workshop with Paul Musso who grew from zero to 26,000 by talking about his interests, and recently quit his job. He's going to teach the method behind his growth in 2 days. Enroll before then if interested.`
+      },
+      {
+        h:"I · 迷茫就去做点东西，哪怕不是你的「热情」",
+        t:`I – If you feel lost, build something. Even if it's not your "passion."
+
+The way people learn something new is backwards.
+Let's take Photoshop, as an outdated example.
+The "normal" way to learn would be to buy a course, or go to YouTube, or take an entire college design course for 3 months, and proceed to learn every single feature, tool, and functionality inside of Photoshop before you even create an image.
+Then, when it's time to create something, you have no idea what to do. This is when you actually start learning. You have a project you are building, you hit a roadblock, then you look up a specific tutorial on how to overcome it, or you ask AI to tell you how to do it, or to just do it for you.
+But if you were to start building or creating first, you would learn much faster.
+Like learning the guitar.
+You can study music theory and learn every note or chord, or you can choose a song you want to play, then figure out how to play the first note, then the second and so on. By the time person A has spent a month learning what an A chord is, you've already used it in a song.
+The best way to learn is by choosing something to build, then learning whatever is necessary to build it. That is how you survive any uncertain landscape.
+In the future, it doesn't matter what skill you learn. It matters if you can learn any skill, fast, and build something that is perceived as valuable considering the state of technology, culture, and present opportunities.
+The same goes for jobs or how you plan to survive.
+Most people still have it backwards. The worst thing you can do is be trained into a position set by another person who is in control of the direction of what is being built. The second they decide to pivot, which they will, because they also need to survive, and the survival state of consciousness trumps being a good person, your livelihood is at stake.
+If Eden were to somehow be made irrelevant, I'd be very unhappy, but we would pivot fast, and I have a firm belief that we'd get to a few million a year in the span of a month or so. Of course, I have the experience that allows this, but you can only gain that experience by building something, failing, pivoting, and persisting, so you might want to start building something now. The cop-out reaction to this is to assume that everyone else also didn't start from zero.
+As an aside, I put everything I've learned from building a $10m one-person business into this PDF. You can take it, just make sure you build something as you learn.
+In your 20s, there's a reason you feel lost.
+In the 1960s, a psychologist named James Marcia interviewed college students about their careers and beliefs. He found that who you become comes down to exploration (trying things, questioning the path you were handed) and commitment (choosing something and going all in).
+You feel lost because you fall into one of the first 3 buckets.
+Diffusion - you haven't explored, and you haven't committed. This is what feeling lost actually is.
+Foreclosure - you committed without exploring. You took the path your parents, school, or a company handed you. This is the person trained into a position.
+Moratorium - you're exploring, but you won't commit. This is the person asking what skill to learn. Course after course. Video after video. Tutorial hell.
+Achievement - you explored, then committed. You chose something and built it.
+Building something of your own - not chasing the degree or job your parents or society expect you to chase - is how you explore and commit at the same time. You commit to a project, and the project forces you to try things you never would have thought to try otherwise. If it fails, it doesn't really matter, because what else would you be doing with your time?
+To the point, stop worrying about what skill to learn that will magically secure your future. That's never how any of this worked. Focus on building something that is valuable, and learn the skills necessary to make it real, get it in front of people, and get them to care.
+The problem then is that what is considered valuable always changes. A skill that paid well five years ago might be something AI does for free today.`
+      },
+      {
+        h:"II · 不造自己的东西，人生默认滑向无意义",
+        t:`II – If you don't build your own thing, life defaults to meaninglessness.
+
+First, the experience usually occurs when we confront tasks we have a chance of completing. Second, we must be able to concentrate on what we are doing. Third and fourth, the concentration is usually possible because the task undertaken has clear goals and provides immediate feedback. Fifth, one acts with a deep but effortless involvement that removes from awareness the worries and frustrations of everyday life. Sixth, enjoyable experiences allow people to exercise a sense of control over their actions. Seventh, concern for the self disappears, yet paradoxically the sense of self emerges stronger after the flow experience is over. Finally, the sense of the duration of time is altered; hours pass by in minutes, and minutes can stretch out to seem like hours.
+
+– Mihaly Csikszentmihalyi
+Chaos is the mind's natural state.
+With no task, or nothing to work on, attention starts to wander in the direction of stress and worry.
+The brain does this on purpose. It evolved to scan for threats to keep you from resting too long. And when you think about it, bad outcomes vastly outnumber good ones, so a wandering mind tends to find its way to bad outcomes.
+When you think about your health, the bad outcomes include heart disease, what foods aren't going to cause cancer (because according to social media, every food, even the healthy ones, causes cancer now), or becoming frail in your old age. The good outcomes, on the other end, are mostly just: good health. The same goes for business. Your mind can wander to all possible bad outcomes, but the main good outcome is: financial success.
+The antidote to this scattered, wandering attention is flow.
+The flow state, according to Mihaly Csikszentmihalyi, represents order in the mind. It's when attention gets pulled together and thoughts, feelings, and intentions all point at one goal. No attention is left over for worry, and your concept of self seems to disappear. The flow state is regarded as one of, if not the most enjoyable state of consciousness.
+One path to a good life, in that case, is to increase both the length and frequency of flow in your life, and decrease time spent doing nothing. Therefore, having something to build is one viable route to achieving that, because it requires self-generated goals, not assigned goals.
+Please do not confuse "doing nothing" with "rest." Rest is not doing nothing. Rest is a goal that can be focused on, and is a useful counterbalance to work, especially in today's world where overwork is worn as a badge of honor. Letting yourself and your life go by not choosing an advantageous life direction is what leads to an overwhelming amount of internal chaos.
+Now, what are the requirements for reaching the flow state of consciousness?
+When a goal's level of challenge is too high for your skill level, you get anxious. This leads to anomie, or that you don't know what's worth your energy.
+This is where the "learn first" person lives as we talked about above.
+They don't know what's worth aiming at, so every goal feels too big to start.
+When a goal's level of challenge is too low for your skill level, you get bored. This leads to alienation, or that you know what you want but can't put energy into it.
+This is where the notion of hating your job comes into play. Because at a job, there comes a point where the repetitive string of tasks you perform every day becomes too easy for you. It no longer challenges your skill set. So you begin to live in this state of boredom, with no self-generated goal, and again, your mind begins to fall into chaos - and you think you can't do anything about it, because your survival depends on your ability to make an income, and you believe you don't have enough time on your hands to acquire new skills and create your own work through building something of your own.
+In Csikszentmihalyi's "beeper" studies, people carried pagers that went off at random times throughout the day. Each time it went off, they wrote down what they were doing and how they felt.
+The results found that people were in flow more when they were at work than when they were at leisure. Leisure gave their mind time to wander, worry, and stress about negative outcomes. However, at work, they still wished they were doing something else, because they were not doing work they found meaningful.
+The secret, and it almost seems too obvious to say, is to build something you find meaningful, and find a way to turn it into your full-time work, so that you control what you work on, how long you work, and when you work.
+Put differently, the only way out of feeling lost and hopeless is by committing to entrepreneurship. It is the only path that gives you control of this skill to challenge match, allowing you to seemingly control the amount of flow or enjoyment in your life. Of course, life is more complex than that, but from a broad lens, I believe this is the case.
+But that doesn't mean entrepreneurship isn't chaotic, or that you will always feel incredible. You won't. The difference between a job and entrepreneurship is that you can actually do something about the chaos. That's the entire point of it. Entrepreneurship is the art of solving problems, and if you don't perceive the chaos in your life as a problem that can be solved, then you aren't doing it right.
+That still leaves the question, how in the world do we decide what to build?`
+      },
+      {
+        h:"III · 怎么想清楚这辈子做什么（那种感觉不会消失）",
+        t:`III – How to figure out what to do with your life (the feeling never goes away)
+
+My worst fear is staying the same for the rest of my life.
+Waking up (because if you look around, everyone is asleep, all you have to be is a little awake to be successful) at 40 and not knowing where the time went.
+Opening my eyes in the morning and immediately blasting them with blue light and hundreds of opinions from random strangers on the internet before you even have time to think for yourself.
+Yet we all fall into it so easily.
+I believe that humans have two fundamental drives that lead to reaching their potential.
+Most people suppress these drives, or don't even notice them.
+The ones who are curious about them, curious about their potential, can't stop thinking about it. It keeps them up at night. That's why they're obsessed with finding out what "the best skill to learn" is.
+The first drive is differentiation, or becoming unique.
+The second drive is integration, or contributing to something greater than yourself.
+It's reflected in our biology and nature. You started as one cell that split into many identical cells, but then went on to split further and differentiate into unique heart, lung, nerve, bone, and skin cells. At the same moment, those cells integrate into organs and systems that talk to each other through nerves, blood, and hormones.
+You only become a living being if both happen, and many people today resemble walking corpses.
+Look at the graphic again.
+The Spectator does neither. They consume all day and build nothing. This is the worst place to be.
+The Cog integrates without differentiating. They're part of something bigger, but anyone could replace them. That's most jobs.
+The Hermit differentiates without integrating. They make something unique, but nobody ever sees it. This is the starving artist.
+The Builder does both. They make something only they could make, and they put it in front of the people who need it.
+This is why "what skill should I learn" is a poor question to ask. A skill alone makes you a better Cog or a more talented Hermit.
+Building is the one activity that feeds both drives at once.
+Every creative project (a YouTube channel, a newsletter, a digital product) makes you more you.
+Every person who gets value from it (a reader, a student, a customer) makes you part of something greater than yourself.
+This is why we find games so immersive. You can easily lose weeks, months, or even years leveling up your character in a game, because the requirements for flow are all there. A game has stakes (what's on the line), a clear goal, immediate feedback, and a challenge that rises right as your skill does.
+So, the problem isn't that you lack discipline or focus. You have plenty. The problem is that you don't see reality as a game, because you've been a non-player character in the game society laid out for you.
+I'll just be plain with you.
+You need to start a business. I do not care if you think business is an icky word, or that it's all about selling, or whatever other unexamined belief you have about it. And frankly, there will always be something that humans find valuable and worth paying for, even as AI is continuing to advance and change the value landscape rapidly. If you run a business, you can adapt and pivot with any change. If you have a job at a business that is adapting and pivoting, because your skill set is no longer valuable, you will then be forced to find another job or finally commit to creating your own.
+By the way, starting a business does not mean starting a $1 billion dollar company. Not even close. Your business could make ten thousand, twenty thousand, six figures, or as far as you want to take it - because you have the ability to set a higher goal, then acquire the resources and learn the skills necessary to achieve that goal.
+Business is a skill you learn by doing. It has three components.
+Business = who knows you + what you make or do for them + why they choose you.
+Who knows you = content = integration. Sharing your ideas is how you become part of something bigger than yourself.
+Why they choose you = differentiation. Your story, your taste, your point of view. The part no one can copy.
+What you make or do for them = product = a way to continue doing it as your main focus. Your most transformational knowledge turned into a product they pay for. This is how you get paid, so you can maximize and have a sense of control over your quality of life.
+You don't need to complicate it more than that. We live in 2026. Almost 2027. You know you don't need startup capital. You know there's no barrier to entry. You know that social media to attract people is free (outside of time and an investment in your own education). You know that digital products are free to make. And you have no justifiable reason to say "it's saturated" or "there's too many people doing the same thing" when the entire point of brand is to differentiate yourself.
+你不需要把事情弄得更复杂。我们生活在 2026 年。快到 2027 年了。你知道你不需要启动资金。你知道这里没有进入门槛。你知道社交媒体吸引人是免费的（除了时间和对自己教育的投入）。你知道数字产品制作是免费的。而当品牌的全部意义就是让自己与众不同时，你没有任何正当理由说「市场饱和了」或者「太多人在做同样的事」。
+James Carse wrote about two kinds of games.
+A finite game is played to win. An infinite game is played to keep playing.
+A job is a finite game. There's a title to earn, a raise to win, and an end date someone else controls.
+Entrepreneurship is the bigger game a job is played inside. You can take a job to learn a skill, fund your first project, or meet the right people.
+The problem occurs when the job becomes the whole game.
+Now, I want you to pull out a notebook. Set a timer for 30 minutes.
+Your mind will fight you here. It will tell you that you don't know enough yet. That's the moratorium talking. Write anyway.
+Part 1 – Why they'd choose you (brand)
+What have you been obsessed with for years, even when nobody paid you for it?
+What problem have you solved for yourself that other people still struggle with?
+Who were you 2 years ago, and what did that person need?
+Part 2 – Who would know you (content)
+Who is a few steps behind you on the same path?
+Where do those people spend their time online?
+What would you want them to say about you a year from now?
+Part 3 – What you'd make for them (product)
+What's the smallest thing you could make that moves them one step forward? A post, a guide, a template, a tool, etc.
+What would you have to learn to make it?
+What would make it hard enough to keep you interested?
+Now, I want you to take the three questions from each part and combine them into one sentence that describes your business.
+If you need to force it, circle the first answer from each part. Boom, that's the starting point of your business. You take your obsession, teach it to those a few steps behind you by posting content on social media, and build a guide, template, or tool that they can pay for.
+Now you have plenty of future-proof skills to learn along the way. The ones that don't get replaced like capturing attention, marketing, sales, and branding.
+Remember, you're going to question whether or not you're doing the right thing, or whether or not it's going to fail.
+That's normal, but also not how this works.
+Because the "right thing" isn't chosen, it's discovered by choosing the wrong thing, over and over, until you find the one thing you can't pull yourself away from. A job does not allow for this discovery. Only building one thing, then the next, and the next does. That is the infinite game.
+Welcome to the unknown. The most meaningful place to be.
+– Dan
+P.S. The personal brand workshop with Paul Musso is in 2 days,`
+      }
+    ]
+  },
+  {
     id:"saved-dan-fixlife",
     title:"How to fix your entire life in 1 day",
     titleCn:"如何在一天之内重启你的人生",
