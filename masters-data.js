@@ -6,7 +6,7 @@
    - MASTER_METHODS 专家级方法论心法（原文 + 怎么用）
    - DEBATES        可供你写观点、跟我碰撞的命题
    ============================================================ */
-window.MASTERS_DATE = "2026-12-13";
+window.MASTERS_DATE = "2026-12-14";
 window.MASTER_CASES = [
   {
     id:"m-hix", name:"Hix AI / Pollo AI", initials:"HP", color:"linear-gradient(135deg,#7c3aed,#4c1d95)",
@@ -129,6 +129,22 @@ window.MASTER_METHODS = [
     steps:["把 AI 当团队成员分配岗位：信息收集、知识库管理、自动回复、评论筛选、实时推荐等（他总结了 12 个 AI 员工岗）。","他一个月烧 77 亿 token、约 5 万美元，靠的是多项目并行 + Opus/ultrathink 重算力——这是重度玩法，不是起步标配。","创业早期别招大厂精英：习惯大厂打工的人，绝大部分没有独立生存能力。","目标是把公司变成内部创业平台，给员工与结果相关的激励。"],
     mine:"提醒一句：token 烧 5 万美元/月是他年入近千万后的打法，别当起点。你现在更该学的是「把重复工作交给 AI」这个思路——比如让它帮你批量扒 App Store 差评、批量生成落地页。",
     src:"InfoQ / 今日头条整理（刘小排访谈与公众号原话）", srcurl:"https://www.toutiao.com/article/7540614138977747491/"
+  },
+  {
+    id:"mm-ios-agent-sop", master:"路飞 @0xluffy_eth（AI 研究员）", tag:"全流程 · iOS 一人公司", icon:"❾", color:"linear-gradient(135deg,#0f766e,#0c4a6e)",
+    title:"一个人 + 几个 AI Agent：把 iOS App 从想法做到上架、增长的 7 步全流程",
+    quote:"Xcode 现在已经用 Claude Code 了。所以现在一个人就能用几个 AI 代理，把一个 iOS 应用从找点子带到上 App Store。选择那些抱怨重点放在产品而不是价格上的——那些抱怨它很贵却继续付费的人，这就是需求；那些抱怨漏洞的人，这就是你的开场白。然后在 Reddit 搜「某产品的替代品」，每一条帖子都是一串等待你的人。",
+    steps:[
+      "❶ 找点子：去 AppFigures 或 Sensor Tower，把工具 App 按收入排序、加筛选——从已经有人付钱的地方挑，不做无人区。",
+      "❷ 验证：用 facundoolano/app-store-scraper 把 Top 20 的评论全拉下来，交给 agent：把 1 星 2 星归成 5 大投诉，并引用用户原话。挑「抱怨产品而非价格」的——抱怨贵却还在付费＝需求；抱怨 bug＝你的缺口。再去 Reddit 搜「alternative to 产品名」，每一条帖子都是等着你的人。",
+      "❸ 构建：Claude Code + 苹果新的 Xcode 插件，边写边预览边改；cameroncooke/XcodeBuildMCP 让 agent 自己构建、测试、跑模拟器，joshuayoes/ios-simulator-mcp 让它像真人一样点、滑、截图。把那 5 条投诉变成一项 skill，每个功能都拿它对照一遍。端侧 AI 用 Apple Foundation Models——推理成本 $0；接上 App Intents，Siri 和其他 agent 也能调用你的 App；再加一个「从竞品导入」按钮，让用户 10 秒搬过来。",
+      "❹ 测试：Maestro 把评论里被抱怨的每条流程都做成自动化测试，每次构建前在所有屏幕尺寸上跑一遍。竞品最差的流程要 6 步，你就砍到 2 步。用 Sentry 抓崩溃、TelemetryDeck 看数据。上线前通过 TestFlight 发给那 20 条 Reddit 帖子里的人。",
+      "❺ 变现：RevenueCat 管订阅和 MRR，Superwall 不发新版本就能测付费墙。付费墙放在用户第一次感到「成就感」之后——绝不放启动页。默认年付 + 3 天试用，用周付做价格锚，给所有取消的人发 win-back 折扣。",
+      "❻ 排名（ASO）：每条投诉都回应到截图上——「无广告」「可离线」「随时取消」。用 fastlane snapshot + frameit 自动重生成全部截图，拿去 App Store Connect 做 product page optimization 的 A/B 测试。让 agent 把商店页本地化成 10 种语言——竞品大多只吃英语流量。评分弹窗在用户成功后立刻弹，出错后绝不弹。",
+      "❼ 增长：在 TikTok 找 10 个细分小创作者，底薪 + 每 10 万播放的奖金，每人一个只发这个细分的新号。Apify 的 TikTok 爬虫每周拉该领域 top 100 钩子，建钩子库；每个创作者每天在 CapCut 测 3 个新钩子，前 3 秒留不住人的立刻砍。一个爆款要 50 个版本就用 Arcads / HeyGen 做 AI UGC，用 Postiz 一处排期发 TikTok、Reels、Shorts。再开几个无脸图文号，每天 3 条：问题、截图、结果。自然流量起来后直接砸 TikTok Spark Ads 加热，不要另做新广告。给每个创作者一个独立的 Apple 优惠码，谁带来多少订阅一目了然；用 Framer 搭问卷落地页，最后一步才是「下载 App」（web-to-app 漏斗比冷流量好）；AppsFlyer 追到哪条视频、哪个创作者、哪条广告真正变成收入；最后在 Apple Search Ads 里竞价竞品品牌词。"
+    ],
+    mine:"这就是那套「一人公司」的完整施工图，而且前半段跟我们已经在做的事对上了：❶❷ 就是我们每天替你扒 App Store 差评、看 Reddit 抱怨的动作——这脏活你不用自己干。最值得直接抄的三点：①「抱怨产品而非价格」是选品铁律——价格抱怨＝需求还在，bug 抱怨＝你的缺口；②「付费墙放在第一次成就感之后」正好治你之前「做着做着没兴趣」，得先让用户赢一次；③ 你的健康方向天生适合「拍照识别 + 一个症状一个 App」，而这条里的 Apple Foundation Models（端侧免费推理）+ App Intents（Siri 调用）就是你之前想要的「拍照识别卡、喊 Siri」的技术答案。也要泼一盆冷水：❼ 那套 10 个创作者、Spark Ads、AppsFlyer 是放大阶段的重玩法，起步别全上——先把 ❶→❹ 跑通一个最小闭环（找点子→验证差评→做出能跑的 App→发给 Reddit 上那 20 个人），跑通了再谈增长。这条提到的工具我按 7 步顺序收进了「工具导航」的 iOS 出海分类。",
+    src:"路飞 @0xluffy_eth 推文（ideabrowser.com 转载中文翻译，2026-12-14）", srcurl:"https://x.com/0xluffy_eth"
   }
 ];
 

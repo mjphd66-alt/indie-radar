@@ -2047,7 +2047,7 @@ function renderLinks(){
   const list=linkCat==="全部"?LINKS:LINKS.filter(l=>l.cat===linkCat);
   const grouped={};
   list.forEach(l=>{(grouped[l.cat]=grouped[l.cat]||[]).push(l);});
-  const catIcon={"找需求找词":"🔍","AI编程":"🤖","建站部署":"🚀","支付变现":"💰","域名主机":"🌐","数据分析":"📊","社区信息源":"💬","设计素材":"🎨","发布增长":"📣","海外社交":"🌍","搜索效率":"🔎","AI助手":"✨"};
+  const catIcon={"找需求找词":"🔍","AI编程":"🤖","建站部署":"🚀","支付变现":"💰","域名主机":"🌐","数据分析":"📊","社区信息源":"💬","设计素材":"🎨","发布增长":"📣","海外社交":"🌍","搜索效率":"🔎","AI助手":"✨","iOS出海":"🍎"};
   $("#linkGroups").innerHTML=Object.entries(grouped).map(([cat,items],gi)=>`
     <section class="link-group">
       <h3><span class="lg-ic" style="background:var(--primary-soft)">${catIcon[cat]||"🔗"}</span>${esc(cat)}<span class="lg-n">${items.length} 个</span></h3>
@@ -2055,7 +2055,7 @@ function renderLinks(){
         <a class="link-card" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" style="animation-delay:${i*0.02}s">
           <span class="lk-ic" style="background:${esc(l.color||"#4f46e5")}18">${l.icon||"🔗"}</span>
           <span class="lk-body">
-            <span class="lk-name">${esc(l.name)} ${l.by==="刘小排推荐"?`<span class="lk-by lxp">小排推荐</span>`:l.by==="国外常用"?`<span class="lk-by global">国外常用</span>`:`<span class="lk-by site">本站补充</span>`}</span>
+            <span class="lk-name">${esc(l.name)} ${l.by==="刘小排推荐"?`<span class="lk-by lxp">小排推荐</span>`:l.by==="路飞SOP"?`<span class="lk-by lxp">路飞SOP</span>`:l.by==="国外常用"?`<span class="lk-by global">国外常用</span>`:`<span class="lk-by site">本站补充</span>`}</span>
             <span class="lk-desc">${esc(l.desc)}</span>
           </span>
           <span class="lk-go">↗</span>

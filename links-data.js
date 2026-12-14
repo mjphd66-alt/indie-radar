@@ -3,7 +3,7 @@
    来源：刘小排推荐清单（主体）+ 本站每日抓取所用的一手信息源
    字段：id / cat / name / url / icon / desc / by / color
    ============================================================ */
-window.LINK_DATE = "2026-12-13";
+window.LINK_DATE = "2026-12-14";
 window.LINKS = [
   /* ---------- 找需求 / 找词 ---------- */
   {id:"l-trends",cat:"找需求找词",name:"Google Trends",url:"https://trends.google.com/",icon:"📈",desc:"看一个词是在起势还是已经衰退",by:"刘小排推荐",color:"#4f46e5"},
@@ -105,5 +105,27 @@ window.LINKS = [
   {id:"l-perplexity",cat:"AI助手",name:"Perplexity",url:"https://www.perplexity.ai/",icon:"🔎",desc:"带出处的 AI 搜索，查资料神器",by:"国外常用",color:"#20808d"},
   {id:"l-grok",cat:"AI助手",name:"Grok",url:"https://grok.com/",icon:"⚡",desc:"xAI 的助手，接 X 实时信息",by:"国外常用",color:"#111827"},
   {id:"l-deepseek",cat:"AI助手",name:"DeepSeek",url:"https://chat.deepseek.com/",icon:"🐋",desc:"国产开源模型，编程 / 推理强",by:"国外常用",color:"#4d6bfe"},
-  {id:"l-mscopilot",cat:"AI助手",name:"Microsoft Copilot",url:"https://copilot.microsoft.com/",icon:"🤝",desc:"微软 AI 助手，Edge / Office 集成",by:"国外常用",color:"#0f6cbd"}
+  {id:"l-mscopilot",cat:"AI助手",name:"Microsoft Copilot",url:"https://copilot.microsoft.com/",icon:"🤝",desc:"微软 AI 助手，Edge / Office 集成",by:"国外常用",color:"#0f6cbd"},
+
+  /* ---------- iOS 出海：路飞 7 步 SOP，按流程排序 ---------- */
+  {id:"l-appfigures",cat:"iOS出海",name:"AppFigures",url:"https://appfigures.com/",icon:"📊",desc:"❶ 按收入给工具 App 排序、加筛选，从有人付钱的地方找点子",by:"路飞SOP",color:"#0f766e"},
+  {id:"l-sensortower",cat:"iOS出海",name:"Sensor Tower",url:"https://sensortower.com/",icon:"📈",desc:"❶ 榜单、收入、关键词数据，验证一个品类值不值得进",by:"路飞SOP",color:"#0f766e"},
+  {id:"l-appstore-scraper",cat:"iOS出海",name:"app-store-scraper",url:"https://github.com/facundoolano/app-store-scraper",icon:"📝",desc:"❷ 把 Top 20 的全部评论扒下来，交给 agent 聚类 1–2 星差评",by:"路飞SOP",color:"#0f766e"},
+  {id:"l-xcodebuild-mcp",cat:"iOS出海",name:"XcodeBuildMCP",url:"https://github.com/cameroncooke/XcodeBuildMCP",icon:"🧪",desc:"❸ 让 agent 自己构建、测试、跑模拟器，不用你盯着",by:"路飞SOP",color:"#0891b2"},
+  {id:"l-ios-sim-mcp",cat:"iOS出海",name:"ios-simulator-mcp",url:"https://github.com/joshuayoes/ios-simulator-mcp",icon:"📱",desc:"❸ 让 agent 像真人一样点、滑、截图，自己验收界面",by:"路飞SOP",color:"#0891b2"},
+  {id:"l-foundation-models",cat:"iOS出海",name:"Apple Foundation Models",url:"https://developer.apple.com/apple-intelligence/foundation-models/",icon:"🧠",desc:"❸ 端侧 AI 推理，成本 $0——隐私类 / 离线类工具的答案",by:"路飞SOP",color:"#0891b2"},
+  {id:"l-app-intents",cat:"iOS出海",name:"App Intents",url:"https://developer.apple.com/app-intents/",icon:"🗣️",desc:"❸ 把 App 接进 Siri 和其他 agent，喊一句话就能调用",by:"路飞SOP",color:"#0891b2"},
+  {id:"l-maestro",cat:"iOS出海",name:"Maestro",url:"https://www.maestro.dev/",icon:"🧭",desc:"❹ 把差评里的流程做成自动化测试，每次构建全尺寸跑一遍",by:"路飞SOP",color:"#d97706"},
+  {id:"l-sentry",cat:"iOS出海",name:"Sentry",url:"https://sentry.io/",icon:"🚨",desc:"❹ 抓崩溃和报错，上线后第一时间知道哪里炸了",by:"路飞SOP",color:"#d97706"},
+  {id:"l-telemetrydeck",cat:"iOS出海",name:"TelemetryDeck",url:"https://telemetrydeck.com/",icon:"📡",desc:"❹ 隐私优先的数据分析，不碰用户个人信息",by:"路飞SOP",color:"#d97706"},
+  {id:"l-testflight",cat:"iOS出海",name:"TestFlight",url:"https://developer.apple.com/testflight/",icon:"🛫",desc:"❹ 上线前发给 Reddit 那 20 条帖子里的真实用户试用",by:"路飞SOP",color:"#d97706"},
+  {id:"l-revenuecat",cat:"iOS出海",name:"RevenueCat",url:"https://www.revenuecat.com/",icon:"💰",desc:"❺ 订阅 + MRR 管理，一人公司看收入就靠它",by:"路飞SOP",color:"#7c3aed"},
+  {id:"l-superwall",cat:"iOS出海",name:"Superwall",url:"https://superwall.com/",icon:"🧱",desc:"❺ 不发新版本就能 A/B 测付费墙和定价",by:"路飞SOP",color:"#7c3aed"},
+  {id:"l-fastlane",cat:"iOS出海",name:"fastlane",url:"https://fastlane.tools/",icon:"🏎️",desc:"❻ snapshot + frameit 自动重生成全部商店截图并做 ASO 测试",by:"路飞SOP",color:"#7c3aed"},
+  {id:"l-apify",cat:"iOS出海",name:"Apify",url:"https://apify.com/",icon:"🕷️",desc:"❼ TikTok 爬虫每周拉该领域 top 100 钩子，建钩子库",by:"路飞SOP",color:"#dc2626"},
+  {id:"l-arcads",cat:"iOS出海",name:"Arcads",url:"https://arcads.ai/",icon:"🎬",desc:"❼ AI UGC：一个爆款视频批量做 50 个版本",by:"路飞SOP",color:"#dc2626"},
+  {id:"l-heygen",cat:"iOS出海",name:"HeyGen",url:"https://www.heygen.com/",icon:"🧑‍🎤",desc:"❼ AI 数字人口播，不出镜也能批量产短视频",by:"路飞SOP",color:"#dc2626"},
+  {id:"l-postiz",cat:"iOS出海",name:"Postiz",url:"https://postiz.com/",icon:"📅",desc:"❼ 一处排期，同步发 TikTok、Reels、Shorts",by:"路飞SOP",color:"#dc2626"},
+  {id:"l-appsflyer",cat:"iOS出海",name:"AppsFlyer",url:"https://www.appsflyer.com/",icon:"🎯",desc:"❼ 归因：追到哪条视频、哪个创作者、哪条广告真变成收入",by:"路飞SOP",color:"#dc2626"},
+  {id:"l-apple-search-ads",cat:"iOS出海",name:"Apple Search Ads",url:"https://searchads.apple.com/",icon:"🔎",desc:"❼ 竞价竞品品牌词，截流正在搜对手的人",by:"路飞SOP",color:"#dc2626"}
 ];
