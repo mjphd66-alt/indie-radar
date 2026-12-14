@@ -8,6 +8,245 @@
 window.SAVED_DATE = "2026-12-14";
 window.SAVED = [
   {
+    id:"saved-dan-deepwork",
+    title:"The deep work routine that changed my life (1 hour every morning)",
+    titleCn:"改变我人生的深度工作习惯：每天早上 1 小时",
+    author:"Dan Koe（@thedankoe）",
+    source:"Dan Koe Newsletter / X（用户 2026-12-14 转发）",
+    srcurl:"https://x.com/thedankoe",
+    when:"2026-12-14",
+    tags:["深度工作","每天一小时","杠杆","毕生事业","工匠","自雇","注意力"],
+    readMin:"约 22 分钟",
+    oneLine:"每天早起 1 小时，只做一件最有杠杆的事，坚持一年＝365 小时——你以为的「没时间」，其实是把时间全花在别人的梦想上。",
+    mine:{
+      why:"这是 Dan Koe 三篇里最贴你执行层的一篇。前两篇解决「改身份」「做什么」，这篇回答「每天到底怎么安排」。你的历史项目多次停在 5 月、做着做着没兴趣——作者给的解药正是这篇的核心：每天 1 小时只对准一件有意义的项目，靠积累而非爆发。他还直接戳破「人人都能造软件」的幻觉：能造不代表该造，专注一件事才是杠杆。",
+      points:[
+        "全篇最关键的数字账：每天 1 小时 × 6-12 个月＝365 小时。作者靠每天 2-4 小时做出近 500 万粉丝、约 1000 万美元个人品牌收入、4 本书。他说自己做员工时也只有 1-2 小时——所以「没时间」不是借口，是你没把那 1 小时用在自己的项目上。",
+        "「忙碌＝低地位」的历史翻转很有意思：亚里士多德、塞内卡都说忙碌是 Obligation（奴役的标志），闲暇才是有地位和智慧的象征。作者预言钟摆会再次摆回——整天黏在电脑前跟 Claude 来回发消息，会慢慢被看成低地位；留给思考、策略和创造的时间才是真稀缺品。这条对你尤其提醒：别把「我今天跟 AI 聊了很久」当成进展。",
+        "「人人都能造任何东西」被他称为「这个时代最大的干扰」。他的反问很硬：人们连饭都不自己做、Uber Eats 花得离谱，你真觉得他们会自己造软件？造一个替代 10-20 美元订阅的工具，不如专注一个每小时能赚 1000 美元的杠杆动作。对你就是：窄工具要造，但别陷在「什么都能造」里不停换方向。",
+        "杠杆的算账要记牢：一篇 X 文章 2.6 亿浏览 × 1% 点产品页 × 1% 买 150 美元＝390 万美元。更现实的版本是——持续发帖做到每月几十万曝光，把帖子/落地页/报价的转化率调到「还行」的 2.5%，钱就多到花不完。产品（睡觉时也在卖）＋流量（持续带来曝光），两者都要对准你的毕生事业。",
+        "那 1 小时具体干什么，作者给了极简答案：没产品就在这 1 小时里造一个；有了产品就开始写内容。他还引 Jordan Peterson、Huberman——他们不注册成「内容创作者」，只是把痴迷的东西分享出来，内容是用来抓住注意力的载体。",
+        "收尾那句可以直接抄当每日开场问：开始工作前先问自己「今天只做一件事，哪件能让我离目标最远？」——大概你从没问过。这就是把第 1 小时锁定在最高杠杆任务上的开关。"
+      ],
+      forYou:"把三篇连起来就是一条完整链路：fixlife 用早上协议写出反愿景定方向 → lost20s 用 30 分钟练习圈出品牌/内容/产品起点 → 这篇给出每天的节奏：早起 1 小时只做那个起点项目，没产品先造产品，有产品就写内容拉流量。落到你身上：你那些停在 5 月的项目，不是能力问题，是没把「每天 1 小时、一个项目、一年」当成铁律。建议明天就试——早起先问那句「今天只做哪件事」，把 1 小时锁给你的窄工具，做完再碰别的。音频已配，通勤/散步时听，不用盯屏幕。"
+    },
+    sections:[
+      {
+        h:"引言 · 如果你能为别人的梦想每天干 8 小时，就能为自己每天干 1 小时",
+        t:`The deep work routine that changed my life (1 hour every morning)
+改变我生活的深度工作习惯（每天早上1小时）
+
+If you can spend 8 hours building someone else's dream, you can spend 1 hour building your own.
+But how you use that 1 hour determines everything.
+If you were to focus on the one thing that leads to the most progress toward your ideal life, for 1 hour a day, first thing in the morning when your mind is clear and distractions are minimal, for 6-12 months, that's 365 potential hours invested in the life you want. You can do far more than you think in that amount of time.
+For most of my life, I worked 2-4 hours a day.
+I feel like influencers flexing their millions put a sour taste in people's mouth, but for the sake of results, I'll flex a bit. Those 2-4 hours are exactly how I built an audience that's closing in on 5 million followers across all platforms, and I've made just around $10m from my personal brand alone, not my other companies. That's the time I used to put out posts, articles, newsletters, YouTube videos and podcasts. That's also how I wrote 2 books with 2 more on the way - no AI writing involved.
+And when I had a 9-5 job, I didn't have 12 hours a day to make my side business a success. I had 1-2 hours, and a few more on the weekend.
+If you want the stupid simple deep work routine, go ahead and skip to the last section of this letter.
+But if you have a greater attention span than a goldfish, and understand that the "actionable advice" you crave so bad means nothing without context, I would encourage you to read every section. Bookmark this if you are short on time and set a reminder to come back to it.
+You are free to skip to the later sections, but if you have a greater attention span than a goldfish, I would encourage you to read every section. Bookmark this if you are short on time and set a reminder to come back to it.
+Let's discuss why busy people end up on the bottom, why pursuing anything but your life's work is a waste of time - especially as jobs go extinct slowly then all at once, and finally, how to structure your day not only for maximum productivity, but for maximum leverage.
+Enjoy.`
+      },
+      {
+        h:"I · 人类历史上大部分时间，最忙的人地位最低",
+        t:`I – For most of human history, the busiest people were the lowest status.
+Aristotle said we work so that we can have leisure, and that without it no one becomes wise.
+Seneca said that the busiest people were often the least accomplished, because they spent their days on everything except their own lives.
+Leisure used to be a mark of status while busyness was a mark of obligation. Busyness belonged to slaves, serfs, and laborers who worked from sunrise to sundown.
+At some point in the last century, that flipped.
+"I'm so busy" became a badge of honor, even when most people knew they were working on nothing meaningful, with nothing to show except time invested in someone else's vision.
+I believe that this flip will happen again.
+Soon, it will be seen (more than it already is) as low status to be glued to your computer, sending messages back and forth to Claude all day. We all have big dreams and aspirations, but it requires a certain level of creativity to achieve those dreams without 12 hours of "hard work" as your main strategy.
+Time for thinking, strategizing, and creativity will be the mark of high status. In many cases, it will be reserved for the rich.
+Now, when I say I worked 2-4 hours a day above, that was somewhat of a lie.
+As a writer, if you were to add up the time I spend walking, reading, learning, thinking, and even sleeping... I "work" 24 hours a day. Because all of those activities fuel the quality of my writing, and one hour of writing a day can reach millions of people, and if a fraction of those people purchase from me or my business, I can make millions of dollars. Some people can't wrap their head around this, because their income is tied to their time spent doing labor. They do not earn from the creative ability of their mind, which will only become more and more of a requirement in the future.
+This is mostly why we're building Eden. It is where you grow your audience and build a digital business. It's where you sell your products, save all your ideas and bookmarks, and turn those unique ideas into content. If that content gets traction, then you promote your work and get paid for it. There's a 30 day sprint that walks you through all of this. It's a measly $5.
+这也是我们建造伊甸园的主要原因。这里是你扩大受众并打造数字业务的地方。这里是你销售产品、保存所有创意和书签，并将这些独特创意转化为内容的地方。如果这些内容获得关注，你就能推广你的作品并获得报酬。有一个为期30天的冲刺流程，会带你完成所有这些流程。就5美元而已。`
+      },
+      {
+        h:"II · 历史上的常态是自雇，上班只是暂时的反常",
+        t:`II - The historical normal is to be self-employed, working a job was a temporary glitch.
+二、历史上的常态是自雇，工作只是暂时的障碍。
+
+Specialization is in fact only a fancy form of slavery wherein the 'expert' is fooled into accepting his slavery by making him feel that in return he is in a socially and culturally preferred, ergo, highly secure, lifelong position.
+– Buckminster Fuller
+专业化实际上只是一种花哨的奴隶形式，"专家"被欺骗接受奴役，让他觉得自己作为回报是一个社会和文化上更受欢迎、因此高度安全、终身的地位。
+——巴克敏斯特·富勒
+
+During Industrialization, everything became a factory.
+工业化期间，一切都变成了工厂。
+Schools included.
+学校也包括在内。
+The sole purpose of a school system is to prepare children for the jobs of its time, and the jobs at the time were factory jobs - and I can't help but wonder how education is going to look when the jobs of our time drastically change, or just become meaningless. I believe we are heading into a Second Renaissance, but I'll save that for later.
+学校系统的唯一目的就是让孩子们为当时的工作做好准备，而当时的工作岗位还是工厂工作——我不禁想知道，当我们这个时代的工作发生剧烈变化，甚至变得毫无意义时，教育会变成什么样子。我相信我们正走向第二次文艺复兴，但这话留到以后再说。
+Bells marked the start and end of the day. Kids are grouped by age, like batches. Subjects are split up, like an assembly line. Grades and tests were quality checks. Students were rewarded for doing what they were told, on someone else's schedule, toward someone else's goal.
+铃声标志着一天的开始和结束。孩子们按年龄分组，就像分批一样。科目被分割开来，就像流水线一样。成绩和测试就是质量检查。学生们因为按照别人的时间安排、朝着别人的目标去做被吩咐的事而获得奖励。
+Everyone reading this likely went through this system.
+读这篇文章的人很可能都经历过这个系统。
+And since the mind is shaped through conditioning, and our identity latches onto that which provides us security and comfort, we are all in some way unconsciously tied to a style of work that was only an experiment.
+而且，既然心灵是通过条件反射塑造的，我们的身份认同紧紧抓住能提供安全和舒适的东西，我们都在某种程度上无意识地与一种仅仅是实验的工作方式捆绑在一起。
+The modern concept of a job is only 100-200 years old. Homo sapiens are 300k years old. Working 9-5, being paid a wage, and having your worth attached to your title is not normal, and it definitely isn't beneficial to how our brains are wired. Life quickly becomes mechanical.
+现代对工作的概念只有100到200年的历史。智人已有30万年历史。朝九晚五工作，拿工资，把你的价值挂在头衔上，这并不正常，更绝对不利于我们的大脑结构。生活很快就变得机械化。
+Work used to mean owning your work.
+工作过去意味着拥有自己的作品。
+In 1800, most Americans were farmers, farm workers, or ran a family business. The word "job" meant one piece of work until the late 1700s. It did not mean 40+ years of your life.
+1800年，大多数美国人是农民、农场工人或经营家族企业。直到18世纪末，"工作"一词一直指一件工作。它并不意味着你人生中40多年的时间。
+The Renaissance ideal was the "universal man" who did many things well. Craftsmen worked under a guild, progressing from apprentice to journeyman to master. "Masterpiece" first meant the work you made to prove you were a master.
+文艺复兴的理想是"全才"，即把很多事情都做好的人。工匠们在行会下工作，从学徒到熟练工再到大师。"杰作"最初指的是你为了证明自己是大师而创作的作品。
+I believe history is repeating itself, as it always does, and we are entering the era of the craftsman. A craftsman's worth was determined by how they used their tools. Today a laptop, the internet, and AI are cheap tools anyone can own. The craft they pursue, their vision for their work, and obsession over the details is what makes the difference. Anyone can build anything, but attention is finite, so only those who treat their work as their life's work, pouring their heart and soul into what they do will rise above.
+我相信历史正在重演，就像往常一样，我们正步入工匠时代。工匠的价值取决于他们如何使用工具。如今，笔记本电脑、互联网和人工智能都是任何人都能拥有的廉价工具。他们所追求的技艺、对工作的愿景以及对细节的执着，才是造成差异的关键。任何人都能创造任何东西，但注意力是有限的，所以只有那些把自己的工作当作毕生事业、倾注心血投入的人，才能脱颖而出。
+In The Third Wave, Alvin Toffler had a similar theory.
+在《第三波》中，阿尔文·托夫勒提出了类似的理论。
+He called it the Electronic Cottage, which he saw as the third wave of work.
+他称之为"电子小屋"，视之为第三波工作潮流。
+The first wave was farming, people mostly made what they used. The second wave was the factory, which split people into producers and consumers. The third wave is information and computers, where work moves back home. We once again become creators.
+第一波是农业，人们大多自己制作所用的东西。第二波是工厂，把人分成了生产者和消费者。第三波是信息和计算机，工作回归家庭。我们再一次成为创造者。
+His argument is that a lot of work was "cottage industry," where families spun, wove, and made goods at home. The factory pulled work out of the home and into one big building. He predicted that computers would reverse that and bring work home again (I'm sitting in my office, in my underwear, at 10:09 am, writing this, by the way).
+他的论点是，很多工作属于"家庭手工业"，家庭在家里纺纱、织布、制作商品。工厂把工作从家里拉出来，搬进一栋大楼里。他预言电脑会扭转这一趋势，让工作重新回家（顺便说一句，我现在穿着内裤坐在办公室里，上午10:09写这篇文章）。
+During the First Wave most people consumed what they themselves produced. They were neither producers nor consumers in the usual sense. They were instead what might be called prosumers.
+在第一波时期，大多数人消费的是自己生产的东西。他们既不是通常意义上的生产者，也不是消费者。他们更像是所谓的"生产消费者"（prosumer）。
+I believe that's what a creator is. Not a content creator per se, although social media is where a creator would find their audience in today's world, until social media is replaced with another form of media.
+我相信这就是创造者的本质。严格来说不是内容创作者，尽管在当今世界，社交媒体是创作者找到受众的地方，直到社交媒体被另一种媒介形式取代。
+A friend I have online sells cotton apparel because he is against polyester clothing. I can get my apparel from him. Another online friend teaches philosophy, I can get my education from him. Another sells software. Another sells and ships baked goods. So on and so forth. I can pursue my interests and find a wedge in a digital tribe that I can contribute best to - we call this a "niche." The creator economy has had its ups and downs, but at the end of the day, I see it as a digital society where we can learn, earn, create, and contribute to each other's lives. That is the modern renaissance lifestyle.
+我有个网友卖棉质服装，因为他反对涤纶衣物。我可以从他那里买衣服。另一个网友教哲学，我可以从他那里接受教育。还有一个卖软件。另一个卖并配送烘焙食品。诸如此类。我可以追求自己的兴趣，在一个数字部落里找到一个我能贡献最多的切入点——我们称之为"利基market"。创作者经济有起有落，但归根结底，我把它看作一个数字社会，在这里我们可以学习、赚钱、创造，并为彼此的生活做贡献。这就是现代文艺复兴式的生活方式。
+Marshal McLuhan called this the global village where our specialist and fragmented civilization begins to retribalize.
+麦克卢汉称之为"地球村"，我们这个专业化、支离破碎的文明在这里开始重新部落化。
+If you have any desire to pursue your interests, do what you want with your life, and become adaptable enough to not have to worry about job loss:
+如果你有任何追求兴趣的愿望，按自己的想法过日子，并变得足够适应力强，不必担心失业：`
+      },
+      {
+        h:"III · 我恳求你，把毕生事业全部押上",
+        t:`III – I'm begging you to go all in on your life's work
+III——我恳求你全力以赴，投入你毕生的事业
+
+There are almost 7B people on this planet. Someday, I hope, there will be almost 7B companies.
+– Naval Ravikant
+这个星球上几乎有70亿人口。我希望有一天，公司也将接近70亿家。
+——纳瓦尔·拉维坎特
+
+If you are up to date with tech and AI, you've probably heard something like this:
+如果你关注科技和人工智能，大概听过类似这样的话：
+Software is dead. Info is dead. Companies are dead. Everything is dead. Everyone is just going to build their own software and get the information they need with AI.
+软件已死。信息已死。公司已死。一切都死了。每个人都会用AI自己造软件、获取所需信息。
+So what do you do when it feels worthless to even start?
+那么，当一切看起来连开始都毫无意义时，你该怎么办？
+First, everything is not dead. Social media is great at keeping you complacent.
+首先，一切并没有死去。社交媒体非常擅长让你自满。
+Jake Paul, of all people, has pivoted to the info space - look at his business YouTube channel, because frankly they are still the best way for creators to monetize, even when AI has all information (hint: if someone doesn't know what to ask AI, and they don't know what good advice looks like, then they won't get the information they need - humans will be proxies for education and information for people who resonate with their point of view.)
+就连杰克·保罗都转向了信息领域——看看他的商业YouTube频道，因为坦白说，即使AI掌握了所有信息，它们依然是创作者变现的最佳途径（提示：如果有人不知道该问AI什么，也不懂什么是好建议，那他们就得不到需要的信息——人类会成为教育和信息的代理人，服务于那些与他们观点共鸣的人。）
+Second, considering people don't even cook their own food and pay far too much for Uber Eats, I highly doubt they will build their own software. Building a tool to replace a $10-20 subscription instead of focusing on one lever-moving action that makes $1000 an hour is foolish.
+其次，考虑到人们连饭都不自己做，还为Uber Eats付了过多钱，我非常怀疑他们会自己造软件。造一个替代10-20美元订阅的工具，而不是专注一个每小时能赚1000美元的杠杆动作，是愚蠢的。
+Plus, I would rather pay someone who's made it their life's work to create the best, say, content scheduling app than build one myself (although that's what I built), there aren't going to be 1000 content schedulers in the future. I would rather pay the craftsman who is going to obsess over the details, because obsessing over the details myself would just distract me from moving my own priorities forward.
+而且，比如说内容排期应用，我宁愿付钱给一个把做最好的排期应用当作毕生事业的人，也不愿自己造一个（虽然那正是我造的）。未来不会有1000个内容排期工具。我宁愿付钱给那个会执着于细节的工匠，因为我自己纠结细节只会分散我推进自己优先事项的注意力。
+"Anyone can build anything" is the greatest distraction of our time when we are all painfully aware that long-term focus on one meaningful goal with high potential payoff is what leads to the greatest result and most fulfillment. The future isn't everyone building everything, but everyone building their one thing and trading with each other. A global village.
+当我们都痛苦地意识到——长期专注于一个有意义、潜在回报高的目标，才能带来最大的成就和最大的满足——"人人都能造任何东西"就成了我们这个时代最大的干扰。未来不是人人都造一切，而是人人造好自己的那一件，然后彼此交易。一个地球村。
+In that case, the best course of action is to discover what your life's work is, and use the tools available to you to build it and spread it to an audience of people who resonate with your mission.
+既然如此，最好的做法就是发现你的毕生事业是什么，用手头的工具把它造出来，传播给那些与你的使命产生共鸣的受众。
+Your "life's work" is work that allows you, specifically, to unleash the full creative ability of your mind, so that you have a vessel for your potential and contribute to humanity at your fullest.
+你的"毕生事业"，是那样一种工作：它让你—— specifically 你本人——能够释放头脑全部的创造力，让你有一个承载潜能的容器，并尽你所能地贡献于人类。
+It is difficult to label exactly what your life's work is. It isn't something you need to name. People get hung up on knowing exactly what they do as their life's work. This isn't a job. It's not a set string of tasks. It's a path in the unknown. It is a way of life where your learning, thinking, and acting are in harmony, and you are contributing to yourself and the world in a way only you can.
+要精确给你的毕生事业贴标签很难。它也不需要你去命名。人们总纠结于确切知道自己的毕生事业是什么。这不是一份工作。不是一串固定的任务。它是一条通往未知的路。是一种生活方式——你的学习、思考、行动和谐一致，你以只有你能做到的方式，为自己和世界做贡献。
+That means the work you choose must be something you have a deep interest in, and allows for near-infinite upward movement.
+这意味着你选择的工作必须是你有深厚兴趣的事，并且允许近乎无限地向上发展。
+In other words, you'll probably have to become an entrepreneur of some form.
+换句话说，你多半得成为某种形式的创业者。
+Because with a "job," as we define it today, there tends to be a low skill ceiling. You reach a point where you've learned enough to coast, the work becomes repetitive and mundane, and you get bored with no freedom to grow into your next shell, until even that shell becomes too constrained, so you overindulge in degenerative activities.
+因为像我们今天定义的"工作"，技能天花板往往很低。你会到一个阶段，学到的东西足够你混日子，工作变得重复而平庸，你开始无聊，又没有自由成长到下一个"外壳"里，直到连那个外壳都太受限，于是你过度沉溺于堕落性的消遣。
+The question then is:
+那么问题来了：
+How do you find the thing that you, specifically, were meant to do?
+你如何找到那件——specifically 你本人——注定要做的事？
+And how do you turn that into your work so that you can comfortably survive and reap the meaning that comes from impacting others?
+你又如何把它变成你的工作，让你能体面地生存，并收获影响他人所带来的意义？`
+      },
+      {
+        h:"IV · 每天一小时、一个项目、一个未来愿景（含落地做法）",
+        t:`IV – One hour a day. One meaningful project. One vision for the future.
+四——每天一小时。一个有意义的项目。一个未来的愿景。
+
+Code and media are permissionless leverage. They're the leverage behind the newly rich. You can create software and media that works for you while you sleep.
+– Naval Ravikant (again)
+代码和媒体是无需许可的杠杆。它们是新富背后的杠杆。你可以创造出在你睡觉时也为你工作的软件和媒体。
+——纳瓦尔·拉维坎特（ again ）
+
+To tie this all together:
+把这些串起来：
+Non-busyness is the new mark of status, and it is required for true creative thinking
+不忙碌是新的身份标志，也是真正创造性思维的必要条件
+The pendulum is swinging back to self-employment and entrepreneurship being the norm, take advantage early
+钟摆正在摆回，自雇和创业重新成为常态——尽早利用这一点
+If you want to compete, you must pursue your life's work - you must dedicate yourself to one thing, avoid distractions, not try to build everything, and focus on quality and craftsmanship - or else you will be bucketed in with everyone else producing slop
+如果你想竞争，就必须追求你的毕生事业——专注一件事、避免干扰、不要什么都想造、专注于质量和工艺——否则你就会被归进那群批量制造垃圾的人里
+All of these things are arguing the importance of one thing - leverage.
+所有这些都在论证一件事的重要性——杠杆。
+Leverage is getting more of a result per hour of effort, because something other than your time keeps doing the work after you stop.
+杠杆，就是每小时努力换来更多结果，因为在你停下之后，有别的东西替你继续工作。
+Creative thinking, entrepreneurship (freedom of work), and experience are necessary pre-requisites to leverage. It is the only way to compete in a world of 'everyone can do anything.' Committing to anything but your life's work is a death sentence.
+创造性思维、创业（工作自由）和经验是利用杠杆的必要前提。在"人人都能做任何事"的世界里，这是唯一的竞争方式。把精力投入毕生事业以外的任何事，都是死刑。
+At a job, the employee mindset you adopt conditions your mind to be anti-leverage. And most people have this way of thinking deeply ingrained in them.
+在一份工作里，你采取的员工心态会把你的大脑训练成"反杠杆"的。而大多数人都深深植根了这种思维方式。
+Most people need to be told what to do. They have difficulty accepting that anything can be figured out through the process of trial and error - that's how the world as we know it came to be, and people did in fact do incredible things before there were instruction manuals for doing them.
+大多数人需要别人告诉他们该做什么。他们难以接受：任何事都能通过反复试错弄明白——我们所知的世界正是这样形成的，早在有说明书之前，人们确实做出了惊人的事。
+Most people can't dissociate time from money. They see a task's worth as flat, because as long as they show up for 40 hours a week, they'll get a paycheck. They cannot fathom that there is some way to make an entire months worth of their income in an hour, if they simply focused only on the tasks with the highest leverage.
+大多数人无法把时间和金钱脱钩。他们把任务的价值看成平的，因为只要每周露面40小时，就能拿到薪水。他们无法想象：如果只专注杠杆最高的任务，有一种方法能在一小时内赚到一整个月的收入。
+As an example, I can publish an X article, and that article can somehow amass a freakish 260 million views, and 1% of those people visit a product page, and 1% of them purchase that product for $150, that's $3.9 million.
+举个例子，我发一篇X文章，这篇文章竟然累积了惊人的2.6亿次浏览，其中1%的人访问产品页，1%的人花150美元购买该产品——那就是390万美元。
+But those are crazy numbers.
+但这些数字太夸张了。
+What if you post consistently, to the point of generating a few hundred thousand impressions a month (not that hard to do, if you learn and actually try and don't quit after 2 weeks - it takes longer than 2 weeks to get good at something silly), and you understand that you can tweak the post, the landing page, and the offer to increase conversions to an "okay" 2.5%, then that's more money than you'd know what to do with.
+但如果你持续发帖，做到每月几十万次曝光（其实并不难——只要你去学、真的去试、别两周就放弃——要把一件傻事做好，花的时间可不止两周），并且你明白可以调整帖子、落地页和报价，把转化率提高到"还行"的2.5%，那赚到的钱多到你都不知道怎么花。
+That's leverage.
+这就是杠杆。
+You have posts that generate traffic, and you have a product that sells while you sleep. Both are in alignment with your life's work.
+你有带来流量的帖子，也有在你睡觉时仍在销售的产品。两者都与你的毕生事业一致。
+It's like dating. If you (the product) are valuable, but you don't put yourself in front of men/women (traffic), then you aren't going to get a date. It's obvious. If you (the product) aren't valuable, and you put yourself in front of a ton of men/women (traffic) then you probably won't get a date either, at least not one that you want.
+这就像约会。如果你（产品）有价值，却不把自己放到异性面前（流量），你就不会有约会。显而易见。如果你（产品）没价值，却把自己放到一大堆异性面前（流量），你大概也约不到——至少约不到你想要的。
+Outside of finding what your life's work is, those are quite literally the only things that matter. Improving what you offer - a product or service - and iterating on your posts, ads, sponsorships or whatever else you use to generate traffic. For someone who doesn't have capital to invest or a proven offer, your best bet is organic posts on social media.
+除了找到你的毕生事业之外，这些字面上就是唯一重要的事：改进你提供的东西——产品或服务——并不断迭代你的帖子、广告、赞助或任何用来获取流量的方式。对没有资本可投、也没有经过验证的报价的人来说，最好的选择就是社交媒体上的自然发帖。
+I made this Life's Work Finder AI that interviews you to find your life's work, then tells you what your content topics could be, and what first product you could sell, then helps you set it all up in Eden to start posting and selling.
+我做了一个"毕生事业发现者 AI"，它会采访你、找出你的毕生事业，然后告诉你内容主题可以是什么、第一个可以卖的产品是什么，再帮你在 Eden 里搭好一切，开始发帖和销售。
+Translating this - what do you actually do?
+翻译过来——你到底该怎么做？
+Block out 1 hour a day.
+每天划出1小时。
+Work on 1 meaningful project.
+投入1个有意义的项目。
+Aim for 1 vision for your future.
+瞄准1个关于未来的愿景。
+Take it 1 day at a time, for 1 year.
+一天一天来，坚持1年。
+1 hour of deep work is better than 0 hours, and you can drastically change your life in 365 hours.
+1小时深度工作胜过0小时，365小时足以彻底改变你的人生。
+Then, increase to 2 hours, maybe even 3. You'll have other work to do as well, but I'm more worried about focusing on executing the highest priority, highest leverage task first thing in the morning to ensure it gets done.
+然后增加到2小时，甚至3小时。你还有其他工作要做，但我更担心的是：把最高优先级、最高杠杆的任务放在早晨第一件事去做，确保它完成。
+Because when was the last time you asked yourself, before you started working, if I were to do one thing today, what would take me the furthest to my goal?
+因为，你上一次在开工前问自己"如果今天只做一件事，什么最能推进我的目标"是什么时候？
+Probably never.
+大概从来没有。
+So what do you do during that one hour?
+那这一小时里你做什么？
+If you don't have a product, build one during that hour.
+如果你还没有产品，就用这一小时造一个。
+Once you have the product, start writing content.
+一旦有了产品，就开始写内容。
+That's how businesses are built right now.
+现在的企业就是这么建起来的。
+Look at Jordan Peterson, Andrew Huberman, and the rest. They probably don't register themselves as "content creators" or "personal brands." They have a deep obsession with their interests, they share their learnings and worldview with the world in hopes of helping people.
+看看乔丹·彼得森、安德鲁·休伯曼这些人。他们大概不会把自己注册成"内容创作者"或"个人品牌"。他们对自己的兴趣有极深的痴迷，把所学和世界观分享给世界，希望帮助别人。
+They use content as the way to capture attention, because that's where the attention is right now. It doesn't matter if you don't like social media - good luck building a business with the newspaper or radio as your distribution.
+他们用内容来抓取注意力，因为注意力现在就在那儿。你不喜欢社交媒体也没关系——想用报纸或广播作为分发渠道来建立生意，祝你好运。
+I'll write more on this in future articles.
+我会在以后的文章里多写这部分。
+For now, you can find more of my writing here, use Eden to grow your audience and start an online business here, and use the Life's Work Finder to implement everything we talked about here.
+目前，你可以在这里找到我更多的文章，用Eden扩大受众、开始线上生意，用"毕生事业发现者"来落实我们聊的一切。
+– Dan
+——丹
+1:32 AM · Nov 26, 2026 · 190万 浏览`
+      }
+    ]
+  },
+  {
     id:"saved-dan-lost20s",
     title:"I'm 30. If you feel lost in your 20s, read this",
     titleCn:"我30岁了。如果你20多岁感到迷茫，读这篇",

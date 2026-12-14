@@ -206,6 +206,21 @@
   .kv dt{color:var(--faint);font-weight:600}
   .kv dd{margin:0;color:#374151}
   .disclaimer{background:var(--amber-soft);border:1px solid #f5d9a8;border-radius:9px;padding:10px 13px;font-size:11.5px;color:#8a5a12;line-height:1.6}
+  .audio-bar{background:linear-gradient(135deg,#1e1b4b,#312e81);border-radius:11px;padding:13px 15px;margin:0 0 16px;color:#fff}
+  .audio-bar .ab-top{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+  .audio-bar .ab-ic{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+  .audio-bar .ab-t{font-size:13px;font-weight:700;line-height:1.35}
+  .audio-bar .ab-s{font-size:10.5px;color:#c7d2fe;margin-top:2px}
+  .audio-bar audio{width:100%;height:38px;border-radius:8px;display:block}
+  .bi-sec{margin-bottom:16px;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+  .bi-sec>h4{background:var(--surface-2);padding:8px 13px;margin:0;font-size:12.5px;color:var(--primary);border-bottom:1px solid var(--border)}
+  .bi-row{padding:10px 13px}
+  .bi-row+.bi-row{border-top:1px dashed var(--border)}
+  .bi-en{font-size:12.5px;color:#4b5563;line-height:1.72;white-space:pre-line;margin:0}
+  .bi-cn{font-size:13px;color:#1f2937;line-height:1.8;white-space:pre-line;margin:9px 0 0;padding:9px 11px;background:var(--primary-soft);border-radius:7px;border-left:2px solid var(--primary)}
+  .bi-label{display:inline-block;font-size:9.5px;font-weight:750;letter-spacing:.05em;padding:1px 6px;border-radius:4px;margin-bottom:4px}
+  .bi-label.en{background:#eef2ff;color:#4338ca}
+  .bi-label.cn{background:#fce7f3;color:#be185d}
   .modal-actions{display:flex;gap:9px;margin-top:22px;flex-wrap:wrap}
   .ext{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;padding:9px 14px;border-radius:9px;border:1px solid var(--border-strong);background:#fff;color:var(--text)}
   .ext:hover{border-color:var(--primary);color:var(--primary)}
@@ -944,6 +959,7 @@
 <script src="quotes-data.js"></script>
 <script src="masters-data.js"></script>
 <script src="saved-data.js"></script>
+<script src="saved-cn.js"></script>
 <script src="council.js"></script>
 <script>
 /* ================= 近期真实项目（灵感流） ================= */
@@ -1669,6 +1685,7 @@ const MASTER_CASES = window.MASTER_CASES || [];
 const MASTER_METHODS = window.MASTER_METHODS || [];
 const DEBATES = window.DEBATES || [];
 const SAVED = window.SAVED || [];
+const SAVED_CN = window.SAVED_CN || {};
 const FEED = window.FEED || [];
 const LINKS = window.LINKS || [];
 let liveTag = "全部";
@@ -2075,7 +2092,26 @@ function renderSaved(){
 }
 function openSaved(id){
   const a=SAVED.find(x=>x.id===id);if(!a)return;
-  const paras=t=>t.split(/\n{2,}/).filter(x=>x.trim()).map(p=>`<p style="font-size:13px;color:#4b5563;line-height:1.8;margin:0 0 12px;white-space:pre-line">${esc(p)}</p>`).join("");
+  const cn=SAVED_CN[a.id]||{};
+  const zhs=cn.zhs||[];
+  const paras=t=>t.split(/\n{2,}/).filter(x=>x.trim()).map(p=>`<p class="bi-en">${esc(p)}</p>`).join("");
+  const cnParas=z=>z.split(/\n{2,}/).filter(x=>x.trim()).map(p=>`<p class="bi-cn">${esc(p)}</p>`).join("");
+  const audioBlock=cn.audio?`
+    <div class="audio-bar">
+      <div class="ab-top">
+        <div class="ab-ic">🎧</div>
+        <div><div class="ab-t">中文朗读 · ${esc(a.titleCn||a.title)}</div><div class="ab-s">不想看的时候直接听 · 晓晓音色 · 约 ${Math.max(1,Math.round((zhs.join("").length||6000)/300))} 分钟</div></div>
+      </div>
+      <audio controls preload="none" src="${esc(cn.audio)}">你的浏览器不支持音频播放。</audio>
+    </div>`:"";
+  const bilingual=a.sections.map((s,idx)=>`
+    <div class="bi-sec">
+      <h4>${idx+1}. ${esc(s.h)}</h4>
+      <div class="bi-row">
+        <div><span class="bi-label en">EN 原文</span>${paras(s.t)}</div>
+        ${zhs[idx]?`<div><span class="bi-label cn">中 译文</span>${cnParas(zhs[idx])}</div>`:`<div class="disclaimer" style="margin-top:8px">此段中文翻译整理中。</div>`}
+      </div>
+    </div>`).join("");
   $("#modal").innerHTML=`
     <div class="modal-head">
       <div class="logo" style="background:linear-gradient(135deg,#be185d,#9d174d);color:#fff">📚</div>
@@ -2083,14 +2119,15 @@ function openSaved(id){
       <button class="close" id="closeModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="m-badges">${a.tags.map(t=>`<span class="p-tag">${esc(t)}</span>`).join("")}</div>
+    ${audioBlock}
     <div class="mine-block"><h4>① 我为什么存这篇 + 怎么用到你身上</h4>
       <p style="margin-bottom:10px">${esc(a.mine.why)}</p>
       <ul style="padding-left:18px;margin:0 0 10px">${a.mine.points.map(p=>`<li style="margin-bottom:7px">${esc(p)}</li>`).join("")}</ul>
       <p style="border-top:1px solid var(--border);padding-top:10px">${esc(a.mine.forYou)}</p>
     </div>
-    <div class="tpl-mod-sec" style="margin:18px 0 8px"><h4>② 原文全文（原样保存，共 ${a.sections.length} 段）</h4></div>
-    ${a.sections.map((s,idx)=>`<div class="quote-block" style="margin-bottom:14px"><h4 style="font-size:12px">${idx+1}. ${esc(s.h)}</h4>${paras(s.t)}</div>`).join("")}
-    <div class="disclaimer">全文为你转发时我原样存下（英文原文 + 你贴进来的中文翻译段都保留，未做删改）。${a.srcurl?`原文链接：<a href="${esc(a.srcurl)}" target="_blank" rel="noopener">${esc(a.srcurl)}</a>`:""}</div>
+    <div class="tpl-mod-sec" style="margin:18px 0 10px"><h4>② 双语对照全文（英文原样 + 中文译文，共 ${a.sections.length} 节）</h4></div>
+    ${bilingual}
+    <div class="disclaimer">英文为你转发时原样存下，中文为对照译文并合成为上面的朗读音频。${a.srcurl?`原文链接：<a href="${esc(a.srcurl)}" target="_blank" rel="noopener">${esc(a.srcurl)}</a>`:""}</div>
     <div class="modal-actions"><button class="ext pri" id="closeModal2">关闭</button></div>`;
   $("#overlay").classList.add("show");
   $("#closeModal").onclick=closeModal;
