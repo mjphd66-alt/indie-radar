@@ -5,8 +5,19 @@
    只增不减，按 id 去重。srcurl 必须能点开到原始出处
    字段：id / who / initials / color / topic / quote / take / src / srcurl
    ============================================================ */
-window.QUOTES_DATE = "2026-12-13";
+window.QUOTES_DATE = "2026-12-14";
 window.QUOTES = [
+  {
+    "id": "q-1214-discipline",
+    "who": "Marc Lou（整理 11 位独立开发者数据）",
+    "initials": "ML",
+    "color": "#4f46e5",
+    "topic": "方法论",
+    "quote": "The median indie hacker who made it built 21 startups and posted 58,539 times on X. The takeaway: it's discipline, not luck — relentless shipping and consistent posting are the real pattern behind indie success.",
+    "take": "我的看法：这组数字治的就是「做着做着没兴趣」的毛病——成事的人不是选对赛道，是把「持续做 + 持续被看见」变成日常动作。对应到健康窄切口：别再攒第 22 个完美想法，把一个单点工具持续摆到目标人群眼前。",
+    "src": "AGIHunt 整理 Marc Lou 的统计",
+    "srcurl": "https://agihunt.info/en/p/1a25fc3e20f9e0b674c14109149"
+  },
   {
     "id": "q-2026-sideprojects",
     "who": "Indie Hackers 年终复盘",
@@ -135,4 +146,5 @@ window.QUOTES = [
     src:"One Person Company 完全指南", srcurl:"https://www.onepersoncompany.one/tutorials/building-in-public"
   }
 ]
+
 ;

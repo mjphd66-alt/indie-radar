@@ -5,8 +5,68 @@
    字段：id / who / handle / platform / when / text(原文) / cn(中文) / url / color / tag
    只增不减，按 id 去重。text 尽量保留原帖原话，cn 是中文提要。
    ============================================================ */
-window.FEED_DATE = "2026-12-13";
+window.FEED_DATE = "2026-12-14";
 window.FEED = [
+  {
+    "id": "f-1214-marc-stats",
+    "who": "Marc Lou",
+    "handle": "@marc_lou",
+    "platform": "X / agihunt 整理",
+    "when": "2026-12-14",
+    "tag": "观点",
+    "text": "marclou compiled stats for 11 well-known indie hackers: Pieter Levels built 114 startups with 182,299 posts, Arvid Kahl 11 startups with 86,861 posts, Tony Dinh 14 startups with 28,466 posts. The median indie hacker who made it built 21 startups and posted 58,539 times on X. The takeaway: it's discipline, not luck.",
+    "cn": "Marc Lou 统计 11 位成名独立开发者：Levels 做过 114 个产品、发了 18.2 万条推；中位数是 21 个产品、58,539 条推。结论是「这是纪律，不是运气」——持续发布和持续做，才是真模式。",
+    "url": "https://agihunt.info/en/p/1a25fc3e20f9e0b674c14109149",
+    "color": "#4f46e5"
+  },
+  {
+    "id": "f-1214-frank-kratzer",
+    "who": "Frank Kratzer",
+    "handle": "",
+    "platform": "IndieFounder 编辑整理",
+    "when": "2026-12-14",
+    "tag": "新产品",
+    "text": "San Jose engineer who built a photo-to-sold-price tool for his wife's reselling, reached Stripe-verified ~$4.5k MRR in 11 months while keeping his full-time role. ~9,900 accounts, ~350 paying.",
+    "cn": "一位硅谷工程师给妻子做二手转卖用的「拍照估售价」工具，兼职 11 个月，Stripe 验证约 $4.5K MRR。关键是它拍的是有确定答案的东西（这物件能卖多少钱），不是模糊的一盘菜。",
+    "url": "https://indiefounder.me/stories/frank-kratzer-underpriced-ai",
+    "color": "#0891b2"
+  },
+  {
+    "id": "f-1214-cozy-mac",
+    "who": "Sukhmanpreet Singh",
+    "handle": "",
+    "platform": "OPC Report / TrustMRR",
+    "when": "2026-12-14",
+    "tag": "新产品",
+    "text": "CozyMac: a Mac app that turns your desktop into a cozy seasonal scene with snow and rain that follow your local live weather. $8,304 all-time revenue, verified by TrustMRR reading Stripe — $6,491 on Nov 30, $8,083 on Dec 11.",
+    "cn": "$9.99 买断的 Mac 桌面美化工具：桌面变成跟随当地实时天气的季节场景。30 天累计 $8,304（TrustMRR 直读 Stripe），是平滑日增不是一个爆点。他专门挑 12 月「最需要温暖」的月份上线。",
+    "url": "https://opcreport.cn/opc-report-2026-12-14-0008",
+    "color": "#ea580c"
+  },
+  {
+    "id": "f-1214-web3forms",
+    "who": "Surjith",
+    "handle": "",
+    "platform": "OPC Report / Paddle 账本",
+    "when": "2026-12-14",
+    "tag": "案例",
+    "text": "Surjith, a solo front-end developer, built Web3Forms: paste a contact form into any static site, point its action at a Web3Forms access key, and submissions land in your email — no backend. $377,409 collected, per TrustMRR's public Paddle ledger.",
+    "cn": "一个前端开发者做了 Web3Forms：静态站贴一段表单、填个 key，留言直接进邮箱，不用后端。磨了五年自然增长，Paddle 公开账本累计 $377,409。小痛点 + 长坡厚雪也能成。",
+    "url": "https://opcreport.cn/opc-report-2026-12-13-2005",
+    "color": "#7c3aed"
+  },
+  {
+    "id": "f-1214-heyron",
+    "who": "Robby Houston",
+    "handle": "",
+    "platform": "The AI Receipts / TrustMRR",
+    "when": "2026-12-13",
+    "tag": "反面样本",
+    "text": "Heyron, a hosted AI agent for solo founders at $49/month, makes $14.8k MRR (TrustMRR via Stripe) — but revenue has fallen every month since April 2026.",
+    "cn": "给一人公司用的托管 AI agent，$49/月，$14.8K MRR（TrustMRR 直读 Stripe）。但关键在后面：收入从 4 月起逐月下滑。提醒——AI 赛道就算拿到支付验证，也要看趋势，别只看绝对值。",
+    "url": "http://theaireceipts.com/case-studies/heyron",
+    "color": "#dc2626"
+  },
   {
     "id": "f-showhn-tuck",
     "who": "usetell",
@@ -143,4 +203,5 @@ window.FEED = [
     url:"https://www.producthunt.com/feed", color:"#0ea5e9"
   }
 ]
+
 ;

@@ -5,8 +5,116 @@
    只增不减，越滚越大。插入前按 id/name 去重，避免同一项目重复堆积
    字段与 MORE 一致；grp 用「每日新增」
    ============================================================ */
-window.DAILY_DATE = "2026-12-13";
+window.DAILY_DATE = "2026-12-14";
 window.DAILY = [
+  {
+    "id": "d-1214-cozymac",
+    "name": "CozyMac",
+    "initials": "CM",
+    "color": "linear-gradient(135deg,#ea580c,#9a3412)",
+    "maker": "Sukhmanpreet Singh · 单人 · 2026-11 上线",
+    "handle": "",
+    "xurl": "",
+    "url": "",
+    "revenue": "$8,304 累计 / 30天",
+    "revSub": "$9.99 买断 · TrustMRR 直读 Stripe",
+    "evidence": "B",
+    "when": "2026-12-14",
+    "grp": "每日新增",
+    "what": "Mac 桌面美化工具：桌面变成随当地实时天气变化的季节场景（雨雪落在窗口、冬季细节可互动）。11 月上线，专门卡 12 月温暖季。TrustMRR 读 Stripe：11/30 为 $6,491，12/7 为 $6,870，12/11 为 $8,083——平滑日增。",
+    "tags": [
+      "情绪价值",
+      "买断制",
+      "季节时机",
+      "一人"
+    ],
+    "quote": "$8,304 all-time revenue, effectively all collected in the last 30 days ($6,491 on Nov 30, $6,870 on Dec 7, $8,083 on Dec 11 — a steady daily drip, not one spike).",
+    "why": "对你的健康方向是个提醒：卖「感受」也能收到钱，不一定是功能。同类思路可用于「看得见的健康反馈」。",
+    "learn": "抄的是「卡时机 + 一个可感知的变化 + 极低决策成本（$9.99 买断）」。把它用到「每次都要手动记、记了也没反馈」的健康小动作上。",
+    "src": "OPC Report 2026-12-14",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-14-0008"
+  },
+  {
+    "id": "d-1214-underpriced",
+    "name": "Underpriced",
+    "initials": "UP",
+    "color": "linear-gradient(135deg,#0891b2,#0e7490)",
+    "maker": "Frank Kratzer · 全职工程师 · 11 个月",
+    "handle": "",
+    "xurl": "",
+    "url": "",
+    "revenue": "~$4,500 MRR",
+    "revSub": "~350 付费 / ~9,900 账号 · Stripe 验证",
+    "evidence": "B",
+    "when": "2026-12-14",
+    "grp": "每日新增",
+    "what": "给二手转卖卖家做的「拍照估售价」工具——源自他太太的转卖需求。Next.js + Claude vision + eBay API。兼职 11 个月，自述有 Stripe 验证的约 $4.5K MRR。注意：编辑整理稿，非创始人逐字访谈。",
+    "tags": [
+      "拍照识别",
+      "为身边人做",
+      "兼职起步",
+      "Stripe验证"
+    ],
+    "quote": "San Jose engineer who built a photo-to-sold-price tool for his wife's reselling, reached Stripe-verified ~$4.5k MRR in 11 months while keeping his full-time role. ~9,900 accounts, ~350 paying.",
+    "why": "直接对上你那个「拍照识别」的想法：它拍的是有确定答案的东西（能卖多少钱），不是模糊的一盘菜热量。开头也是「给身边具体的人做」。",
+    "learn": "识别类要挑「答案可验证」的场景。你的版本：拍配料表/药盒/血压计屏幕——印在上面的信息是确定的。先给自己或家人做。",
+    "src": "IndieFounder 编辑整理（非逐字访谈）",
+    "srcurl": "https://indiefounder.me/stories/frank-kratzer-underpriced-ai"
+  },
+  {
+    "id": "d-1214-web3forms",
+    "name": "Web3Forms",
+    "initials": "W3",
+    "color": "linear-gradient(135deg,#7c3aed,#5b21b6)",
+    "maker": "Surjith · 单人前端开发者 · 5 年长跑",
+    "handle": "",
+    "xurl": "",
+    "url": "",
+    "revenue": "$377,409 累计",
+    "revSub": "Paddle 公开账本 · TrustMRR 收录",
+    "evidence": "B",
+    "when": "2026-12-14",
+    "grp": "每日新增",
+    "what": "静态站留言表单服务：贴一段表单、填个 access key，留言直接进邮箱，不需要后端。磨了五年自然增长，Paddle 公开账本累计 $377,409。",
+    "tags": [
+      "开发者工具",
+      "五年长跑",
+      "自然增长",
+      "极简单点"
+    ],
+    "quote": "You paste a contact form into any static site, point its action at a Web3Forms access key, and submissions land in your email — no backend. $377,409 collected, per TrustMRR's public Paddle ledger.",
+    "why": "这是「boring 但持久」的样板：小到不能再小的痛点，做了五年。对应你「做着做着没兴趣」——兴趣不是靠新鲜感维持，是靠它一直有人用、一直有钱进。",
+    "learn": "别小看「一键解决一个烦人小事」。你的健康背景里也有这种：把「每次都要手动记的一件事」变成一次动作。先确认有没有人愿意为省这一步付钱。",
+    "src": "OPC Report 2026-12-13 / Paddle 公开账本",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-13-2005"
+  },
+  {
+    "id": "d-1214-heyron",
+    "name": "Heyron",
+    "initials": "HY",
+    "color": "linear-gradient(135deg,#dc2626,#991b1b)",
+    "maker": "Robby Houston · 单人",
+    "handle": "",
+    "xurl": "",
+    "url": "",
+    "revenue": "$14.8K MRR（下滑中）",
+    "revSub": "TrustMRR 直读 Stripe · $49/月",
+    "evidence": "B",
+    "when": "2026-12-13",
+    "grp": "每日新增",
+    "what": "给一人公司用的托管 AI agent，$49/月，带一个教人上线的社区。TrustMRR 直读 Stripe 得 $14.8K MRR——但收入从 2026 年 4 月起逐月下滑。",
+    "tags": [
+      "AI agent",
+      "收入下滑",
+      "反面样本",
+      "支付验证"
+    ],
+    "quote": "Heyron makes $14.8k a month as a hosted AI agent for solo founders. Revenue has fallen every month since April 2026. Verified via TrustMRR through the Stripe API. Revenue, not profit.",
+    "why": "这是案例库里稀缺的「支付验证过、但正在往下掉」的样本。收入不等于利润，更不等于趋势——看到 MRR 数字别只看绝对值，要看它是升是降。",
+    "learn": "对你想在健康领域用 AI 的提醒：AI 是做法不是卖点。如果价值只是「套了个 AI 壳」，续费和口碑会慢慢漏掉。要找到 AI 之外别人愿意长期付钱的理由。",
+    "src": "The AI Receipts / TrustMRR",
+    "srcurl": "http://theaireceipts.com/case-studies/heyron"
+  },
   {
     "id": "d-hackathon100k",
     "name": "Marc Lou $100K 黑客松榜单",
@@ -291,4 +399,5 @@ window.DAILY = [
     src:"什么值得做 067 期（TrustMRR 曲线）", srcurl:"https://stringers.io/demo/article/067.html"
   }
 ]
+
 ;
