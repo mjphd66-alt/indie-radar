@@ -5,8 +5,148 @@
    只增不减，越滚越大。插入前按 id/name 去重，避免同一项目重复堆积
    字段与 MORE 一致；grp 用「每日新增」
    ============================================================ */
-window.DAILY_DATE = "2026-12-14";
+window.DAILY_DATE = "2026-12-20";
 window.DAILY = [
+  {
+    "id": "d-1219-fieldbend",
+    "name": "Field Bend",
+    "initials": "FB",
+    "color": "linear-gradient(135deg,#ea580c,#9a3412)",
+    "maker": "Chris Remington（据其 build-in-public 帖；挂牌方姓名栏留空）",
+    "handle": "",
+    "xurl": "",
+    "url": "",
+    "revenue": "$161,609 累计 / $16,125 近30天",
+    "revSub": "RevenueCat 直读 12-16 · 1,639 订阅 · 月付 MRR 仅约 $2,735",
+    "evidence": "A",
+    "when": "2026-12-19",
+    "grp": "每日新增",
+    "what": "给电工算 EMT 线管弯折点的一个屏幕工具：输入管径和角度，输出精确弯折标记和分步图示，替代现场反复试弯、量、浪费管材。App Store 4.7/429 评分，Google Play 4.6/526，主要靠「conduit bending calculator」这类职业词自然搜索获客。定价 $9.99/月、$19.99/年、$29.99 终身，年付只比月付贵 $10、终身只比年付贵 $10，把人推向上游收款。",
+    "tags": [
+      "一个计算",
+      "职业窄切口",
+      "买断阶梯",
+      "支付验证",
+      "一人"
+    ],
+    "quote": "One screen, one calculation, one diagram. The moat is the trade knowledge, not the code: an AI coding agent can rebuild the calculator in a weekend; it cannot rebuild 329 five-star reviews from real electricians.",
+    "why": "这是「一个症状一个 App」的教科书版：不是做电工工具箱，只做电工每天都要算的那一个数。你的医学背景等价于他的电工经验——你知道某个科室、某类记录里反复被问的那个问题。",
+    "learn": "照抄三步：一、列出你熟悉的场景里每周重复出现、算错有代价的问题；二、先在应用商店搜这个词，看前排是否陈旧稀薄；三、一屏输入 + 一张图 + $9.99/$19.99/$29.99 阶梯，先收第一笔钱再做功能。收入不等于利润——上线成本未公开，挂牌价 $215,000 也说明经营者自己计入了衰减风险。",
+    "src": "OPC Report 2026-12-19 · One Trade, One App, $161K Verified",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-19-0005"
+  },
+  {
+    "id": "d-1219-livity",
+    "name": "Livity",
+    "initials": "LV",
+    "color": "linear-gradient(135deg,#0f766e,#115e59)",
+    "maker": "团队规模列为 1 人（挂牌信息，姓名未披露）",
+    "handle": "",
+    "xurl": "",
+    "url": "",
+    "revenue": "~$107K MRR（挂牌自报）",
+    "revSub": "20,000+ 订阅 · $1.6M 累计 · 上月现金约 $59K · 挂牌约 $200K",
+    "evidence": "C",
+    "when": "2026-12-19",
+    "grp": "每日新增",
+    "what": "读 Apple Watch 已有的健康和活动数据，输出每日就绪度（恢复/睡眠/负荷/压力/精力）、AI 教练、体能年龄估算和拍照记录饮食。不卖新硬件，卖对用户已有传感器数据的解读。数字来自 TrustMRR 出售挂牌，经 12-18 拆解视频转述，报告方明确说无法自行打开挂牌核验，且 MRR 与上月实际现金不一致。",
+    "tags": [
+      "已有硬件",
+      "健康可视化",
+      "规则解读",
+      "证据C",
+      "定价阶梯"
+    ],
+    "quote": "No new hardware, no ring or band to buy: the product sells interpretation of the sensor people already carry.",
+    "why": "值得抄的是品类选择：软件-only 的解读层跳过了健康硬件最贵的那一步——让用户再买一个环或表。但要主动避开它的拍照记饮食：你明确说过不做拍照算热量。",
+    "learn": "把「卖解读」这套用到你自己的窄场景：手表/血压计/药盒已有屏幕和数据，做一个只读、只解释、只提醒的小工具，不碰诊断和用药。同时记住这个反例：估值/收入是转述，核验不了就只当方向信号，不当财务事实。",
+    "src": "OPC Report 2026-12-19 · From $59 to $107K MRR（12-18 拆解视频转述 TrustMRR 挂牌）",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-19-1000"
+  },
+  {
+    "id": "d-1219-taletok",
+    "name": "TaleTok",
+    "initials": "TT",
+    "color": "linear-gradient(135deg,#2563eb,#1e40af)",
+    "maker": "单人开发者（挂牌未披露姓名）",
+    "handle": "",
+    "xurl": "",
+    "url": "",
+    "revenue": "$2,523 MRR / $18,416 累计",
+    "revSub": "Stripe 直读 12-18 · 60 订阅 · 近30天 $3,601 · 挂牌 $112K（约 2.6× 年化）",
+    "evidence": "A",
+    "when": "2026-12-19",
+    "grp": "每日新增",
+    "what": "单人做的无脸视频生成工具，输入主题、选 14 种视觉风格和 30 种语言，输出脚本、成片、标题、标签和定时发布。赛道已拥挤，它 11 个月从 1 月 $412 慢慢爬到 11 月 $3,476，没有爆款时刻。12-18 挂牌 $112,000，约为年化收入的 2.6 倍；同期买量型消费 App 只能挂到约 0.5 倍。MRR 近 30 天降 14.3%，但现金涨 15.9%，是年付会计口径波动。",
+    "tags": [
+      "慢爬",
+      "自助订阅",
+      "粘性溢价",
+      "支付验证",
+      "反而劝退赛道"
+    ],
+    "quote": "The faceless-video category is saturated, and TaleTok’s numbers show what a late entrant actually collects.",
+    "why": "这个案例的价值不在产品，在转让市场给出的定价：60 个会续费的客户，比买量堆出来的大用户数更被认可。这与「宁要腰部样本」的判断一致。",
+    "learn": "别进无脸视频；把「看转让倍数」变成动手前的固定动作——先写目标品类每个挂牌的 年化收入倍数，再决定要不要写第一行代码。收入不等于利润：启动成本约 $115 是估算，渲染 API 成本和平台政策都在挤压毛利。",
+    "src": "OPC Report 2026-12-19 · From $59 to $107K MRR（Agent Money List / TrustMRR Stripe 12-18 同步）",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-19-1000"
+  },
+  {
+    "id": "d-1219-chatreceipts",
+    "name": "The Chat Receipts",
+    "initials": "CR",
+    "color": "linear-gradient(135deg,#be123c,#9f1239)",
+    "maker": "Maximilian Wardenbach（德国）",
+    "handle": "",
+    "xurl": "",
+    "url": "",
+    "revenue": "$106 MRR / $1,693 累计",
+    "revSub": "RevenueCat 直读 12-14 · 19 订阅 · 近30天约 $53",
+    "evidence": "A",
+    "when": "2026-12-19",
+    "grp": "每日新增",
+    "what": "iOS App，导入 WhatsApp 聊天导出文件，生成一张好玩的关系「小票」：谁先发消息、回复用时、危险信号。硬付费墙 €9.99/周或 €39.99/年。他把获客账公开：最好情况 CPA 约 €13，毛 LTV 约 €15.31，但扣掉 Apple 抽成和 VAT 后，TikTok Spark Ads 来的每个付费用户约等于负 €2，于是把广告关了。",
+    "tags": [
+      "小样本",
+      "买量反面",
+      "单位经济",
+      "本地处理",
+      "支付验证"
+    ],
+    "quote": "Gross LTV is not unit economics. His numbers are small, and that is exactly why they are useful — this is what the start of the curve actually looks like.",
+    "why": "这是腰部样本里最有用的一类：数字很小、账算得很清楚。它告诉你早期不要被毛 LTV 骗，也提醒你「一次性搞笑小票」不是可持续场景。",
+    "learn": "如果你将来投一点小额广告验证需求，先用扣完平台抽成和税后的 LTV 除以 CPA，再决定是否加预算。更稳的路线依然是 Circul / Field Bend 那种官方数据 + 搜索入口，不靠持续买量。",
+    "src": "OPC Report 2026-12-19 · One Trade, One App, $161K Verified",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-19-0005"
+  },
+  {
+    "id": "d-1219-auday",
+    "name": "Auday",
+    "initials": "AU",
+    "color": "linear-gradient(135deg,#7c3aed,#5b21b6)",
+    "maker": "BaiFu（@whoisbaifu，中科大学生，首次 iOS 作品）",
+    "handle": "@whoisbaifu",
+    "xurl": "https://x.com/whoisbaifu",
+    "url": "",
+    "revenue": "¥300K / 7天（创始人自报）",
+    "revSub": "Stringers 估算月收入至少 $10K · $9.99 买断 · 12-19 中国付费总榜 #76",
+    "evidence": "C",
+    "when": "2026-12-19",
+    "grp": "每日新增",
+    "what": "让 Apple Watch 全天录音，音频同步到手机本机转写，并与同一时间的心率、压力、位置对齐成逐小时的生活时间轴。美国首发 $9.99 买断（常规 $19.9），中国 ¥68，无后端、无账号、用户自带 API key。起点是苹果新功能只给新表、只有英文、国行没有；新 X 号首帖加 $200 投流，随后创始人复盘长文形成第二波。数据卡到 12-19 仍在中国区付费榜，但已从 10 月底总榜 #13 滑到 #58 附近，一周内出现五个以上模仿者、价格被压到 ¥28。",
+    "tags": [
+      "已有硬件",
+      "买断",
+      "地区空档",
+      "本地处理",
+      "窗口期风险"
+    ],
+    "quote": "No server, no account signup, and the AI part connects directly to the model with your own API key. Each sale is almost pure profit.",
+    "why": "它卖的是「你已经有这台录音硬件」——和 Circul 的官方数据、Field Bend 的职业经验一样，都是借现成的东西，不自己造。但 ¥300K 和八位数 ARR 都是作者自报/外推，Stringers 明说不要当稳定收入。",
+    "learn": "可抄公式：大厂功能在地区/语言/机型上的限制 = 空档；把能力搬到用户已有设备；无后端买断；新号首帖小额投流。不可抄的是赛道本身——苹果一开放中文和旧表，窗口就没了。你的版本要选一个不会被平台一次更新抹掉的重复需求。收入不等于利润，更不等于可持续收入。",
+    "src": "什么值得做 Stringers · Auday 页面（榜单数据更新至 2026-12-19）",
+    "srcurl": "https://stringers.io/apps/ios_6814210373.html"
+  },
   {
     "id": "d-1214-cozymac",
     "name": "CozyMac",
@@ -399,5 +539,6 @@ window.DAILY = [
     src:"什么值得做 067 期（TrustMRR 曲线）", srcurl:"https://stringers.io/demo/article/067.html"
   }
 ]
+
 
 ;

@@ -5,8 +5,104 @@
    字段：id / who / handle / platform / when / text(原文) / cn(中文) / url / color / tag
    只增不减，按 id 去重。text 尽量保留原帖原话，cn 是中文提要。
    ============================================================ */
-window.FEED_DATE = "2026-12-14";
+window.FEED_DATE = "2026-12-20";
 window.FEED = [
+  {
+    "id": "f-1220-circul",
+    "who": "yoshiki_oshima",
+    "handle": "@yoshiki_oshima",
+    "platform": "Product Hunt",
+    "when": "2026-12-20",
+    "tag": "新产品",
+    "text": "Garbage collection days for 1,600+ cities in Japan. Every schedule is built from the city's official information, and each page links back to its source.",
+    "cn": "日本 1,600+ 城市的垃圾分类日历：按地址查出哪天扔哪类垃圾，附带「这个东西怎么扔」查询、提醒和桌面小组件。每个日程都来自市政府官方资料，页面可点回原始来源。一个反复出现的小问题 + 官方可核对的数据 + 提醒，几乎就是你要的窄工具模板。",
+    "url": "https://www.producthunt.com/products/circul",
+    "color": "#0891b2"
+  },
+  {
+    "id": "f-1220-waterhardness",
+    "who": "hacphong",
+    "handle": "hacphong",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-20 09:20 UTC",
+    "tag": "新产品",
+    "text": "Show HN: Waterhardness.uk – UK water hardness across 2,977 postcodes",
+    "cn": "一个人把英国 2,977 个邮编的水质硬度做成查询站。不讲故事、不做社区，就是一个有确定答案的问题：我这儿的水硬不硬。可验证的公共数据 + 邮编查询，是「一个症状一个 App」的安全版本。",
+    "url": "https://news.ycombinator.com/item?id=50974963",
+    "color": "#0f9d6e"
+  },
+  {
+    "id": "f-1220-mailclean",
+    "who": "ravimehra9911",
+    "handle": "ravimehra9911",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-20 08:27 UTC",
+    "tag": "新产品",
+    "text": "Show HN: MailClean – Open-source inbox cleaner that runs locally over IMAP",
+    "cn": "开源收件箱清理工具，直接走 IMAP 在本地运行。同为「本地处理 + 不上传隐私数据」的思路，可迁移到家庭/健康记录类工具上。",
+    "url": "https://news.ycombinator.com/item?id=50974659",
+    "color": "#4f46e5"
+  },
+  {
+    "id": "f-1220-perch",
+    "who": "hacktivist1512",
+    "handle": "hacktivist1512",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-20 06:22 UTC",
+    "tag": "新产品",
+    "text": "Show HN: Perch – a reading app with on-device voices that works offline",
+    "cn": "离线可用的阅读 App，语音完全在本地设备跑。对你有参考的是架构选择：把能力塞进用户已有的设备，而不是依赖后端和账号。",
+    "url": "https://news.ycombinator.com/item?id=50973988",
+    "color": "#7c3aed"
+  },
+  {
+    "id": "f-1220-soundloom",
+    "who": "codetrips_root",
+    "handle": "codetrips_root",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-20 05:01 UTC",
+    "tag": "开发者自述",
+    "text": "I wanted an app for my coding/focus time, to play ambient sounds, that would respect my privacy, without ads, tracking links and the other invasive crap you see in all the existing apps.",
+    "cn": "作者自己做了一个 iOS 环境音 App，因为现有产品全是广告和弹窗。「为了专注而做的产品却在劫持注意力」——这个矛盾本身就是产品定位，适合做成有明确规则的小工具。",
+    "url": "https://news.ycombinator.com/item?id=50973627",
+    "color": "#ea580c"
+  },
+  {
+    "id": "f-1219-aiplandiff",
+    "who": "hgchenggong",
+    "handle": "hgchenggong",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-19 23:19 UTC",
+    "tag": "新产品",
+    "text": "AI Plan Diff compares ChatGPT, Claude and Gemini plans by monthly price, usage limits and included features. It also includes a token calculator to explore costs before upgrading.",
+    "cn": "把三家 AI 订阅的月费、用量上限和包含功能并排比较，还带一个升级前的 token 成本计算器。纯规则查询 + 对比表，没有 AI 玄学。",
+    "url": "https://news.ycombinator.com/item?id=50971364",
+    "color": "#2563eb"
+  },
+  {
+    "id": "f-1219-medical-bills",
+    "who": "newriver",
+    "handle": "newriver",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-19 22:40 UTC",
+    "tag": "新产品",
+    "text": "Show HN: A free tool that explains medical bills in plain English",
+    "cn": "把医疗账单翻译成大白话的免费工具。注意它做的是「解释规则」，不是诊断或治疗建议——这正是健康类窄工具的安全边界。",
+    "url": "https://news.ycombinator.com/item?id=50971048",
+    "color": "#0f766e"
+  },
+  {
+    "id": "f-1218-julian-kits",
+    "who": "Julian Song",
+    "handle": "juliansongbooks",
+    "platform": "Indie Hackers",
+    "when": "2026-12-18",
+    "tag": "发布复盘",
+    "text": "A course asks for an hour up front and gives back an intention. A spreadsheet gets opened on a Tuesday because a chain is worn or an invoice is late. On day two of a business, a claim a buyer can check is the only kind worth making.",
+    "cn": "三天上线 8 个付费工具包（打印卡片 + 表格），零粉丝账号，第二天没卖出就降价：从 $9–24 改到 $4–12 加 40% 折扣码，并加了不要邮箱的免费样本。他解释为什么做表格而不是课程：课程要先花一小时，表格是在链条磨损、发票逾期那天被打开的。",
+    "url": "https://www.indiehackers.com/post/show-ih-i-shipped-eight-practical-kits-printable-cards-spreadsheets-for-jobs-people-do-themselves-mUMav3Sxw6VLwixo0JOt",
+    "color": "#be123c"
+  },
   {
     "id": "f-1214-marc-stats",
     "who": "Marc Lou",
@@ -203,5 +299,6 @@ window.FEED = [
     url:"https://www.producthunt.com/feed", color:"#0ea5e9"
   }
 ]
+
 
 ;

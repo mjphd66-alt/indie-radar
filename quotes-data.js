@@ -5,8 +5,52 @@
    只增不减，按 id 去重。srcurl 必须能点开到原始出处
    字段：id / who / initials / color / topic / quote / take / src / srcurl
    ============================================================ */
-window.QUOTES_DATE = "2026-12-14";
+window.QUOTES_DATE = "2026-12-20";
 window.QUOTES = [
+  {
+    "id": "q-1219-cash-vs-mrr",
+    "who": "OPC Report（点评 Speel 的 Stripe 数据）",
+    "initials": "OP",
+    "color": "#4f46e5",
+    "topic": "收入口径",
+    "quote": "MRR is contract value; cash is what actually lands. The public Stripe record shows roughly $0 collected from January through September 2026. If you benchmark your own progress, track last-30-days collections, not the subscription counter.",
+    "take": "我的看法：这条直接纠正「看 MRR 判断成功」。他此前反复说做着做着没兴趣、没付费场景——很可能部分原因是盯着错误的数字。以后每个小项目只看两个数：最近 30 天真到账多少、有多少人续费。",
+    "src": "OPC Report 2026-12-19 · One Trade, One App, $161K Verified",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-19-0005"
+  },
+  {
+    "id": "q-1219-stickiness",
+    "who": "OPC Report（对比 TaleTok 与买量型 App 的挂牌倍数）",
+    "initials": "OP",
+    "color": "#0f9d6e",
+    "topic": "粘性大于规模",
+    "quote": "A small, boring, self-serve subscription tool with 60 loyal customers trades at five times the multiple of a big, rented-traffic consumer app. The market is pricing stickiness, not size.",
+    "take": "我的看法：60 个稳定续费用户，比买量堆出来的大数字更值钱。反面印证了「一个症状一个 App」——用户每周都要用一次、答案确定的小工具，天然比一次性爆款更耐活。",
+    "src": "OPC Report 2026-12-19 · From $59 to $107K MRR",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-19-1000"
+  },
+  {
+    "id": "q-1219-moat-trade",
+    "who": "OPC Report（点评 Field Bend 的护城河）",
+    "initials": "OP",
+    "color": "#ea580c",
+    "topic": "从需求倒着找",
+    "quote": "The moat is the trade knowledge, not the code: an AI coding agent can rebuild the calculator in a weekend; it cannot rebuild 329 five-star reviews from real electricians.",
+    "take": "我的看法：这正好回答他自述的痛点「缺的是从需求倒着找」。他的医学背景就是那个 trade knowledge——不要做泛健康 App，去做「某一种检查前怎么准备」「某一种药盒怎么核对」这种别人懒得做、但有确定答案的规则工具。代码一周能抄，真实使用场景抄不走。",
+    "src": "OPC Report 2026-12-19 · One Trade, One App, $161K Verified",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-19-0005"
+  },
+  {
+    "id": "q-1218-checkable-claim",
+    "who": "Julian Song（Indie Hackers 发帖复盘）",
+    "initials": "JS",
+    "color": "#be123c",
+    "topic": "产品形态",
+    "quote": "A course asks for an hour up front and gives back an intention. A spreadsheet gets opened on a Tuesday because a chain is worn or an invoice is late. 8 sheets, 50 cards, 60 seasonal tasks, 1,168 formulas are numbers a buyer can check in the first minute.",
+    "take": "我的看法：可核对的具体数字，是零粉丝阶段唯一能用的信任凭证。换成健康工具就是：别写「科学管理健康」，写「支持 12 种包装规格的配料表识别 / 7 天戒断曲线 / 3 种提醒规则」。",
+    "src": "Indie Hackers 2026-12-18 · Show IH: eight practical kits",
+    "srcurl": "https://www.indiehackers.com/post/show-ih-i-shipped-eight-practical-kits-printable-cards-spreadsheets-for-jobs-people-do-themselves-mUMav3Sxw6VLwixo0JOt"
+  },
   {
     "id": "q-1214-discipline",
     "who": "Marc Lou（整理 11 位独立开发者数据）",
@@ -146,5 +190,6 @@ window.QUOTES = [
     src:"One Person Company 完全指南", srcurl:"https://www.onepersoncompany.one/tutorials/building-in-public"
   }
 ]
+
 
 ;
