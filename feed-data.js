@@ -5,8 +5,104 @@
    字段：id / who / handle / platform / when / text(原文) / cn(中文) / url / color / tag
    只增不减，按 id 去重。text 尽量保留原帖原话，cn 是中文提要。
    ============================================================ */
-window.FEED_DATE = "2026-12-20";
+window.FEED_DATE = "2026-12-21";
 window.FEED = [
+  {
+    "id": "f-1221-margin",
+    "who": "somid3",
+    "handle": "somid3",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-21 00:43 UTC",
+    "tag": "开发者自述",
+    "text": "I figure the software services of the future will be exactly that: a wrapper that adds a percentage to its costs when billing a user.",
+    "cn": "他花一年把 Frame.io 重做成按用量计费的 Margin：不做按席位收费，而是在用户实际消耗的成本上加一层百分比。对他来说，SaaS 的未来是按用量，不是按人头。",
+    "url": "https://news.ycombinator.com/item?id=50983673",
+    "color": "#4f46e5"
+  },
+  {
+    "id": "f-1221-stepyear",
+    "who": "isasuke",
+    "handle": "isasuke",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-19 17:48 UTC",
+    "tag": "健康可视化",
+    "text": "Show HN: StepYear – 365-day GitHub-style Apple Health step heatmap (100% local)",
+    "cn": "把 Apple Health 里已有的步数画成 365 天 GitHub 风格热力图，100% 本地运行。不采集新数据、不做诊断，只把用户已有的数字变成看得见的图——这正是健康类非医疗工具的安全边界。",
+    "url": "https://news.ycombinator.com/item?id=50967842",
+    "color": "#0f9d6e"
+  },
+  {
+    "id": "f-1220-snapverto",
+    "who": "devtrollo_qr",
+    "handle": "devtrollo_qr",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-20 10:50 UTC",
+    "tag": "拍照识别",
+    "text": "Show HN: SnapVerto – on-device OCR translator for screenshots and camera text",
+    "cn": "对截图和相机视野里的文字做端侧 OCR 翻译。拍的是「看得见、能核对的字」，不是拍照猜热量——这正是你偏好的拍照识别方向。",
+    "url": "https://news.ycombinator.com/item?id=50975483",
+    "color": "#0891b2"
+  },
+  {
+    "id": "f-1220-nounogram",
+    "who": "kristjan",
+    "handle": "kristjan",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-20 18:53 UTC",
+    "tag": "育儿家庭",
+    "text": "My kid's handwriting is awful. So is mine, but I don't have to use pencils anymore. We both hate the rote sheets, so I sat down to figure out a logic puzzle to capture their attention and landed on nonograms, but then you fill the unshaded cells with a list of words.",
+    "cn": "一个爸爸为了让孩子练字，把数织和填字合成一张纸：先解逻辑格，再在空格里写单词。起点是「我和孩子都讨厌机械练字帖」，不是市场规模——这是家庭窄需求最真实的样子。",
+    "url": "https://news.ycombinator.com/item?id=50980259",
+    "color": "#ea580c"
+  },
+  {
+    "id": "f-1220-redactlocal",
+    "who": "sidehustle2026",
+    "handle": "sidehustle2026",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-20 16:00 UTC",
+    "tag": "隐私本地",
+    "text": "Show HN: Redact PDFs and screenshots in the browser, no upload",
+    "cn": "在浏览器里给 PDF 和截图打码，文件不上传。医疗账单、化验单、药盒照片这类敏感材料的处理工具，「本地处理」本身就是卖点，不需要靠 AI 玄学。",
+    "url": "https://news.ycombinator.com/item?id=50978255",
+    "color": "#be123c"
+  },
+  {
+    "id": "f-1221-boopdiary",
+    "who": "Boop Diary（Product Hunt 产品页自述）",
+    "handle": "",
+    "platform": "Product Hunt",
+    "when": "2026-12-21",
+    "tag": "习惯打卡",
+    "text": "Journals feel like homework. Boop is a diary that draws: snap a photo and it's redrawn in crayon, add a line and the day's song, tick your habits, and each day becomes a small doodle. A month or a whole year fits on one page. Trips turn into postage stamps on a globe. Free to start.",
+    "cn": "拍照自动变成蜡笔涂鸦、写一句当天的话和歌曲、勾几个习惯，一天就缩成一张小画；一个月或一年压在一页，旅行变成地球上的邮票。把「坚持记录」变成看得见的作品，比纯数字打卡柔和。PH 页面未列 maker 姓名，所以这里不编造。",
+    "url": "https://www.producthunt.com/products/boop-diary",
+    "color": "#7c3aed"
+  },
+  {
+    "id": "f-1220-pilotlight",
+    "who": "devjoe",
+    "handle": "devjoe",
+    "platform": "V2EX",
+    "when": "2026-12-20",
+    "tag": "中文圈",
+    "text": "最开始只是让 AI 用 Python 写了个手机自动化脚本跑日常任务，后来脚本越堆越多、越来越难管理，干脆用 Node 24 + TypeScript + React 从头重写了一套，写着写着就做成了个带 Web 控制台和投屏的平台。",
+    "cn": "中文独立开发者的自述：从「让 AI 写个脚本跑日常任务」长成自托管自动化控制台，顺手把 NAS 上的青龙也替掉了。他直说 iOS 受系统限制体验一般、真机自动化建议用 Android——肯讲短板的贴子比只吹能力的更可信。",
+    "url": "https://www.v2ex.com/t/1266057",
+    "color": "#2563eb"
+  },
+  {
+    "id": "f-1221-memorymix",
+    "who": "pfilzweg",
+    "handle": "pfilzweg",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-19 18:09 UTC",
+    "tag": "家庭场景",
+    "text": "Last Christmas we had a big show of the favorite Photos of my Family members in 2025. I had this Idea to gather 12 photos per person, ~1 Picture per months and turn it into a Slideshow on the TV. For this year, I stepped up the production quality! :)",
+    "cn": "一个家庭照片玩法：每人挑 12 张、大约每月一张，做成电视上的幻灯片，不用账号也不用安装。解决的是「过年家里那块屏幕放什么」——家庭场景里最容易被忽略的小需求。",
+    "url": "https://news.ycombinator.com/item?id=50968128",
+    "color": "#0f766e"
+  },
   {
     "id": "f-1220-circul",
     "who": "yoshiki_oshima",
@@ -299,6 +395,7 @@ window.FEED = [
     url:"https://www.producthunt.com/feed", color:"#0ea5e9"
   }
 ]
+
 
 
 ;

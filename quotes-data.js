@@ -5,8 +5,52 @@
    只增不减，按 id 去重。srcurl 必须能点开到原始出处
    字段：id / who / initials / color / topic / quote / take / src / srcurl
    ============================================================ */
-window.QUOTES_DATE = "2026-12-20";
+window.QUOTES_DATE = "2026-12-21";
 window.QUOTES = [
+  {
+    "id": "q-1221-payperuse",
+    "who": "somid3（Hacker News 首发 Margin）",
+    "initials": "SO",
+    "color": "#4f46e5",
+    "topic": "成本结构",
+    "quote": "I figure the software services of the future will be exactly that: a wrapper that adds a percentage to its costs when billing a user.",
+    "take": "我的看法：这是「一人可做」的另一条路——把最贵的成本留在用户已有的账单上。你的版本不一定要按用量收费，但完全可以让用户自带设备、数据和 API key，你只卖容器和规则。",
+    "src": "Hacker News · Show HN 2026-12-21 · Margin / pay-by-use",
+    "srcurl": "https://news.ycombinator.com/item?id=50983673"
+  },
+  {
+    "id": "q-1220-cash-first",
+    "who": "OPC Report（2026-12-19 Playbook Edition）",
+    "initials": "OP",
+    "color": "#ea580c",
+    "topic": "从需求倒着找",
+    "quote": "This week's playbook is about selling where the money already moves. Not consumers browsing, not developers tinkering — people who are already paying for the problem in wasted hours, wasted inventory, or a workflow that collapses past a few hundred items.",
+    "take": "我的看法：这句话把「从需求倒着找」翻译成了可执行的筛选器——先找已经有人为它付钱或付时间的场景，再写工具。你的医学背景对应的不是泛「大健康」，而是某个科室正在用表格硬扛的那件重复事。",
+    "src": "OPC Report 2026-12-19 · From $589 MRR to $105K Sales",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-19-1600/"
+  },
+  {
+    "id": "q-1220-cost-shift",
+    "who": "OPC Report（2026-12-19 Playbook Edition）",
+    "initials": "OP",
+    "color": "#0f9d6e",
+    "topic": "别替用户付成本",
+    "quote": "The thread that ties them together: none of these founders pays to run their product's core value. The users do, or the calendar does.",
+    "take": "我的看法：不要用自己的钱替用户付核心成本。放到你的窄工具上：用户已有手表、血压计、药盒、API key，你只做读取、解释、提醒那一层；或者让截止日期替你带来需求——复查日、换耗材日、体检前准备。",
+    "src": "OPC Report 2026-12-19 · Verified This Week: Solo AI Apps From $22 a Day to $316K a Month",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-19-1205/"
+  },
+  {
+    "id": "q-1220-median",
+    "who": "OPC Report（2026-12-19 Playbook Edition）",
+    "initials": "OP",
+    "color": "#be123c",
+    "topic": "别拿冠军当基线",
+    "quote": "plan against the median, not the leaderboard; a product that simply holds its revenue in December is outperforming most of the directory",
+    "take": "我的看法：你之前说「做着做着没兴趣、也没有付费场景」，可能有一部分是被冠军叙事晃了眼。367 个产品里，前 7 名涨 $134,000，其余 360 个合计跌 $124,493，中位数一周零变化。先稳住第一批 10 个付费用户，再谈增长。",
+    "src": "OPC Report 2026-12-19 · Verified This Week（Indie Hackers 12-08→12-14 目录数据）",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-19-1205/"
+  },
   {
     "id": "q-1219-cash-vs-mrr",
     "who": "OPC Report（点评 Speel 的 Stripe 数据）",
@@ -190,6 +234,7 @@ window.QUOTES = [
     src:"One Person Company 完全指南", srcurl:"https://www.onepersoncompany.one/tutorials/building-in-public"
   }
 ]
+
 
 
 ;

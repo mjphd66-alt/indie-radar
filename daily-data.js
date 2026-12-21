@@ -5,8 +5,120 @@
    只增不减，越滚越大。插入前按 id/name 去重，避免同一项目重复堆积
    字段与 MORE 一致；grp 用「每日新增」
    ============================================================ */
-window.DAILY_DATE = "2026-12-20";
+window.DAILY_DATE = "2026-12-21";
 window.DAILY = [
+  {
+    "id": "d-1220-cardealertracker",
+    "name": "Car Dealer Tracker",
+    "initials": "CD",
+    "color": "linear-gradient(135deg,#2563eb,#1e40af)",
+    "maker": "Aydan（阿联酋独立 iOS 开发者）",
+    "handle": "",
+    "xurl": "",
+    "url": "",
+    "revenue": "$1,653 MRR / 93 订阅",
+    "revSub": "RevenueCat 直读 12-17 · 近30天 $3,425（+136%）· 累计 $10,619",
+    "evidence": "A",
+    "when": "2026-12-19",
+    "grp": "每日新增",
+    "what": "给独立车商做的离线优先工具：库存、拍卖和整备成本、单车真实净利润、资金账户、团队角色和 CRM 都在一个 App 里，另有语音转工作记录和ChatGPT MCP。17 种语言、175 国购买力平价定价。创始人面板自报 13 个月连续增长（$11→$1,657）、52% 试用转付费、0.29% 退款率、3,831 注册账号。获客 100% 自然流量、$0 广告，主渠道是 App Store 搜索词；网站 Ahrefs DR 只有 8。报告也直说两个风险：创始人正在卖项目，93 订阅就是这种窄赛道的真实天花板。",
+    "tags": [
+      "职业窄切口",
+      "离线优先",
+      "ASO自然搜索",
+      "支付验证",
+      "一人"
+    ],
+    "quote": "the point is that a niche this narrow can only support one or two serious tools, and organic ASO is enough to hold it.",
+    "why": "这是「一个症状一个 App」的 B 端版：不做一个通用 CRM，只做车商每天都要算的那一个数——这辆车到底赚了多少。你的医学背景等价于他的车商经验：先找某个科室每天要算或要查的那一个数。",
+    "learn": "明天就能做的一件事：挑一个你熟悉的角色，把他表格里的列名抄下来当数据模型（报告的作法是先访谈 10 个操作者），再去应用商店搜对应职业词看有没有人占。收入不等于利润：85% 利润率是创始人自报、未审计，15% 商店抽成和窄赛道天花板都是真的。",
+    "src": "OPC Report 2026-12-19 · From $589 MRR to $105K Sales（RevenueCat via TrustMRR 12-17）",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-19-1600/"
+  },
+  {
+    "id": "d-1220-airposture",
+    "name": "AirPosture",
+    "initials": "AP",
+    "color": "linear-gradient(135deg,#0f766e,#115e59)",
+    "maker": "Relja（塞尔维亚，20 岁开发者）",
+    "handle": "",
+    "xurl": "",
+    "url": "",
+    "revenue": "暂无公开收入",
+    "revSub": "形态参考，不是收入案例 · 免费每天 2 小时 + Premium 解锁全部",
+    "evidence": "C",
+    "when": "2026-12-19",
+    "grp": "每日新增",
+    "what": "用 AirPods 的运动传感器做姿势提醒：头前倾两秒就响一声。不需要新硬件、不需要账号，从 r/SideProject 冷启动。报告明确标注为 shape reference，没有任何公开收入数据，不要当成成绩单。",
+    "tags": [
+      "已有硬件",
+      "单一提醒",
+      "健康非医疗",
+      "形态参考",
+      "证据C"
+    ],
+    "quote": "repurposing hardware people already wear into a single-purpose checker costs nothing to distribute (r/SideProject launch) and nothing to run.",
+    "why": "它完全落在你的安全区：只读用户已有的传感器、只提醒、不诊断。而且一次只检查一个变量（头前倾），比「姿势教练全家桶」更像你要的窄工具。",
+    "learn": "找你手边已经有的读数源：手表屏幕、血压计屏幕、药盒。做一个只回答「此刻对不对」的提醒器，先离线跑通再谈订阅。它的收费细节没公开，别学数字，只学把硬件成本转嫁到用户已有设备这一招。",
+    "src": "OPC Report 2026-12-19 · Verified This Week（原始线索 Ezindie Weekly 170）",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-19-1205/"
+  },
+  {
+    "id": "d-1220-morphy",
+    "name": "Morphy",
+    "initials": "MO",
+    "color": "linear-gradient(135deg,#7c3aed,#5b21b6)",
+    "maker": "单人开发者（报告未披露 handle）",
+    "handle": "",
+    "xurl": "",
+    "url": "",
+    "revenue": "$1,176 MRR / 123 订阅",
+    "revSub": "Stripe 经 ODDIG 直读 12-12 · 近30天 $2,370（12-19 同步）· 累计 $3,050",
+    "evidence": "A",
+    "when": "2026-12-19",
+    "grp": "每日新增",
+    "what": "桌面画布，把 Claude Code、Codex、Gemini 等编码 Agent 并排放在一起，每个一个聊天窗；用户接自己的订阅或 API key。画布永久免费，$12/月 Pro 只解除 Agent 和项目数量限制，不解锁功能。2026 年 10 月成立，约两个月做到 $1,176 MRR，MRR +137.2%，平均客单价 $9.56。",
+    "tags": [
+      "用户自带订阅",
+      "卖容器不卖智能",
+      "近零成本",
+      "支付验证",
+      "一人"
+    ],
+    "quote": "Morphy never pays for model tokens — users connect their own Claude, ChatGPT or API plans, so the app's cost base is desktop development and hosting.",
+    "why": "亮点不是 AI，是成本结构：把最贵的那部分成本留在用户已有的账单上。你做健康或家庭窄工具时可以照搬——用户已有设备、已有数据、已有 key，你只卖容器加规则那一层。",
+    "learn": "列出你替用户付的每月成本（API、数据、存储），逐项问能不能挪走。定价学它：免费版完整可用，付费版只解除次数限制。收入不等于利润：报告说获客渠道在付费墙后，增长机制并未验证，别把 +137% 当承诺。",
+    "src": "OPC Report 2026-12-19 · Verified This Week（ODDIG Stripe 数据 12-12）",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-19-1205/"
+  },
+  {
+    "id": "d-1220-chatgptprotools",
+    "name": "ChatGPT Pro Tools",
+    "initials": "CP",
+    "color": "linear-gradient(135deg,#be123c,#9f1239)",
+    "maker": "Nikita Suiazov（乌克兰，单人）",
+    "handle": "",
+    "xurl": "",
+    "url": "",
+    "revenue": "$589 MRR / 110 订阅",
+    "revSub": "Paddle 经 TrustMRR 直读 12-18 · 近30天 $1,455（+23%）· 累计 $4,931",
+    "evidence": "A",
+    "when": "2026-12-19",
+    "grp": "每日新增",
+    "what": "浏览器扩展，专修 ChatGPT 自己做不好的历史记录：到几百个会话后 Recents 就不好用，它补了搜索、日期与标签筛选、批量操作、AI Tags，还有私密笔记、保存回复和 PDF/DOCX/Markdown/JSON 导出。Chrome 商店 4.7/5、约 3,000 用户。免费安装，$4.99/月、$49.99/年、$99.99 买断三档。",
+    "tags": [
+      "大厂盲点",
+      "小额付费",
+      "支付验证",
+      "平台风险",
+      "一人"
+    ],
+    "quote": "the risk is structural — OpenAI can ship native history management any quarter.",
+    "why": "这是「盯着大厂做不好、但暂时不会优先修的地方」的样板，而且收入小到真实：一个月 $1,455，够当副业地板。风险同样直白：平台下一次更新就可能抹掉你。",
+    "learn": "把同一招用在健康数据 App 上：大厂健康 App 的导出、对比、提醒往往做得很差，但别碰诊断和用药。给自己定一条退出规则——官方原生一补上，就把它当现金牛处理，而不是十年资产。收入不等于利润。",
+    "src": "OPC Report 2026-12-19 · From $589 MRR to $105K Sales（Paddle via TrustMRR 12-18）",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-19-1600/"
+  },
   {
     "id": "d-1219-fieldbend",
     "name": "Field Bend",
@@ -539,6 +651,7 @@ window.DAILY = [
     src:"什么值得做 067 期（TrustMRR 曲线）", srcurl:"https://stringers.io/demo/article/067.html"
   }
 ]
+
 
 
 ;
