@@ -3,6 +3,11 @@
 *.bak
 candidates.json
 today.json
+audio/*.parts/
+audio/gen.log
+audio/*.mp3.part
+rebuild_fixlife.py
+fetch_err.txt
 
 # 系统文件
 .DS_Store
