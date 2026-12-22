@@ -5,8 +5,143 @@
    只增不减，越滚越大。插入前按 id/name 去重，避免同一项目重复堆积
    字段与 MORE 一致；grp 用「每日新增」
    ============================================================ */
-window.DAILY_DATE = "2026-12-21";
+window.DAILY_DATE = "2026-12-22";
 window.DAILY = [
+  {
+    "id": "d-1222-freesavevideo",
+    "name": "freesavevideo",
+    "initials": "FSV",
+    "color": "linear-gradient(135deg,#059669,#047857)",
+    "maker": "BambooYang",
+    "handle": "",
+    "xurl": "",
+    "url": "",
+    "revenue": "¥3000/月",
+    "revSub": "创始人自报：微信支付积分包+会员、海外 Polar",
+    "evidence": "B",
+    "when": "2026-12-22",
+    "grp": "每日新增",
+    "what": "今天 08:33 刚发的中文一手访谈。原文：「日新增 / 日活：40 / 150 月活：3000 注册用户：8000 ... 收入方面，目前主要尝试积分充值和会员订阅。国内接入了微信支付积分包和会员，海外接入 Polar 支付。月入 3000。」产品是 2025 年 10 月上线的在线视频保存工具。",
+    "tags": [
+      "内容工具",
+      "中文圈",
+      "SEO",
+      "订阅制"
+    ],
+    "quote": "不要用广告、跳转和复杂流程消耗用户。",
+    "why": "今天唯一一条带完整运营数字的中文一手：8 个月、8000 注册、3000 月活、月入 3000。更关键的是他手上还有「食品成份速查」(yumcheck.online)——配料表查询，正好是你列过的拍照识别可验证方向。同一个人在拥挤赛道做干净版本，同时用窄工具试水。",
+    "learn": "国内微信支付 + 海外 Polar 的双通道收款，是你这种一人开发者可以直接照抄的收钱结构。另外他明确说「真正超值的功能不是又支持一个平台，而是把失败率、保存体验、批量流程兼容性做到稳定」——把稳定性当卖点，比堆功能更适合窄工具。",
+    "src": "独立开发前线 · 欧维访谈 BambooYang",
+    "srcurl": "https://yeyulingfeng.com/a/516324.html"
+  },
+  {
+    "id": "d-1222-one4home",
+    "name": "One4Home",
+    "initials": "O4H",
+    "color": "linear-gradient(135deg,#7c3aed,#6d28d9)",
+    "maker": "Vuk Andric",
+    "handle": "",
+    "xurl": "",
+    "url": "https://play.google.com/store/apps/details?id=com.one4studio.one4home",
+    "revenue": "≥$100K/月（估算）",
+    "revSub": "什么值得做按榜单名次与安装量估算，非本人披露",
+    "evidence": "C",
+    "when": "2026-12-21",
+    "grp": "每日新增",
+    "what": "什么值得做 12-21 数据卡原文：「不到三个月装了 14 万次，在德国、巴西的『个性化』畅销榜排到第 6。」免费无广告的 Android 桌面启动器，Pro 卖年订阅与买断。",
+    "tags": [
+      "Android",
+      "个性化",
+      "迁移窗口",
+      "内容变付费"
+    ],
+    "quote": "我 2020 年就有了 One4Home 的想法，但找不到愿意一起做的开发者，只好等着。今年我自己把它写了出来。",
+    "why": "做了 16 年图标包的人，把自己攒的内容库变成桌面启动器的付费点。他不是从零找需求，而是把手上已有的内容资产往下游做成「容器」——这是你缺的『从需求倒着找』的反面：从已有资产正着找。",
+    "learn": "抓住头部产品出事的窗口（Nova Launcher 停更被卖），做迁移导入和「X 替代品」页面接人。这个打法可以套到任何你熟悉的品类。但注意证据是 C 级：月入数字是估算，照做前先核实。",
+    "src": "什么值得做 Stringers",
+    "srcurl": "https://stringers.io/apps/play_com.one4studio.one4home.html"
+  },
+  {
+    "id": "d-1222-cyberjourney",
+    "name": "赛博西游",
+    "initials": "CYX",
+    "color": "linear-gradient(135deg,#dc2626,#b91c1c)",
+    "maker": "史炳诚（团队 3 人）",
+    "handle": "",
+    "xurl": "",
+    "url": "",
+    "revenue": "¥200,000 发行预付款",
+    "revSub": "一次性预付款，非月收入；团队累计投入 60 万+",
+    "evidence": "B",
+    "when": "2026-12-21",
+    "grp": "每日新增",
+    "what": "东方财富 12-21 报道原文：「今年六七月份，史炳诚的团队正式签约发行商，并获得了一笔20万元的发行预付款。这也是团队创业以来获得的第一笔正式收入。」Steam 已有 1.2 万愿望单、海外约 30%，计划 2027-01-26 发行。",
+    "tags": [
+      "中文圈",
+      "Steam",
+      "一人公司",
+      "AI编程"
+    ],
+    "quote": "刚开始代码还基本上是纯手写，最近的话，代码基本上就是AI写完，我检查一下，然后修复bug就可以用了。",
+    "why": "3 人小队把 60 万成本和 9 个月押在一个 Steam 单机游戏上，反复打磨四个版本才签下发行商。这不是你的「一人窄工具」路径，但『AI 写代码、人工成本仍是大头』是大实话——AI 降低的是代码成本，不是美术、音乐和机会成本。",
+    "learn": "提醒自己：你的优势是「一人可做、能收到钱」，别被高投入故事带偏。可借鉴的是他们按发行商反馈迭代的方法——把外部反馈当成产品方向的校准器。",
+    "src": "中国经营报 / 东方财富",
+    "srcurl": "https://finance.eastmoney.com/a/202612213960162673.html"
+  },
+  {
+    "id": "d-1222-satisfy",
+    "name": "Satisfy",
+    "initials": "SAT",
+    "color": "linear-gradient(135deg,#0891b2,#0e7490)",
+    "maker": "未披露（什么值得做拆解）",
+    "handle": "",
+    "xurl": "",
+    "url": "",
+    "revenue": "$2.99 买断",
+    "revSub": "上架两天进 13 个区付费榜；收入未披露",
+    "evidence": "C",
+    "when": "2026-12",
+    "grp": "每日新增",
+    "what": "什么值得做原文：「把折叠屏的铰链当玩具卖 $2.99：Satisfy 上架两天进了 13 个区的付费榜，但它押的是一扇正在关上的窗。」iPhone Duo 窗口期开了两周，几百个 App 挤进来。",
+    "tags": [
+      "iOS",
+      "时机窗口",
+      "买断制",
+      "窄玩具"
+    ],
+    "quote": "等下一扇窗，而不是挤这一扇。",
+    "why": "这是「一个症状一个 App」的极端样本：只玩折叠屏铰链，买断 2.99，靠新硬件开售头两三周冲榜。爆发快、长尾短，不适合当长期收入模型。",
+    "learn": "真正该学的是它的选题材标准——「让达人十几秒就能拍出一条」。做健康/育儿窄工具时同样要问：这个功能能不能被一条短视频讲清楚？但别学它押窗口，你要的是复购。",
+    "src": "什么值得做 Stringers",
+    "srcurl": "https://stringers.io/apps/ios_6821710782.html"
+  },
+  {
+    "id": "d-1222-a7sbuilder",
+    "name": "A7s Builder",
+    "initials": "A7S",
+    "color": "linear-gradient(135deg,#ea580c,#c2410c)",
+    "maker": "刘小排",
+    "handle": "bourneliu66",
+    "xurl": "",
+    "url": "https://github.com/A7s-AI/a7s-builder",
+    "revenue": "A7s Analytics $9/月起",
+    "revSub": "模板免费开源，收入来自分析工具与赞助返佣",
+    "evidence": "B",
+    "when": "2026-12-18",
+    "grp": "每日新增",
+    "what": "什么值得做拆解原文：「别人卖 $299，我免费开源」——把登录、支付、订阅、积分、多语言、SEO 全配好的 AI SaaS 建站模板开源，5 天推到 600 星。你 12-14 已收藏过全文。",
+    "tags": [
+      "中文圈",
+      "开源获客",
+      "Agent",
+      "方法论"
+    ],
+    "quote": "让 Agent 自己读到流量来源、流失步骤、低转化页面和各渠道收入数据，形成增长闭环。",
+    "why": "你关注刘小排的方法论，这条值得看的是钱怎么回来：模板本身免费，但默认接自家的 A7s Analytics（$9/月起），访客 ID 传进三家支付做收入归因，加上赞助商带 ref 的默认配置返佣。免费是获客，不是商业模式。",
+    "learn": "这是「从需求倒着找」的好示范——他先想清楚「每个用 Builder 上线的站都是 Analytics 的潜在付费客户」，再决定把模板免费。你做窄工具时也该问：这个免费工具的上游或下游，有没有一个能收钱的位置？",
+    "src": "什么值得做 Stringers（你 12-14 已收藏全文）",
+    "srcurl": "https://stringers.io/github/gh_A7s-AI__a7s-builder.html"
+  },
   {
     "id": "d-1220-cardealertracker",
     "name": "Car Dealer Tracker",
@@ -651,6 +786,7 @@ window.DAILY = [
     src:"什么值得做 067 期（TrustMRR 曲线）", srcurl:"https://stringers.io/demo/article/067.html"
   }
 ]
+
 
 
 

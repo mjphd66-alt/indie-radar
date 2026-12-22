@@ -5,8 +5,104 @@
    字段：id / who / handle / platform / when / text(原文) / cn(中文) / url / color / tag
    只增不减，按 id 去重。text 尽量保留原帖原话，cn 是中文提要。
    ============================================================ */
-window.FEED_DATE = "2026-12-21";
+window.FEED_DATE = "2026-12-22";
 window.FEED = [
+  {
+    "id": "f-1222-beachcomb",
+    "who": "fredcal",
+    "handle": "fredcal",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-22 00:51 UTC",
+    "tag": "独立开发圈",
+    "text": "Show HN: Beachcomb – a feed of independent web pages",
+    "cn": "一个专门收集独立网页的 feed——不是算法推荐，而是把人自己做的网站聚在一起。你做的灵感雷达本质也是这件事：先喂饱一手动态，再谈观点。",
+    "url": "https://news.ycombinator.com/item?id=51000061",
+    "color": "#4f46e5"
+  },
+  {
+    "id": "f-1222-tts",
+    "who": "mesmertech",
+    "handle": "mesmertech",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-22 00:48 UTC",
+    "tag": "音频工具",
+    "text": "Show HN: 600-1200x realtime TTS, 0.7 MB. Distilled KokoroTTS",
+    "cn": "蒸馏后的 KokoroTTS 只有 0.7MB，实时合成速度 600–1200 倍。你给收藏文章配中文音频一直要靠在线合成，这种端侧小模型意味着「朗读」可以完全本地、离线跑。",
+    "url": "https://news.ycombinator.com/item?id=51000025",
+    "color": "#0891b2"
+  },
+  {
+    "id": "f-1222-bamboo",
+    "who": "BambooYang（独立开发前线访谈）",
+    "handle": "",
+    "platform": "独立开发前线 · 欧维访谈",
+    "when": "2026-12-22 08:33",
+    "tag": "中文一手",
+    "text": "我是 BambooYang，独立开发者，主要做 Web 全栈和后端服务。除了 freesavevideo，其他正在进行的项目还有 无痛学习(nopainstudy.top)、食品成份速查(yumcheck.online)、帮你找东西(finditbuddy.online)",
+    "cn": "今天早上刚发的中文一手访谈。他主做视频下载站 freesavevideo，月入 3000；更值得注意的是他手上还有「食品成份速查」——配料表查询，正好是你偏好的拍照识别可验证方向，而且是中文圈同类人正在做。",
+    "url": "https://yeyulingfeng.com/a/516324.html",
+    "color": "#0f9d6e"
+  },
+  {
+    "id": "f-1222-deducle",
+    "who": "Gluncho",
+    "handle": "Gluncho",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-21 19:14 UTC",
+    "tag": "习惯打卡",
+    "text": "Hi HN, I made a small daily game. Every day there's one question about something that really happened. You read a few clues, then you have 60 seconds and one try to type the answer. There's a hint after 30 seconds. It's free, no ads, no sign-up. I built it alone and I'm not a designer, so any feedback is welcome: too easy, too hard, confusing, ugly, anything.",
+    "cn": "一天一题、60 秒、一次机会、30 秒给提示；免费、无广告、无注册。一个人做的「每日一题」窄工具，机制简单到不需要教程——和你做习惯打卡类工具的产品形态几乎一样。",
+    "url": "https://news.ycombinator.com/item?id=50995322",
+    "color": "#7c3aed"
+  },
+  {
+    "id": "f-1222-webxtract",
+    "who": "tk90",
+    "handle": "tk90",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-21 18:54 UTC",
+    "tag": "窄工具",
+    "text": "Overall I like the idea of deploying tiny models for specific tasks that can run incredibly cheaply on CPU and for free, rather than paying a large LLM for it.",
+    "cn": "他训了一个 99KB 的小模型，只做「从乱 HTML 里抽文章」一件事，跑在浏览器里约 4.7ms、准确率提升 90%。单一任务、极低成本、不依赖大模型——这是「一个症状一个 App」在 AI 时代的等价物。",
+    "url": "https://news.ycombinator.com/item?id=50994974",
+    "color": "#ea580c"
+  },
+  {
+    "id": "f-1222-newsnest",
+    "who": "Lucifix2",
+    "handle": "Lucifix2",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-21 19:30 UTC",
+    "tag": "独立开发圈",
+    "text": "Since it's not that difficult to build an application with the help of AI these days, I decided to build my own. I had the idea, I just needed to make it work.",
+    "cn": "嫌每天翻好几个网站太费时、又不想被 Google News 的算法牵着走，他自己做了自托管的 NewsNest，用 AI 给每篇文章打相关度、把同一事件的不同报道聚成一组。你的雷达在做同一件事，可以直接抄「同事件聚合」这个思路。",
+    "url": "https://news.ycombinator.com/item?id=50995615",
+    "color": "#be123c"
+  },
+  {
+    "id": "f-1222-investige",
+    "who": "investori",
+    "handle": "investori",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-21 17:23 UTC",
+    "tag": "窄工具",
+    "text": "I'd welcome feedback on the site, and on how to grow a site in a small language.",
+    "cn": "格鲁吉亚语的个人理财站：1010 个金融词条、22 门课 203 节课、14 个计算器、2774 只股票数据，全免费、不注册。小语种+窄人群+工具集合，是腰部样本里最容易被忽略的一类。",
+    "url": "https://news.ycombinator.com/item?id=50993629",
+    "color": "#0369a1"
+  },
+  {
+    "id": "f-1222-lakebrowser",
+    "who": "Lake Browser（Product Hunt 产品页自述）",
+    "handle": "",
+    "platform": "Product Hunt",
+    "when": "2026-12-22",
+    "tag": "隐私本地",
+    "text": "Private iPhone browser where your data + AI stays on device",
+    "cn": "iPhone 上的隐私浏览器，数据和 AI 都留在设备上，今天 PH 榜上 80 upvote。iOS + 本地处理 + 隐私，和你偏好的「拍照识别可验证的东西」是同一套信任逻辑。",
+    "url": "https://www.producthunt.com/products/lake-browser",
+    "color": "#059669"
+  },
   {
     "id": "f-1221-margin",
     "who": "somid3",
@@ -395,6 +491,7 @@ window.FEED = [
     url:"https://www.producthunt.com/feed", color:"#0ea5e9"
   }
 ]
+
 
 
 

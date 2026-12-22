@@ -5,8 +5,52 @@
    只增不减，按 id 去重。srcurl 必须能点开到原始出处
    字段：id / who / initials / color / topic / quote / take / src / srcurl
    ============================================================ */
-window.QUOTES_DATE = "2026-12-21";
+window.QUOTES_DATE = "2026-12-22";
 window.QUOTES = [
+  {
+    "id": "q-1222-tinymodel",
+    "who": "tk90",
+    "initials": "TK",
+    "color": "#ea580c",
+    "topic": "窄工具",
+    "quote": "Overall I like the idea of deploying tiny models for specific tasks that can run incredibly cheaply on CPU and for free, rather than paying a large LLM for it.",
+    "take": "这就是你说的「一个症状一个 App」在 AI 时代的版本——不做大而全的助手，只把一件事做到 99KB、4.7ms、零成本。你做配料表识别时也该问：这件事真的需要大模型吗？",
+    "src": "Show HN: webxtract · Hacker News",
+    "srcurl": "https://news.ycombinator.com/item?id=50994974"
+  },
+  {
+    "id": "q-1222-idea",
+    "who": "Lucifix2",
+    "initials": "LF",
+    "color": "#be123c",
+    "topic": "从需求倒着找",
+    "quote": "I had the idea, I just needed to make it work.",
+    "take": "这句话点破了你和大家的区别——缺的从来不是执行力，是那个「自己每天真的会用的 idea」。NewsNest 作者是因为自己每天要翻好几个网站才做的，你做雷达也是同一件事。别再从赛道列表里挑题了。",
+    "src": "Show HN: NewsNest · Hacker News",
+    "srcurl": "https://news.ycombinator.com/item?id=50995615"
+  },
+  {
+    "id": "q-1222-nobads",
+    "who": "BambooYang",
+    "initials": "BY",
+    "color": "#059669",
+    "topic": "收钱与体验",
+    "quote": "不要用广告、跳转和复杂流程消耗用户。",
+    "take": "他月入 3000、8000 注册用户，靠的是微信支付积分包和 Polar 订阅，不是广告。你之前说「做着做着没兴趣，也没有付费场景」——这条给了个朴素答案：付费场景就是你替用户省掉的那点麻烦。",
+    "src": "独立开发前线访谈 BambooYang（2026-12-22）",
+    "srcurl": "https://yeyulingfeng.com/a/516324.html"
+  },
+  {
+    "id": "q-1222-ailabor",
+    "who": "史炳诚",
+    "initials": "SBC",
+    "color": "#dc2626",
+    "topic": "AI 编程的真相",
+    "quote": "刚开始代码还基本上是纯手写，最近的话，代码基本上就是AI写完，我检查一下，然后修复bug就可以用了。",
+    "take": "下一句才是重点——人工成本仍是大头，美术、音乐、外包一个都省不掉。对一人开发者是好消息：你本来就付不起这些，所以别比体量，比谁更快收到第一笔钱。",
+    "src": "中国经营报 / 东方财富（2026-12-21）",
+    "srcurl": "https://finance.eastmoney.com/a/202612213960162673.html"
+  },
   {
     "id": "q-1221-payperuse",
     "who": "somid3（Hacker News 首发 Margin）",
@@ -234,6 +278,7 @@ window.QUOTES = [
     src:"One Person Company 完全指南", srcurl:"https://www.onepersoncompany.one/tutorials/building-in-public"
   }
 ]
+
 
 
 
