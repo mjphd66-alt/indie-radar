@@ -293,6 +293,23 @@
   .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rose);margin-right:7px;box-shadow:0 0 0 4px var(--rose-soft);vertical-align:middle;animation:pulse 2s infinite}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 4px var(--rose-soft)}50%{box-shadow:0 0 0 7px rgba(225,29,72,.06)}}
   .live-updated{font-size:12px;color:var(--muted);white-space:nowrap}
+  /* ---- 四步决策地图：全站骨架 ---- */
+  .roadmap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin:2px 0 22px;box-shadow:var(--shadow)}
+  .roadmap-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .roadmap-hd h3{font-size:14px;font-weight:750;margin:0}
+  .roadmap-hd p{font-size:12px;color:var(--muted);margin:0}
+  .roadmap-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .rm-step{border:1px solid var(--border);border-radius:11px;padding:12px 13px;background:var(--surface-2);cursor:pointer;transition:transform .12s,border-color .12s}
+  .rm-step:hover{transform:translateY(-2px);border-color:var(--primary-line)}
+  .rm-step .rm-n{font-size:11px;font-weight:750;letter-spacing:.5px}
+  .rm-step .rm-t{font-size:14px;font-weight:750;margin:3px 0 5px}
+  .rm-step .rm-d{font-size:11.5px;color:var(--muted);line-height:1.5;margin:0 0 9px}
+  .rm-step .rm-go{display:flex;flex-wrap:wrap;gap:5px}
+  .rm-step .rm-go span{font-size:11px;font-weight:650;padding:3px 8px;border-radius:20px;background:var(--surface);border:1px solid var(--border);color:var(--text)}
+  .rm-step.s1 .rm-n{color:var(--sky)} .rm-step.s2 .rm-n{color:var(--amber)}
+  .rm-step.s3 .rm-n{color:var(--green)} .rm-step.s4 .rm-n{color:var(--rose)}
+  .roadmap-foot{font-size:11.5px;color:var(--faint);margin:11px 2px 0;line-height:1.6}
+  @media(max-width:760px){.roadmap-steps{grid-template-columns:repeat(2,1fr)}}
   .live-filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
   .live-feed{position:relative;padding-left:22px;margin-bottom:30px}
   .live-feed::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--border)}
@@ -584,6 +601,41 @@
         <div class="stat"><b id="dailyNum">—</b><span>每日新增</span></div>
       </div>
     </section>
+
+    <!-- ===== 四步决策地图：全站骨架 ===== -->
+    <div class="roadmap">
+      <div class="roadmap-hd">
+        <h3>你现在卡在哪一步？</h3>
+        <p>点对应板块直接跳过去 · 这四步是全站唯一的骨架，其它板块都挂在下面</p>
+      </div>
+      <div class="roadmap-steps">
+        <div class="rm-step s1" data-go="ideas">
+          <div class="rm-n">STEP 1</div>
+          <div class="rm-t">找痛点</div>
+          <p class="rm-d">先问再动手。从真实抱怨倒着找，别从赛道列表挑题。</p>
+          <div class="rm-go"><span>抱怨→方向</span><span>全领域案例</span><span>排行榜</span></div>
+        </div>
+        <div class="rm-step s2" data-go="copy">
+          <div class="rm-n">STEP 2</div>
+          <div class="rm-t">做最小</div>
+          <p class="rm-d">AI 几天出原型。抄现成结构，只做一个功能。</p>
+          <div class="rm-go"><span>抄思路</span><span>工具导航</span><span>怎么扒信息</span></div>
+        </div>
+        <div class="rm-step s3" data-go="feed">
+          <div class="rm-n">STEP 3</div>
+          <div class="rm-t">收到钱</div>
+          <p class="rm-d">先拿到 10 个付费用户，再谈完善。看别人怎么收第一笔。</p>
+          <div class="rm-go"><span>今日灵感</span><span>案例库</span><span>我存的好文</span></div>
+        </div>
+        <div class="rm-step s4" data-go="masters">
+          <div class="rm-n">STEP 4</div>
+          <div class="rm-t">滚雪球</div>
+          <p class="rm-d">复制、提价、攒判断力。每转一圈都比上次强。</p>
+          <div class="rm-go"><span>高手心法</span><span>观点碰撞</span><span>创业心法局</span></div>
+        </div>
+      </div>
+      <p class="roadmap-foot">你过去的项目大多卡在「找痛点」就跳去做产品——所以做着做着没兴趣、也没有付费场景。往下的一手动态流是每天的真实外部信号；这张地图是让你把信号挂上去的骨架。</p>
+    </div>
 
     <!-- ===== 一手动态流：进来第一眼看到 ===== -->
     <div class="feed-section-head" style="margin-top:4px">
