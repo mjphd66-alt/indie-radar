@@ -5,8 +5,52 @@
    只增不减，按 id 去重。srcurl 必须能点开到原始出处
    字段：id / who / initials / color / topic / quote / take / src / srcurl
    ============================================================ */
-window.QUOTES_DATE = "2026-12-22";
+window.QUOTES_DATE = "2026-12-23";
 window.QUOTES = [
+  {
+    "id": "q-1223-jenna",
+    "who": "Jenna（Shipamax 联合创始人）",
+    "initials": "JN",
+    "color": "#7c3aed",
+    "topic": "从需求倒着找",
+    "quote": "It's really easy to get carried away building - especially nowadays. I started building skills for myself as I went along and have now published them on an MCP server.",
+    "take": "这句话几乎是你过去 10 个仓库的病历：不是不会做，是太容易一头扎进做。她把「先杀掉哪个点子」直接做成 $15/个的收费工具——把你自己缺的那一步，反过来卖给别人。",
+    "src": "Show HN: SkillRabbit · Hacker News",
+    "srcurl": "https://news.ycombinator.com/item?id=51013390"
+  },
+  {
+    "id": "q-1223-yunzheng",
+    "who": "允正（@咖啡布丁pudding）",
+    "initials": "YZ",
+    "color": "#dc2626",
+    "topic": "没有付费场景",
+    "quote": "忙活好几个月，算下来只赚了不到50元。而做这些小工具消耗了19亿token，我前后充值了380元。",
+    "take": "91 万用户、49.22 元。流量和收入之间隔的不是努力，是付费场景。做免费小游戏拿平台广告分成，和你做的「一个症状一个 App」压根不是同一门生意——别用用户数安慰自己。",
+    "src": "AI故事计划 · 腾讯新闻 2026-12-23",
+    "srcurl": "https://news.qq.com/rain/a/20261223A06SCA00"
+  },
+  {
+    "id": "q-1223-goodie",
+    "who": "MakerGain · Goodie AI 深度报告",
+    "initials": "MG",
+    "color": "#0f9d6e",
+    "topic": "付费墙与留存",
+    "quote": "货架前的焦虑，确实能被装进一套 0 到 100 分的订阅模具里。只是下次再有人站在零食区、付完钱却盯着白屏发愁时，那个分数能不能让人留下来续费，商店页至今还没给出答案。",
+    "take": "收第一笔钱靠付费墙，收第二笔钱靠结果可信。它没公开模型准确率、不给手动修正入口、付费后卡白屏——这三处正是你做中文版配料表工具可以直接拉开差距的地方。",
+    "src": "拍张配料表才能看分数：Goodie AI 把结果锁进付费墙",
+    "srcurl": "https://makergain.com/zh/reports/goodie-ai-profile/"
+  },
+  {
+    "id": "q-1223-kbrisso",
+    "who": "kbrisso",
+    "initials": "KB",
+    "color": "#be123c",
+    "topic": "从痛点倒着做",
+    "quote": "After 20 years of meetups, I'm done watching Meetup hold the organizers lists hostage and keep raising the price.",
+    "take": "最稳的选题不是想出来的，是自己被坑了 20 年之后忍不了了。你有医学背景和育儿场景，那些「我明明知道该记什么、却没人给我做干净」的小麻烦，才是真需求。",
+    "src": "Show HN: Meetify.sh · Hacker News",
+    "srcurl": "https://news.ycombinator.com/item?id=51018456"
+  },
   {
     "id": "q-1222-tinymodel",
     "who": "tk90",
@@ -278,6 +322,7 @@ window.QUOTES = [
     src:"One Person Company 完全指南", srcurl:"https://www.onepersoncompany.one/tutorials/building-in-public"
   }
 ]
+
 
 
 

@@ -5,8 +5,104 @@
    字段：id / who / handle / platform / when / text(原文) / cn(中文) / url / color / tag
    只增不减，按 id 去重。text 尽量保留原帖原话，cn 是中文提要。
    ============================================================ */
-window.FEED_DATE = "2026-12-22";
+window.FEED_DATE = "2026-12-23";
 window.FEED = [
+  {
+    "id": "f-1223-yunzheng",
+    "who": "允正（@咖啡布丁pudding）· AI故事计划一手自述",
+    "handle": "咖啡布丁pudding",
+    "platform": "AI故事计划 · 腾讯新闻",
+    "when": "2026-12-23",
+    "tag": "中文一手",
+    "text": "做的10款小工具里，只有一款拿到了广告分成，一共38.03元。我又点开另一个入驻的小游戏平台，本月收益11.19元。忙活好几个月，算下来只赚了不到50元。而做这些小工具消耗了19亿token，我前后充值了380元。",
+    "cn": "今天最扎心的中文一手：9 款小工具累计 91 万人使用、最火一款 43 万用户，总收入 49.22 元。这不是能力问题，是从一开始就没设计付费场景——正好是你反复说的「做着做着没兴趣、没有付费场景」的镜像。",
+    "url": "https://news.qq.com/rain/a/20261223A06SCA00",
+    "color": "#dc2626"
+  },
+  {
+    "id": "f-1223-pscanf",
+    "who": "pscanf",
+    "handle": "pscanf",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-22 23:08 UTC",
+    "tag": "育儿家庭",
+    "text": "I've made this for my 84-yo almost-tech-illiterate dad (whom I set up with Xubuntu, which is actually a great distro for people like him). It seems to be working well for him, so I thought to make a more polished open source version.",
+    "cn": "给 84 岁几乎不会用电脑的父亲做的极简远程技术支持工具（Cyrano），自己用着顺手才开源。典型的「先给自己家人解决一个具体麻烦」，一个症状一个 App 的家庭版样本。",
+    "url": "https://news.ycombinator.com/item?id=51015424",
+    "color": "#0f9d6e"
+  },
+  {
+    "id": "f-1223-xiaojenna",
+    "who": "Jenna（Shipamax 联合创始人）",
+    "handle": "xiaojenna",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-22 20:58 UTC",
+    "tag": "从需求倒着找",
+    "text": "Hi HN, I'm Jenna. I co-founded Shipamax (YC W17). We sold the company Nov 22 and I left my job in July and have been trying out different business ideas since around Sept. As I've been ideating, I wanted a framework to help me cut through some of my own bias. It's really easy to get carried away building - especially nowadays. ... The first conversation is free, then it's $15 for a single idea or $15/month.",
+    "cn": "卖掉公司后自己试错点子，干脆把「该杀掉哪个点子」做成 17 个 MCP 技能，帮人 sharpen 问题、设计客户访谈与验证实验；首轮免费，之后 $15/个想法或 $15/月。她把「从需求倒着找」本身做成了收钱工具。",
+    "url": "https://news.ycombinator.com/item?id=51013390",
+    "color": "#7c3aed"
+  },
+  {
+    "id": "f-1223-emmanueltsakpo",
+    "who": "emmanueltsakpo",
+    "handle": "emmanueltsakpo",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-22 20:34 UTC",
+    "tag": "育儿家庭",
+    "text": "I've been experimenting with AI safety for kids and kept wondering about how to make it safe for them. Barth is an open-source AI that let's parents approve what their kid can discuss with LLM",
+    "cn": "给家长一个白名单：孩子能跟大模型聊什么，先由父母批准。育儿 + 规则查询，不做诊断不做治疗，正好落在你划定的「健康但非医疗」边界内。",
+    "url": "https://news.ycombinator.com/item?id=51012970",
+    "color": "#0891b2"
+  },
+  {
+    "id": "f-1223-honestly",
+    "who": "Aleksandar Blazhev / Scott Davidson Jr. / Kalvin Kazemi",
+    "handle": "scott_davidson_jr",
+    "platform": "Product Hunt · 当日第 1 名",
+    "when": "2026-12-23",
+    "tag": "可验证信息",
+    "text": "Trust is missing from online shopping. Shop Honestly is a free Chrome extension that brings real product opinions from Reddit, TikTok, YouTube & Instagram to product pages. Ads, sponsored content, and AI-generated posts are labeled so you can find honest opinions in one click.",
+    "cn": "把分散在社媒里的真实评价直接叠到购物页，并标出广告、赞助和 AI 生成内容。和「拍照识别配料表」是同一个产品逻辑：在用户做决策的那一秒，把可验证的信息摆到眼前。",
+    "url": "https://www.producthunt.com/products/honestly",
+    "color": "#ea580c"
+  },
+  {
+    "id": "f-1223-kbrisso",
+    "who": "kbrisso",
+    "handle": "kbrisso",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-23 04:41 UTC",
+    "tag": "独立开发圈",
+    "text": "It's a lower-cost Meetup alternative where organizers keep their member emails, can export their data any time, and never see an ad. I will never sell your data. After 20 years of meetups, I'm done watching Meetup hold the organizers lists hostage and keep raising the price.",
+    "cn": "自己办了 20 年 meetup 被平台反复涨价、扣住成员名单，干脆做了低价替代品 Meetify.sh：组织者随时可导出数据、无广告、不卖数据。从自己被坑的具体痛点倒着做，一人可交付。",
+    "url": "https://news.ycombinator.com/item?id=51018456",
+    "color": "#be123c"
+  },
+  {
+    "id": "f-1223-desktopentree",
+    "who": "desktopentree",
+    "handle": "desktopentree",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-22 17:23 UTC",
+    "tag": "医学背景",
+    "text": "For some reason we couldn't find easy access to unbiased, non-medical questionnaires that helped aspiring medical professionals decide which specialty best fits them based on how they like to work and their personality. ... The specialty quiz is 72 questions, takes about 15 minutes, and ranks 39 specialties.",
+    "cn": "72 道题、15 分钟、给 39 个医学专科排序，明确强调「non-medical」，只问你喜欢怎样的工作、不考医学知识。医学背景 + 不做诊断治疗，这类「规则/问卷→结果」窄工具正是你的舒适区。",
+    "url": "https://news.ycombinator.com/item?id=51009977",
+    "color": "#4f46e5"
+  },
+  {
+    "id": "f-1223-yoaviram",
+    "who": "yoaviram",
+    "handle": "yoaviram",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-22 17:53 UTC",
+    "tag": "育儿家庭",
+    "text": "This holiday season, among the latest phones, tablets, smart-watches, game consoles and other shiny new devices, did you consider how to help your child to use these amazing technologies in a healthy, safe and productive way? ... Yet while a driving license came with tests and rules, as a society we do nothing to guide our kids into digital adulthood.",
+    "cn": "把孩子第一次拿智能手机类比成考驾照：有规则、有测试、有陪跑，而不是把家长一个人丢在焦虑里。育儿家庭方向里「一套规则 + 进度记录」的产品切口。",
+    "url": "https://news.ycombinator.com/item?id=51010468",
+    "color": "#059669"
+  },
   {
     "id": "f-1222-beachcomb",
     "who": "fredcal",
@@ -491,6 +587,7 @@ window.FEED = [
     url:"https://www.producthunt.com/feed", color:"#0ea5e9"
   }
 ]
+
 
 
 

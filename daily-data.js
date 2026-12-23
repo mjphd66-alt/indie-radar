@@ -5,8 +5,144 @@
    只增不减，越滚越大。插入前按 id/name 去重，避免同一项目重复堆积
    字段与 MORE 一致；grp 用「每日新增」
    ============================================================ */
-window.DAILY_DATE = "2026-12-22";
+window.DAILY_DATE = "2026-12-23";
 window.DAILY = [
+  {
+    "id": "d-1223-goodieai",
+    "name": "Goodie AI",
+    "initials": "GD",
+    "color": "linear-gradient(135deg,#059669,#047857)",
+    "maker": "Fantera Technologies Ltd",
+    "handle": "",
+    "xurl": "",
+    "url": "https://apps.apple.com/us/app/goodie-ai-check-groceries/id6741483227",
+    "revenue": "$10,000/月",
+    "revSub": "whatsthe.app · RevenueCat 核验历史快照 MRR；3,859 份活跃订阅，挂牌价 $250,000",
+    "evidence": "A",
+    "when": "2026-12-23 复核（数据截至 2026-09，收录 2026-12-20）",
+    "grp": "每日新增",
+    "what": "拍食品配料表或扫码，按用户预设的纯素、无麸质、低 FODMAP、肠道健康、增肌等饮食目标，把配料翻译成皮肤光泽、情绪、健身增益、环保影响四个维度的 0–100 分；分析结果必须订阅解锁。美区周付约 $4.99 到年付 $69.99 多档。MakerGain 原文：「Goodie AI 把超市或网购时核对配料表的麻烦，压成按个人饮食目标给出的皮肤光泽、情绪、健身增益与环保影响 0–100 分，并用「分析结果必须订阅」直接收钱。」",
+    "tags": [
+      "拍照识别配料表",
+      "健康非医疗",
+      "订阅制",
+      "腰部样本",
+      "付费墙"
+    ],
+    "quote": "拍张配料表才能看分数：Goodie AI 把结果锁进付费墙，网购还得自己截屏",
+    "why": "昨天 BambooYang 的 yumcheck.online 还是中文同行在试水，今天这个就是同一方向已经收到钱的证据：不改行为、不记餐，只做「买单前看一眼配料表」，核验快照 MRR 约 $10,000、3,859 份活跃订阅，还在以 $250,000 挂牌。它替你验证了「拍照识别可验证信息 + 一人可做 + 能收钱」这条链路不是想象。",
+    "learn": "可直接抄的是三个动作：只锁一个场景（货架前的 3 秒决策）、把结果压成一个可解释的分数、把分析结果放在硬付费墙后。要避的坑也很明确——它没公开模型与准确率、没给手动修正入口、多档内购说不清、有付费后白屏投诉，还有用户想删扫描记录却不能。中文版把「结果可核对 + 可手动改 + 扫描记录可删」做干净，就是差异化。",
+    "src": "MakerGain · Gain 279 / Goodie AI 深度报告",
+    "srcurl": "https://makergain.com/zh/reports/goodie-ai-profile/"
+  },
+  {
+    "id": "d-1223-snaptest",
+    "name": "SnapTest",
+    "initials": "ST",
+    "color": "linear-gradient(135deg,#2563eb,#1d4ed8)",
+    "maker": "SnapTest",
+    "handle": "",
+    "xurl": "",
+    "url": "https://www.snaptestapp.com/",
+    "revenue": "$13,138 MRR",
+    "revSub": "TrustMRR · RevenueCat API 实时核验，累计 $202,913，截至 2026-12-20",
+    "evidence": "A",
+    "when": "2026-12-23 复核（收录 2026-12-20）",
+    "grp": "每日新增",
+    "what": "iOS/iPadOS 学习应用：拍下手写笔记或上传 PDF，立刻生成带连胜与提示的四选一闯关题，没有自建题库。免费有限体验 + 周付 $4.99 / 年付 $39.99，经 RevenueCat 收款。MakerGain 原文：「拍手写笔记或传 PDF 生成游戏化 AI 测验题的 iOS/iPadOS 学习应用」",
+    "tags": [
+      "拍照识别",
+      "习惯连胜",
+      "周付订阅",
+      "窄工具"
+    ],
+    "quote": "拍张手写笔记就能闯关刷题，这个没题库的英文小应用凭什么留住 1,331 份付费订阅？",
+    "why": "它把「拍照识别」和「连胜打卡」两个你偏好的机制焊在一个动作里，还用周付 $4.99 降低第一次掏钱的门槛；1,331 份付费订阅、MRR $13,138 是实时核验数字，不是创始人自报。腰部样本，规模刚好是一个人能管的。",
+    "learn": "拍照只是入口，真正让人续费的是「拍完立刻有反馈 + 连胜别断」。你做习惯/戒瘾打卡或育儿记录时，可以照抄这个结构：把用户输入压缩到一次拍照，把回访理由做成一条连胜，再用周付而不是年付先把第一笔钱收到。",
+    "src": "MakerGain · Gain 280 / TrustMRR 核验",
+    "srcurl": "https://makergain.com/zh/cases/snaptest/"
+  },
+  {
+    "id": "d-1223-yunzheng",
+    "name": "允正的 9 款 AI 小工具",
+    "initials": "YZ",
+    "color": "linear-gradient(135deg,#dc2626,#b91c1c)",
+    "maker": "允正（@咖啡布丁pudding）",
+    "handle": "咖啡布丁pudding",
+    "xurl": "",
+    "url": "https://news.qq.com/rain/a/20261223A06SCA00",
+    "revenue": "¥49.22（累计）",
+    "revSub": "当事人自述：平台广告分成 38.03 元 + 11.19 元；同期充值 380 元、消耗 19 亿 token",
+    "evidence": "B",
+    "when": "2026-12-23",
+    "grp": "每日新增",
+    "what": "今天发布的中文一手自述。28 岁河南五线小城会计辞职做 AI 小游戏，9 款小工具累计 91 万人使用、最火一款 43 万用户、打开 200 多万次，但只有一款拿到广告分成，全年总收入 49.22 元。原文：「有流量却变不了现，这种落差不只发生在我身上。」",
+    "tags": [
+      "中文一手",
+      "反面样本",
+      "没有付费场景",
+      "广告分成"
+    ],
+    "quote": "忙活好几个月，算下来只赚了不到50元。而做这些小工具消耗了19亿token，我前后充值了380元。",
+    "why": "这是照见你自己过去 10 个仓库的一面镜子：做得出来、有人用，但没人为它掏钱。它和同一天的 Goodie AI 放在一起看特别清楚——差的不是流量，是「谁在什么时刻愿意付钱」这一层设计。",
+    "learn": "别再用「先做出来再说」骗自己。平台广告分成是给流量定价，不是给解决问题定价；一个人要收到钱，得在动手前先写清楚：用户在哪一秒最焦虑、那一秒能解锁什么、多少钱。91 万用户换 49.22 元，这个比例就是没设计付费场景的代价。",
+    "src": "AI故事计划 · 腾讯新闻 2026-12-23",
+    "srcurl": "https://news.qq.com/rain/a/20261223A06SCA00"
+  },
+  {
+    "id": "d-1223-skillrabbit",
+    "name": "SkillRabbit",
+    "initials": "SR",
+    "color": "linear-gradient(135deg,#7c3aed,#6d28d9)",
+    "maker": "Jenna（Shipamax 联合创始人）",
+    "handle": "xiaojenna",
+    "xurl": "https://news.ycombinator.com/item?id=51013390",
+    "url": "https://skillrabbit.ai/",
+    "revenue": "$15/想法 · $15/月",
+    "revSub": "创始人 Show HN 自报定价，未公开流水",
+    "evidence": "B",
+    "when": "2026-12-22 20:58 UTC",
+    "grp": "每日新增",
+    "what": "Shipamax（YC W17）联合创始人卖掉公司后自己连续试错点子，把「该杀掉哪个想法」做成挂在 Claude 上的 MCP 服务，共 17 个技能，覆盖锐化问题、设计客户访谈、验证实验，并跟踪每个点子的进展。首轮对话免费，之后 $15 单个想法或 $15/月。原文：「It's really easy to get carried away building - especially nowadays.」",
+    "tags": [
+      "从需求倒着找",
+      "方法论",
+      "MCP",
+      "独立开发"
+    ],
+    "quote": "It's really easy to get carried away building - especially nowadays.",
+    "why": "她卖的不是功能，正是你自我诊断出的缺口「从需求倒着找」。而且定价极轻：$15 一次，不需要融资、不需要团队、不需要长留存，一个人就能收钱。",
+    "learn": "你不需要做一个「创业验证 Agent」跟她竞争；能把她这 17 个技能里的「客户访谈问题清单」抽出来，套到自己的配料表 / 打卡选题上，先花 10 分钟问 3 个真实用户「上次为这类事掏钱是什么时候」，比再开一个仓库有用。",
+    "src": "Show HN: SkillRabbit · Hacker News",
+    "srcurl": "https://news.ycombinator.com/item?id=51013390"
+  },
+  {
+    "id": "d-1223-wpconvert",
+    "name": "WPConvert.ai",
+    "initials": "WP",
+    "color": "linear-gradient(135deg,#0891b2,#0e7490)",
+    "maker": "WPConvert.ai",
+    "handle": "",
+    "xurl": "",
+    "url": "https://makergain.com/zh/cases/wpconvert-ai/",
+    "revenue": "$2,209 MRR",
+    "revSub": "TrustMRR 核验，数据截至 2026-12-22；2026-12-23 收录",
+    "evidence": "A",
+    "when": "2026-12-23",
+    "grp": "每日新增",
+    "what": "把做好的前端网页转成可编辑的 WordPress Elementor 页面，省掉给客户重新搭一遍的时间；但改导航仍需逐页操作。MakerGain 原文：「把做好的网页交给 WordPress 客户，最费时的可能是把页面重新搭一遍。」",
+    "tags": [
+      "窄工具",
+      "B2B小单",
+      "TrustMRR核验",
+      "腰部样本"
+    ],
+    "quote": "一次迁站和长期接单的人，愿意为哪几步付费？",
+    "why": "今天新收录的最小腰部样本之一：$2,209 MRR，功能只解决「一次转换」这一个明确痛点，甚至连没做完的环节（改导航）都直说。证据是支付流水核验，不是自报。",
+    "learn": "窄工具不必功能闭环才收钱——只要那一刀切在用户最烦的步骤上就有人付。反过来看你自己：配料表拍照识别不必先做全品类数据库，能把「拍一张中文配料表→列出过敏原和添加糖」这一步做稳，就已经是可收费的那一刀。",
+    "src": "MakerGain · Gain 287 / TrustMRR",
+    "srcurl": "https://makergain.com/zh/cases/wpconvert-ai/"
+  },
   {
     "id": "d-1222-freesavevideo",
     "name": "freesavevideo",
@@ -786,6 +922,7 @@ window.DAILY = [
     src:"什么值得做 067 期（TrustMRR 曲线）", srcurl:"https://stringers.io/demo/article/067.html"
   }
 ]
+
 
 
 
