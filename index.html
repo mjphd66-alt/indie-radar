@@ -567,6 +567,7 @@
     </div>
     <nav>
       <button data-tab="feed" class="active">今日灵感</button>
+      <button data-tab="mentor" style="color:#0d9488;font-weight:700">🎯 我的项目 · 导师诊断</button>
       <button data-tab="links" style="color:#0891b2;font-weight:700">🧭 工具导航</button>
       <button data-tab="copy">抄思路</button>
       <button data-tab="domains">全领域案例</button>
@@ -587,6 +588,36 @@
 </header>
 
 <main class="wrap">
+
+  <!-- ============ MENTOR TAB (GITHUB 深度绑定) ============ -->
+  <div id="tab-mentor" class="hidden">
+    <section class="hero" style="padding-bottom:16px">
+      <span class="eyebrow"><span class="dot"></span> 绑定你的 GitHub · 每天随雷达自动更新</span>
+      <h1>你的家底，<em>和下一步该押哪一张牌</em></h1>
+      <p id="mentorHeadline"></p>
+    </section>
+    <div class="feed-section-head">
+      <div><h2>① GitHub 今日脉搏</h2><p>只列真实提交，不编进度</p></div>
+      <span class="live-updated" id="mentorDate">—</span>
+    </div>
+    <div class="idea-list" id="mentorPulse"></div>
+    <div class="feed-section-head">
+      <div><h2>② 项目组合 · 按战略优先级</h2><p>主线先跑通，存量只留资产，不开新坑</p></div>
+    </div>
+    <div class="projects" id="mentorPortfolio"></div>
+    <div class="feed-section-head">
+      <div><h2>③ 主线五问诊断</h2><p>抱怨 → 竞品 → 钱从哪一秒来 → 为什么是我 → 未来会怎么样</p></div>
+    </div>
+    <div class="idea-list" id="mentorFiveQ"></div>
+    <div class="feed-section-head">
+      <div><h2>④ 未来项目路线图</h2><p>每个候选都带启动触发条件，没到条件不动手</p></div>
+    </div>
+    <div class="templates" id="mentorRoadmap"></div>
+    <div class="feed-section-head">
+      <div><h2>⑤ 今天该做的三件事</h2><p>导师不画饼，只给能验证的动作</p></div>
+    </div>
+    <div class="idea-list" id="mentorNext"></div>
+  </div>
 
   <!-- ============ FEED TAB (DEFAULT) ============ -->
   <div id="tab-feed">
@@ -648,7 +679,7 @@
     <div class="feed-banner">
       <div class="fb-text">
         <b>每天自动更新 · 只增不减 · 每天早上 9 点</b>
-        <span><b>在线版：<a href="https://mjphd66-alt.github.io/indie-radar/" target="_blank" rel="noopener">mjphd66-alt.github.io/indie-radar</a></b>　手机、别的电脑打开就能看，每天更新后自动同步。每天新抓到的案例插到最前面，原来的一个都不删——案例库只会越滚越大。除了每天自动更新，你随时可以让我再批量补一批，或顺着「排行榜」里那 11 个真实榜单自己挖。现在共 8 个板块：今日灵感、抄思路、全领域案例、排行榜、抱怨→方向、高手心法、观点碰撞、案例库，内容都分「原文原话 + 我的看法」两层。想改频率跟我说一声即可。</span>
+        <span><b>在线版：<a href="https://mjphd66-alt.github.io/indie-radar/" target="_blank" rel="noopener">mjphd66-alt.github.io/indie-radar</a></b>　手机、别的电脑打开就能看，每天更新后自动同步。每天新抓到的案例插到最前面，原来的一个都不删——案例库只会越滚越大。除了每天自动更新，你随时可以让我再批量补一批，或顺着「排行榜」里那 11 个真实榜单自己挖。现在共 9 个板块：今日灵感、我的项目·导师诊断、抄思路、全领域案例、排行榜、抱怨→方向、高手心法、观点碰撞、案例库，内容都分「原文原话 + 我的看法」两层。想改频率跟我说一声即可。</span>
       </div>
       <button class="fb-btn" id="setupPushBtn">了解定期推送</button>
     </div>
@@ -1004,6 +1035,7 @@
 <!-- 外部数据文件（主逻辑只读不写） -->
 <script src="daily-data.js"></script>
 <script src="feed-data.js"></script>
+<script src="mentor-data.js"></script>
 <script src="links-data.js"></script>
 <script src="domains-data.js"></script>
 <script src="rankings-data.js"></script>
@@ -2208,7 +2240,23 @@ function renderLinks(){
         </a>`).join("")}</div>
     </section>`).join("");
 }
-function renderFeed(){renderLiveFilters();renderLive();renderLinks();renderProjectFilters();renderProjects();renderQuoteFilters();renderQuotes();renderClassics();renderTemplates();renderCopyFilters();renderCopyFeed();renderDomainFilters();renderDomainFeed();renderRankFilters();renderRankFeed();renderIdeaFilters();renderIdeaFeed();renderMasters();renderDebates();renderSaved();}
+function renderMentor(){
+  const M=window.MENTOR; if(!M)return;
+  const e=esc;
+  const box=(title,meta,body,url)=>`<div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px">`
+    +`<div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><b style="font-size:15px">${e(title)}</b>`
+    +(meta?`<span style="font-size:12px;color:#0d9488;font-weight:600">${e(meta)}</span>`:"")
+    +(url?`<a href="${e(url)}" target="_blank" rel="noopener" style="font-size:12px;color:#0d9488;margin-left:auto">打开 ↗</a>`:"")
+    +`</div><p style="margin:6px 0 0;font-size:13px;line-height:1.75;color:var(--muted)">${e(body)}</p></div>`;
+  const hl=$("#mentorHeadline"); if(hl)hl.textContent=M.headline;
+  const dt=$("#mentorDate"); if(dt)dt.textContent="更新至 "+M.date;
+  const pulse=$("#mentorPulse"); if(pulse)pulse.innerHTML=(M.pulse||[]).map(p=>box(p.date+" · "+p.repo,"GitHub 提交",p.note,p.url)).join("");
+  const port=$("#mentorPortfolio"); if(port)port.innerHTML=(M.portfolio||[]).map(p=>box(p.name,p.role+" · "+p.state,p.desc,p.url)).join("");
+  const five=$("#mentorFiveQ"); if(five)five.innerHTML=(M.fiveQ||[]).map(q=>box(q.q,"",q.a)).join("");
+  const road=$("#mentorRoadmap"); if(road)road.innerHTML=(M.roadmap||[]).map(r=>box(r.name,r.trigger+" · "+r.effort,r.why)).join("");
+  const next=$("#mentorNext"); if(next)next.innerHTML=(M.next||[]).map((n,i)=>box("第 "+(i+1)+" 件","",n)).join("");
+}
+function renderFeed(){renderMentor();renderLiveFilters();renderLive();renderLinks();renderProjectFilters();renderProjects();renderQuoteFilters();renderQuotes();renderClassics();renderTemplates();renderCopyFilters();renderCopyFeed();renderDomainFilters();renderDomainFeed();renderRankFilters();renderRankFeed();renderIdeaFilters();renderIdeaFeed();renderMasters();renderDebates();renderSaved();}
 
 function renderFilters(){
   const cats=["全部",...new Set(CASES.map(c=>c.cat))];
@@ -2218,7 +2266,7 @@ function renderFilters(){
 }
 function switchTab(tab){
   state.tab=tab;
-  ["feed","copy","domains","rankings","ideas","masters","debate","council","cases","guide","links","favs","saved"].forEach(t=>$("#tab-"+t).classList.toggle("hidden",t!==tab));
+  ["feed","mentor","copy","domains","rankings","ideas","masters","debate","council","cases","guide","links","favs","saved"].forEach(t=>$("#tab-"+t).classList.toggle("hidden",t!==tab));
   $$("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
   if(tab==="favs")renderFavs();
   if(tab==="cases")renderCases();
