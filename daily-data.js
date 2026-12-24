@@ -5,8 +5,146 @@
    只增不减，越滚越大。插入前按 id/name 去重，避免同一项目重复堆积
    字段与 MORE 一致；grp 用「每日新增」
    ============================================================ */
-window.DAILY_DATE = "2026-12-23";
+window.DAILY_DATE = "2026-12-24";
 window.DAILY = [
+  {
+    "id": "d-1224-bookwitch",
+    "name": "BookWitch",
+    "initials": "BW",
+    "color": "linear-gradient(135deg,#059669,#047857)",
+    "maker": "独立创始人（未公开姓名）",
+    "handle": "",
+    "xurl": "",
+    "url": "https://bookwitch.io",
+    "revenue": "$6,619/30天",
+    "revSub": "TrustMRR Stripe 核验 12-19~21：MRR $3,340，累计 $13,968；30 天 179.6K 真实访客，环比 +244.8%（收入非利润）",
+    "evidence": "A",
+    "when": "2026-12-23 报告 / 数据截至 12-21",
+    "grp": "每日新增",
+    "what": "给小说作者用的 AI 写作工作区：核心是 Story Bible（人物、地点、阵营、物件），每句 AI 建议以 diff 形式由作者逐条接受/编辑/拒绝，可导出 Kindle EPUB 与 KDP 印刷 PDF。获客靠一整套「单任务免费小工具」——角色名生成器、大纲生成器，大多免注册，吃长尾写作者搜索。OPC Report 原文：「single-task web tools — character name generators, plot outline builders — free, mostly without signup. They rank for long-tail writer searches, solve one immediate problem, and the writers who need persistence graduate to the paid workspace where their Story Bible lives.」",
+    "tags": [
+      "免费工具漏斗",
+      "海外美元",
+      "一人可做",
+      "持久化付费",
+      "证据A"
+    ],
+    "quote": "免费单任务工具负责找到人，「需要把结果留下来」那一秒才是收费点",
+    "why": "这是你 Supper Swap 缺的那一半的正面样本：你已经有免注册、离线、三个单任务免费页（晚餐计划 / 食材抵扣 / 包装比价），feedback.html 甚至在问 $5 意愿，但用户答完 Yes 没有地方付钱。BookWitch 用 Stripe 核验的 $6,619/30 天证明「免费小工具 → 付费留存物」这条结构在海外真能收到美元。",
+    "learn": "能抄的是两步：① 免费工具继续免注册、一页一功能，别加账号墙；② 把付费品定义成「可反复拿走的成品」而非「看一次的结果」——你的对应物就是四周 20 顿离线清单 PDF。别抄的是它的订阅工作区与未公开的转化率；你已跑通 Waffo 一次性买断 + build_delivery.py 自动交付，用 $5 买断验证第一笔钱更轻。",
+    "src": "OPC Report · Side Income From Boring Niches",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-23-0958"
+  },
+  {
+    "id": "d-1224-storelight",
+    "name": "StoreLight",
+    "initials": "SL",
+    "color": "linear-gradient(135deg,#0284c7,#0369a1)",
+    "maker": "miskov",
+    "handle": "miskov",
+    "xurl": "https://www.indiehackers.com/miskov",
+    "url": "https://storelight.dev/en",
+    "revenue": "$19 一次性",
+    "revSub": "创始人 12-23 一手自述：12/17–23 共 37 次访问、2 个新账号、1 人付费；AI 成本约 $0.26，广告 $0（收入非利润）",
+    "evidence": "B",
+    "when": "2026-12-23",
+    "grp": "每日新增",
+    "what": "把普通应用截图做成一整套 App Store 上架图并写商店文案。第一个付费用户在免费导出一套后，注册一小时就付 $19 升级 Pro，又翻译成 10 种语言导出三次；另一位注册 8 分钟后打开结账页却没付。miskov 原文：「37 visits (some are probably mine); 2 new accounts, and both built a set; 1 paid; the other opened checkout 8 minutes after signing up and left.」",
+    "tags": [
+      "买断",
+      "第一笔钱",
+      "转化可观测",
+      "海外美元",
+      "证据B"
+    ],
+    "quote": "37 次访问里 1 人付 $19：小数字比大叙事更能指导明天改哪一行",
+    "why": "你昨天刚给包装比价加了「购买后回访」并把 UTC 日期回传到 Supper Swap 后端，方向对了，但还看不到「按钮点击 → 结账点击 → 成交」。StoreLight 这张 37/2/1 的账单，正是你现在最该补齐的那张表。",
+    "learn": "照他的做法给三个免费页各记 3 个数：完成任务、结账点击、成交。还有一个细节值得抄：他把「预览是免费的」直接写在按钮旁边，并记按钮点击——你的 feedback.html 也该明确告诉用户免费工具永久免费，$5 只买四周离线包，别让人以为被套路。",
+    "src": "Indie Hackers · I got my first paying user and I have no idea where they came from",
+    "srcurl": "https://www.indiehackers.com/post/i-got-my-first-paying-user-and-i-have-no-idea-where-they-came-from-4zJBg2Whts9dxnBtDofL"
+  },
+  {
+    "id": "d-1224-ekto",
+    "name": "ekto",
+    "initials": "EK",
+    "color": "linear-gradient(135deg,#0d9488,#0f766e)",
+    "maker": "Anthony Ho（一人自筹）",
+    "handle": "",
+    "xurl": "",
+    "url": "https://apps.apple.com/us/app/live-translator-ekto/id6740196773",
+    "revenue": "$6,644/30天",
+    "revSub": "TrustMRR 接入 App Store 记录，截至 12-23 同步：近 30 天 $6,644，可查期间合计 $42,463；已扣退款未扣苹果佣金（收入非利润）",
+    "evidence": "A",
+    "when": "2026-12-24 收录 / 数据截至 12-23",
+    "grp": "每日新增",
+    "what": "美区 iOS 实时翻译字幕应用：外语讲座里听众自己开字幕，讲者也能发一条 Live Link 让最多 100 人各选语言。商店提供 30 分钟免费预览，之后 Unlimited PRO 按周、月（约 $34.99）、季或年（约 $199）订阅。MakerGain 原文：「美区商店提供 30 分钟免费预览，之后可按周、月、季或年订阅。」一人用 Swift/SwiftUI 自筹经营，2025 年 1 月创立。",
+    "tags": [
+      "免费预览",
+      "美区App Store",
+      "一人可做",
+      "单一场景",
+      "证据A"
+    ],
+    "quote": "30 分钟免费预览之后才订阅：先把「这场讲座听半截」的难受做出来",
+    "why": "它和 BookWitch 给的是同一条定律的两种写法：免费必须框在一个明确、够用的小样本里（30 分钟 / 一个单任务），付费放在「还想继续」那一秒。你的 Supper Swap 也已把免费框在三顿/五顿晚饭，缺的同样只是后面那道门。",
+    "learn": "可以直接抄「30 分钟免费预览」这种诚实边界——别把免费工具做成看似全功能、实则没处付钱。要注意它的硬伤：设备休眠会打断字幕、长译文挡行，商店评论明说修好才买年付；免费工具本身必须稳，用户才会信付费包。",
+    "src": "MakerGain · Gain 296 ekto",
+    "srcurl": "https://makergain.com/zh/reports/ekto-live-translation/"
+  },
+  {
+    "id": "d-1224-realtyops",
+    "name": "RealtyOps",
+    "initials": "RO",
+    "color": "linear-gradient(135deg,#ea580c,#c2410c)",
+    "maker": "Robert Colavito / Caio Pimenta",
+    "handle": "",
+    "xurl": "",
+    "url": "https://makergain.com/zh/reports/realtyops-contract-deadlines/",
+    "revenue": "$1,485 MRR",
+    "revSub": "TrustMRR Stripe 核验 12-23：累计 $32,605，3 份活跃订阅，近 30 天与 MRR 均约 $1,485；Solo $29/月、团队 $295/月起（收入非利润）",
+    "evidence": "A",
+    "when": "2026-12-24 收录 / 数据截至 12-23",
+    "grp": "每日新增",
+    "what": "佛州房产经纪人上传已签合同，AI 提取验房、融资、过户截止日，经纪人核对后进入团队日历，提前 7 天和 3 天提醒。免费审查页先免费查 3 份合同并标出逾期与条款缺口；付费从 Solo $29/月到让全门店共用一个工作区的 $295/月起。MakerGain 原文：「读出日期只要几分钟，跟到过户却可能要几周。RealtyOps 把收费的理由放在后半段。」",
+    "tags": [
+      "垂直行业",
+      "免费试3份",
+      "美元定价",
+      "证据A"
+    ],
+    "quote": "免费查 3 份合同，收费放在「要跟几周、要给全团队用」的后半段",
+    "why": "这是今天五问里「钱从哪一秒来」切得最干净的一个：把免费框在一次性动作（3 份），把钱放在持续与协作（全门店跟单）。对应你的 Supper Swap：免费算一次购物清单，钱放在「整月 20 顿都能离线拿走」。",
+    "learn": "先给一个不需要注册就能做完的小样本（3 份合同 / 14 个 tortilla 例子），再卖「覆盖一整个周期」的成品。别学它加供应商广告位这种与你无关的二阶收入。",
+    "src": "MakerGain · Gain 293 RealtyOps",
+    "srcurl": "https://makergain.com/zh/reports/realtyops-contract-deadlines/"
+  },
+  {
+    "id": "d-1224-poket",
+    "name": "poket.cam（反面地板）",
+    "initials": "PK",
+    "color": "linear-gradient(135deg,#64748b,#475569)",
+    "maker": "独立创始人（未公开姓名）",
+    "handle": "",
+    "xurl": "",
+    "url": "https://poket.cam",
+    "revenue": "$111/30天",
+    "revSub": "TrustMRR 12-21 核验：30 天 123.6K 真实访客，Stripe 收入 $111（+3.2%），MRR $100（收入非利润）",
+    "evidence": "A",
+    "when": "2026-12-23 报告 / 数据截至 12-21",
+    "grp": "每日新增",
+    "what": "拍立得风格拍照 App，ASO、Instagram、Threads、TikTok 全渠道都做了，30 天 123.6K 真实访客，Stripe 只收到 $111。OPC Report 原文：「The founder’s own channel tags — app store optimization, SEO, Instagram, Threads, TikTok — prove distribution was never the problem. Monetization was.」",
+    "tags": [
+      "反面样本",
+      "无付费场景",
+      "流量不等于钱",
+      "证据A"
+    ],
+    "quote": "123.6K 访客收 $111：分发从来不是问题，没有收费脊梁才是",
+    "why": "它和你过去 10 个仓库里「有用户、没付费场景」的那一类最像：做得出、也有人用，就是没在意图最强的那一秒放收款入口。同一份报告里 BookWitch 用相近访客量收 $6,619，差了近 60 倍。",
+    "learn": "别再以增加功能或再开一个新仓库来解这个死结。今天唯一要动的是给 Supper Swap 装付款入口，并记下结账点击；一个 $5 按钮比再来 10 万访客更有信息量。",
+    "src": "OPC Report · Side Income From Boring Niches",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-23-0958"
+  },
   {
     "id": "d-1223-goodieai",
     "name": "Goodie AI",
@@ -922,6 +1060,7 @@ window.DAILY = [
     src:"什么值得做 067 期（TrustMRR 曲线）", srcurl:"https://stringers.io/demo/article/067.html"
   }
 ]
+
 
 
 

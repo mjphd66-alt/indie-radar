@@ -5,8 +5,104 @@
    字段：id / who / handle / platform / when / text(原文) / cn(中文) / url / color / tag
    只增不减，按 id 去重。text 尽量保留原帖原话，cn 是中文提要。
    ============================================================ */
-window.FEED_DATE = "2026-12-23";
+window.FEED_DATE = "2026-12-24";
 window.FEED = [
+  {
+    "id": "f-1224-miskov",
+    "who": "miskov · StoreLight 创始人",
+    "handle": "miskov",
+    "platform": "Indie Hackers",
+    "when": "2026-12-23",
+    "tag": "一手收入",
+    "text": "The day I published it, someone signed up. That person: uploaded 8 screenshots, built a set and exported it for free; paid $19 for Pro an hour after signing up; translated the set into 10 languages and exported three more times. Cost of this customer so far: about $0.26 in AI calls, $0 in ads. December 17 to 23, bots filtered out: 37 visits (some are probably mine); 2 new accounts, and both built a set; 1 paid; the other opened checkout 8 minutes after signing up and left. 18 visits were direct and 7 came from Reddit.",
+    "cn": "一个独行者把第一笔钱摊开给你看：37 次访问、2 个账号、1 人注册一小时后付 $19 Pro，AI 成本 $0.26、广告 $0；另一个人注册 8 分钟后打开结账页就走了。这才是可对照的真实转化，不是「上线即爆」。",
+    "url": "https://www.indiehackers.com/post/i-got-my-first-paying-user-and-i-have-no-idea-where-they-came-from-4zJBg2Whts9dxnBtDofL",
+    "color": "#059669"
+  },
+  {
+    "id": "f-1224-opcbookwitch",
+    "who": "OPC Report · BookWitch 核验",
+    "handle": "OPC Report",
+    "platform": "OPC Report",
+    "when": "2026-12-23",
+    "tag": "免费工具漏斗",
+    "text": "A fiction-writers’ AI editor grew its 30-day Stripe revenue +245% month-over-month by giving away tiny free tools and charging for the real workspace. Rolling 30 days as of December 21: $6,619 — up 244.8% month-over-month — with MRR at $3,340 and $13,968 collected all-time. TrustMRR measured 179.6K real visitors over 30 days.",
+    "cn": "BookWitch 用「免注册的单任务免费小工具」接长尾搜索，把需要保存设定的作者导进付费工作区；Stripe 核验 30 天 $6,619、环比 +244.8%、MRR $3,340。和 Supper Swap 的三页免费工具是同一副骨架，只多了一段付费去处。",
+    "url": "https://opcreport.cn/opc-report-2026-12-23-0958",
+    "color": "#4f46e5"
+  },
+  {
+    "id": "f-1224-mediquest",
+    "who": "jsw548 · Show HN 本人发布",
+    "handle": "jsw548",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-24 04:46 UTC",
+    "tag": "Show HN · 症状",
+    "text": "Show HN: MediQuest – Zero-login visual symptom map to prep for doctor visits",
+    "cn": "零登录、用可视化症状地图帮人准备看医生。原帖无正文，仅记录作者本人当天发布的产品与定位：海外同赛道正在往「免注册 + 单一场景」收窄，和你的离线免注册工具同一思路。",
+    "url": "https://news.ycombinator.com/item?id=51033339",
+    "color": "#dc2626"
+  },
+  {
+    "id": "f-1224-tummy",
+    "who": "biswajitkar01 · Show HN 本人发布",
+    "handle": "biswajitkar01",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-23 18:24 UTC",
+    "tag": "Show HN · 育儿",
+    "text": "Show HN: Tummy: A local-first iOS baby tracker with WebRTC P2P and iCloud sync",
+    "cn": "本地优先（local-first）的 iOS 育儿追踪器，用 WebRTC P2P 加 iCloud 同步。育儿记录是你方向之一，海外同行的卖点已经从「云端账号」转向「数据先留在自己设备上」。",
+    "url": "https://news.ycombinator.com/item?id=51026822",
+    "color": "#7c3aed"
+  },
+  {
+    "id": "f-1224-moosetools",
+    "who": "jvxiao · Show HN 本人发布",
+    "handle": "jvxiao",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-24 06:59 UTC",
+    "tag": "Show HN · 免注册",
+    "text": "Show HN: MooseTools – Free page SEO and technical health checker (no signup)",
+    "cn": "免费页面 SEO 与技术健康检查，标题直接把「no signup」当卖点。今天 Show HN 前排连续出现零登录工具，印证「先免注册解决一下」已是海外窄工具的默认门槛。",
+    "url": "https://news.ycombinator.com/item?id=51034311",
+    "color": "#0284c7"
+  },
+  {
+    "id": "f-1224-benefitpredict",
+    "who": "timothycrosley · Show HN 本人发布",
+    "handle": "timothycrosley",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-24 00:33 UTC",
+    "tag": "Show HN · 可核对",
+    "text": "Hi HN! I've been working the last few weeks on benefitpredict.org. This project aims to make all the negotiated healthcare prices and marketplace plan info in the US easy to utilize both for consumers and machines. Please try it out and let me know what you think.",
+    "cn": "把美国协商医疗价格与医保计划数据做成人和机器都能用的开放数据。海外「可验证信息」的底层做法不是堆 AI 评分，而是把原始出处公开、可机读——这正是你做配料表规则卡时可借的信任结构。",
+    "url": "https://news.ycombinator.com/item?id=51031236",
+    "color": "#0d9488"
+  },
+  {
+    "id": "f-1224-danny",
+    "who": "Danny Postma · MakerGain Maker 082",
+    "handle": "Headlime",
+    "platform": "MakerGain",
+    "when": "2026-12-24 收录",
+    "tag": "买断与订阅",
+    "text": "Headlime brought in more than 60,000 US dollars in its first few weeks. Most of that came from a limited-time offer for a single upfront payment. Danny Postma 想把一本 19 美元的电子书改成按月收费的工具。首版大半销售额却来自买断。直到他用 GPT-3 重做文案生成器，订阅才成了这段生意的主角。",
+    "cn": "Headlime 头几周超 $60,000 的销售大半来自一次性买断，不是订阅。这对你是个正面证据：$5 一次性离线包不是「低级模式」，而是先收到第一笔美元最顺的形状。",
+    "url": "https://makergain.com/en/makers/danny-postma",
+    "color": "#d97706"
+  },
+  {
+    "id": "f-1224-bhanu",
+    "who": "Bhanu Teja Pachipulusu · MakerGain Maker 080",
+    "handle": "SiteGPT / Feather",
+    "platform": "MakerGain",
+    "when": "2026-12-24 收录",
+    "tag": "免费工具引流",
+    "text": "SiteGPT 首日不设免费版、等 Paddle 审了数周，后来在产品之外铺近 50 个免费工具承接搜索",
+    "cn": "先用付费墙验证、再铺近 50 个免费工具承接搜索流量。和 BookWitch 互为镜像：免费工具不是赠品，是长尾获客的入口矩阵。",
+    "url": "https://makergain.com/zh/makers/bhanu-teja-pachipulusu/",
+    "color": "#9333ea"
+  },
   {
     "id": "f-1223-yunzheng",
     "who": "允正（@咖啡布丁pudding）· AI故事计划一手自述",
@@ -587,6 +683,7 @@ window.FEED = [
     url:"https://www.producthunt.com/feed", color:"#0ea5e9"
   }
 ]
+
 
 
 

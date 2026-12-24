@@ -5,8 +5,52 @@
    只增不减，按 id 去重。srcurl 必须能点开到原始出处
    字段：id / who / initials / color / topic / quote / take / src / srcurl
    ============================================================ */
-window.QUOTES_DATE = "2026-12-23";
+window.QUOTES_DATE = "2026-12-24";
 window.QUOTES = [
+  {
+    "id": "q-1224-opcspine",
+    "who": "OPC Report",
+    "initials": "OP",
+    "color": "#4f46e5",
+    "topic": "收费脊梁",
+    "quote": "Traffic without a spine that captures intent is just a server bill.",
+    "take": "同一份报告给了硬对照：poket.cam 30 天 123.6K 真实访客，只收 $111；BookWitch 179.6K 访客收 $6,619。差距不在流量，在有没有把「此刻的意图」接到付款按钮。你的 Supper Swap 三页免费工具现在正的正是前者的位置。",
+    "src": "OPC Report · Side Income From Boring Niches（2026-12-23）",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-23-0958"
+  },
+  {
+    "id": "q-1224-bookwitchfunnel",
+    "who": "OPC Report · BookWitch 拆解",
+    "initials": "BW",
+    "color": "#059669",
+    "topic": "钱从哪一秒来",
+    "quote": "single-task web tools — character name generators, plot outline builders — free, mostly without signup. They rank for long-tail writer searches, solve one immediate problem, and the writers who need persistence graduate to the paid workspace where their Story Bible lives.",
+    "take": "把这句话里的「Story Bible」换成「four-week offline pack」，就是你 Supper Swap 的施工图：免费算清一次，付费发生在「我要把结果留下来、反复用」的那一秒，不是「我看了一眼结果」的那一秒。",
+    "src": "OPC Report · BookWitch（2026-12-23）",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-23-0958"
+  },
+  {
+    "id": "q-1224-miskovlog",
+    "who": "miskov · StoreLight",
+    "initials": "MS",
+    "color": "#0284c7",
+    "topic": "先量再猜",
+    "quote": "the app now says next to the build button that the preview is free, I log clicks on that button, and the cookie banner and buttons work better on phones.",
+    "take": "他第一笔 $19 之后干的第一件事不是加功能，是把「免费预览」说清楚并记下按钮点击。你 12-23 给包装比价加了购买后回访，方向对，但还缺三段计数：免费工具完成 → 结账点击 → 成交。",
+    "src": "Indie Hackers · I got my first paying user（2026-12-23）",
+    "srcurl": "https://www.indiehackers.com/post/i-got-my-first-paying-user-and-i-have-no-idea-where-they-came-from-4zJBg2Whts9dxnBtDofL"
+  },
+  {
+    "id": "q-1224-verifiable",
+    "who": "timothycrosley · benefitpredict",
+    "initials": "TC",
+    "color": "#0d9488",
+    "topic": "可验证信息",
+    "quote": "This project aims to make all the negotiated healthcare prices and marketplace plan info in the US easy to utilize both for consumers and machines.",
+    "take": "海外用户肯为「可核对」付钱，不是为 AI 给的一个分数。这条可直接对照你未来的 Label Check：把配料原文、规则命中行与出处留在台面上，比一个黑箱 0–100 分更耐得住差评。",
+    "src": "Show HN: benefitpredict（2026-12-24 00:33 UTC）",
+    "srcurl": "https://news.ycombinator.com/item?id=51031236"
+  },
   {
     "id": "q-1223-jenna",
     "who": "Jenna（Shipamax 联合创始人）",
@@ -322,6 +366,7 @@ window.QUOTES = [
     src:"One Person Company 完全指南", srcurl:"https://www.onepersoncompany.one/tutorials/building-in-public"
   }
 ]
+
 
 
 
