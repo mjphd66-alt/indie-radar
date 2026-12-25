@@ -5,8 +5,52 @@
    只增不减，按 id 去重。srcurl 必须能点开到原始出处
    字段：id / who / initials / color / topic / quote / take / src / srcurl
    ============================================================ */
-window.QUOTES_DATE = "2026-12-24";
+window.QUOTES_DATE = "2026-12-25";
 window.QUOTES = [
+  {
+    "id": "q-1225-sunflower",
+    "who": "Koby Conrad · Sunflower 创始人",
+    "initials": "KC",
+    "color": "#dc2626",
+    "topic": "谁才是付费方",
+    "quote": "We should just make the app free, drive people into the application, like eat up all of that organic growth ... and get insurance to pay for these clinical services.",
+    "take": "他敢把 $35/年的订阅扔掉，是因为背后有诊所和保险付钱——原文那句 the user isn't the customer。你没有保险方，别学他免费；要学的是前半段：戒酒这类每天都要做的事，用户愿意一次付一年（80% 的钱来自年付）。你的 clearsmoke-web 正好是这个品类，但停在中文单机，而且它不在本周主线上。",
+    "src": "Indie Hackers · A sobriety app built a $1M run rate on $35 subscriptions（2026-12-23）",
+    "srcurl": "https://www.indiehackers.com/post/pricing/a-sobriety-app-built-a-1m-run-rate-on-35-subscriptions-its-founder-now-wants-to-scrap-them-xaara00dz0j9g3v8Qfnp"
+  },
+  {
+    "id": "q-1225-bankladder",
+    "who": "Bank Statement Converter · 定价页",
+    "initials": "BS",
+    "color": "#0f766e",
+    "topic": "三级梯子",
+    "quote": "Start free locally at 5 pages/day, grab a $10 200-page pack with no renewal, or subscribe for monthly client bookkeeping.",
+    "take": "同一把梯子原样搬给 Vintage Paper Store：现在你只有「免费样品 → $5.60 单包」两级；再加一级 $10 买断 9 包整套（对应 catch-up 用户），再给每月要新素材的人一档月订。它和你用同一个 Waffo 结账平台，证明这个支付栈能同时卖买断包和订阅。",
+    "src": "Bank Statement Converter · Pricing（2026-12-24 Show HN 产品页）",
+    "srcurl": "https://bankstatementconverteronline.com/pricing/"
+  },
+  {
+    "id": "q-1225-nikhil",
+    "who": "nikhilbuilds · noticewise 创始人",
+    "initials": "NB",
+    "color": "#d97706",
+    "topic": "没人选月付",
+    "quote": "In the survey, 2 of 3 people picked 'pay per use,' 1 picked 'only if free,' and nobody picked a monthly plan.",
+    "take": "样本只有 3 份，不能当市场结论；但它和你已经下的注同向：$5 一次买断、一次性 PDF 都比月订阅更像这类工具的收费方式。真正的信号是他先放落地页再决定做不做——7 天 13 个访问就敢改定价。你的 Vintage Paper Store 收钱端已经做完，缺的是让第一个 13 次访问出现。",
+    "src": "Indie Hackers · nikhilbuilds（2026-12-24）",
+    "srcurl": "https://www.indiehackers.com/post/1-week-after-launching-3-survey-answers-1-signup-and-nobody-wanted-a-monthly-plan-lPXreRuR1WwC464nyxNH"
+  },
+  {
+    "id": "q-1225-opcred",
+    "who": "OPC Report · Leadverse 拆解",
+    "initials": "OP",
+    "color": "#4f46e5",
+    "topic": "单渠道的代价",
+    "quote": "One structural warning: 100% single-channel revenue is strong while it works and fragile the day it doesn’t — Reddit moderators can change the rules overnight.",
+    "take": "你这两天两次选择「等搜索收录」：12-23 的 sitemap、昨天的 robots 和 IndexNow。OPC 统计的 89 个披露渠道的核验产品里 56% 靠搜索——搜索是终局，但新站有排队期，排队期要有人工渠道顶着。Mužík 没等：每周两帖、10 个月。前提是先有账号历史。",
+    "src": "OPC Report · Zero Ad Spend to $3K MRR（2026-12-23）",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-23-1025/"
+  },
   {
     "id": "q-1224-opcspine",
     "who": "OPC Report",
@@ -366,6 +410,7 @@ window.QUOTES = [
     src:"One Person Company 完全指南", srcurl:"https://www.onepersoncompany.one/tutorials/building-in-public"
   }
 ]
+
 
 
 

@@ -5,8 +5,104 @@
    字段：id / who / handle / platform / when / text(原文) / cn(中文) / url / color / tag
    只增不减，按 id 去重。text 尽量保留原帖原话，cn 是中文提要。
    ============================================================ */
-window.FEED_DATE = "2026-12-24";
+window.FEED_DATE = "2026-12-25";
 window.FEED = [
+  {
+    "id": "f-1225-leadverse",
+    "who": "Jakub Mužík · Leadverse 创始人（OPC Report 核验转述）",
+    "handle": "OPC Report",
+    "platform": "OPC Report",
+    "when": "2026-12-23",
+    "tag": "获客实证",
+    "text": "Ten months in (self-reported in his August 2026 Indie Hackers interview): MRR $3,300, 130+ paying customers, $20,000+ cumulative. Every single customer came from Reddit. The method: two posts a week, plus the recursive trick — he uses his own product to find the people asking for products like his own.",
+    "cn": "捷克开发者 Mužík 之前做了数不清的 App 几乎全是 $0。这次需求先出现在 Reddit 一条爆帖里：有人替大家找出「正在求方案」的帖子，几百个评论者说自己也想要——他一个月做出 MVP，10 个月做到 $3,300 MRR、130+ 付费客户，100% 客户来自 Reddit、每周两帖。还把展示币种从欧元换成美元，其他没改，转化就升了。",
+    "url": "https://opcreport.cn/opc-report-2026-12-23-1025/",
+    "color": "#059669"
+  },
+  {
+    "id": "f-1225-bankstatement",
+    "who": "leolidev · Show HN 本人发布",
+    "handle": "leolidev",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-24 16:58 UTC",
+    "tag": "Show HN · 免费额度",
+    "text": "Show HN: Bank Statement Converter – Text PDF Bank Statements to CSV and Excel. Free: 5 pages/day · Browser-local. Start free locally at 5 pages/day, grab a $10 200-page pack with no renewal, or subscribe for monthly client bookkeeping.",
+    "cn": "把 PDF 银行流水在浏览器本地转成 CSV / XLSX，文件不上传。定价梯子很完整：免费 5 页/天（150 页/月，免账号）→ 一次买断 $10 得 200 页（12 个月有效、不自动续费，标题就写 Best for catch-up）→ $15/月 Plus（500 页）→ $29/月 Studio（1,500 页）。结账走 pancake.waffo.ai（和你同一个结账平台，但不是同一家店，收入未知）。",
+    "url": "https://news.ycombinator.com/item?id=51039979",
+    "color": "#0f766e"
+  },
+  {
+    "id": "f-1225-sunflower",
+    "who": "Koby Conrad · Sunflower 创始人",
+    "handle": "Koby Conrad",
+    "platform": "Indie Hackers",
+    "when": "2026-12-23",
+    "tag": "戒瘾订阅",
+    "text": "Sunflower, an app that helps people quit drinking and drugs, charges $35 a year. A monthly plan runs about $9, but 80% of the money comes through the annual one. The app hit a $1 million annual run rate in about 10 months. Founder Koby Conrad now thinks $35 is the wrong number to chase, because the same users could be worth far more as patients.",
+    "cn": "戒酒/戒药 App 收 $35/年（月付约 $9，但 80% 的钱来自年付），约 10 个月做到 $1M 年化 run rate。创始人现在想把订阅改成免费，把用户导进旗下远程医疗诊所 Sunflower Clinic（naltrexone $267/3 个月，一年约 $1,068），让保险和 Medicaid 付钱，他估算一个用上诊所的用户价值 $5,000–$10,000。",
+    "url": "https://www.indiehackers.com/post/pricing/a-sobriety-app-built-a-1m-run-rate-on-35-subscriptions-its-founder-now-wants-to-scrap-them-xaara00dz0j9g3v8Qfnp",
+    "color": "#dc2626"
+  },
+  {
+    "id": "f-1225-xquik",
+    "who": "OPC Report · Xquik 核验",
+    "handle": "OPC Report",
+    "platform": "OPC Report",
+    "when": "2026-12-23",
+    "tag": "预付额度",
+    "text": "The money, verified through TrustMRR's Stripe API sync on December 14, 2026: MRR $3,086, 91 active subscriptions, $6,842 collected over the last 30 days, $50,864 all-time. ... pay-as-you-go credit packs starting at $10, and the credits never expire; monthly plans at $20, $99, or $199, with unused credits rolling over.",
+    "cn": "一个人把 X 数据打包成 REST API + MCP server 卖给开发者和 AI agent：Stripe 核验 MRR $3,086、91 个活跃订阅、30 天 $6,842。定价结构最值得看：$10 起的按量额度包、额度永不过期；月付 $20/$99/$199，用不完的额度顺延——不惩罚慢月份。",
+    "url": "https://opcreport.cn/opc-report-2026-12-23-1025/",
+    "color": "#4f46e5"
+  },
+  {
+    "id": "f-1225-noticewise",
+    "who": "nikhilbuilds · noticewise 创始人",
+    "handle": "nikhilbuilds",
+    "platform": "Indie Hackers",
+    "when": "2026-12-24",
+    "tag": "第一周实录",
+    "text": "A personal LinkedIn post: about 500 impressions, 13 visits, 3 survey responses. People who already know you actually click. ... Reddit: my post was removed twice by the spam filter. New account, no karma. Lesson learned: build history before posting links. ... In the survey, 2 of 3 people picked 'pay per use,' 1 picked 'only if free,' and nobody picked a monthly plan.",
+    "cn": "产品还没上线，先把落地页放出去：一周 LinkedIn 帖约 500 曝光 → 13 次访问 → 3 份问卷；Reddit 新号发帖被垃圾过滤删了两次；DEV 文章不到 25 阅读。3 个潜客里 2 人选按次付费、1 人只接受免费、没有人选月付——他原计划 $4/月的订阅。",
+    "url": "https://www.indiehackers.com/post/1-week-after-launching-3-survey-answers-1-signup-and-nobody-wanted-a-monthly-plan-lPXreRuR1WwC464nyxNH",
+    "color": "#d97706"
+  },
+  {
+    "id": "f-1225-rakazo",
+    "who": "Elie Steinbock · Rakazo 创始人（The AI Receipts 核查）",
+    "handle": "theaireceipts",
+    "platform": "The AI Receipts",
+    "when": "2026-12-24 核查 / 数据 12-22",
+    "tag": "开源+托管",
+    "text": "Rakazo, an open-source app for managing autonomous AI bots built by solo founder Elie Steinbock, reached $10,041 in monthly recurring revenue (about $120,000 annualized) across 500 active subscribers on December 22, 2026, per a dashboard posted by Steinbock on X and reported by Indie Hackers. Status: self-reported, not verified.",
+    "cn": "代码开源不要钱，托管服务器收钱：单人 55 天从 $120 MRR 到 $10,041 MRR、500 个活跃订阅，人均约 $20/月。The AI Receipts 标注「自报、TrustMRR 未同步」，并提醒托管算力是真实成本、年付会提前堆高 MRR。",
+    "url": "https://theaireceipts.com/blog/how-much-does-rakazo-make",
+    "color": "#7c3aed"
+  },
+  {
+    "id": "f-1225-saysans",
+    "who": "adammiribyan · Show HN 本人发布",
+    "handle": "adammiribyan",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-23 20:34 UTC",
+    "tag": "Show HN · 英语发音",
+    "text": "Show HN: Say Sans – see how English sounds",
+    "cn": "「看见英语怎么发音」的免费网页，156 分、88 条评论（原帖无正文）。和你的 kids-english-checkin / english-learning-app 同一大类：先把一个一句话说得清的免费演示做出来。",
+    "url": "https://news.ycombinator.com/item?id=51028540",
+    "color": "#2563eb"
+  },
+  {
+    "id": "f-1225-rarewords",
+    "who": "pompomsheep · Show HN 本人发布",
+    "handle": "pompomsheep",
+    "platform": "Hacker News · Show HN",
+    "when": "2026-12-23 08:34 UTC",
+    "tag": "Show HN · 词汇小游戏",
+    "text": "Show HN: Rarewords – How rare is your voacbulary?",
+    "cn": "测「你的词汇量有多稀有」的免费小游戏，74 分、58 条评论（原帖无正文）。单一玩法、零注册、纯娱乐——免费小玩具换注意力的样子，但帖子没说怎么收钱。",
+    "url": "https://news.ycombinator.com/item?id=51020168",
+    "color": "#059669"
+  },
   {
     "id": "f-1224-miskov",
     "who": "miskov · StoreLight 创始人",
@@ -683,6 +779,7 @@ window.FEED = [
     url:"https://www.producthunt.com/feed", color:"#0ea5e9"
   }
 ]
+
 
 
 

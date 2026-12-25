@@ -5,8 +5,172 @@
    只增不减，越滚越大。插入前按 id/name 去重，避免同一项目重复堆积
    字段与 MORE 一致；grp 用「每日新增」
    ============================================================ */
-window.DAILY_DATE = "2026-12-24";
+window.DAILY_DATE = "2026-12-25";
 window.DAILY = [
+  {
+    "id": "d-1225-leadverse",
+    "name": "Leadverse",
+    "initials": "LV",
+    "color": "linear-gradient(135deg,#059669,#047857)",
+    "maker": "Jakub Mužík（捷克 · Salesforce 开发者）",
+    "handle": "",
+    "xurl": "",
+    "url": "https://opcreport.cn/opc-report-2026-12-23-1025/",
+    "revenue": "$3,300 MRR",
+    "revSub": "创始人 2026-08 Indie Hackers 访谈自报，OPC Report 12-23 复核转述：130+ 付费客户、累计 $20,000+；100% 客户来自 Reddit、每周两帖；约 90% 成本是 LLM API（收入非利润）",
+    "evidence": "B",
+    "when": "2026-12-23 报告 / 数据 2026-08 自报",
+    "grp": "每日新增",
+    "what": "把你的一句话产品描述丢进去，它持续扫社交媒体上「正在求这类工具」的帖子，让你去回那些已经在举手的人。Mužík 之前做了数不清的 App 几乎全是 $0；这次的需求先出现在 Reddit 一条爆帖里——有人提出帮大家找「正在求方案」的帖子，几百个评论者说自己也想要。他一个月做出 MVP（React + Supabase + Stripe + Resend），10 个月做到 $3,300 MRR、130+ 付费客户。",
+    "tags": [
+      "B2B",
+      "Reddit获客",
+      "从需求倒着找",
+      "订阅",
+      "证据B"
+    ],
+    "quote": "先有几百人举手的帖子，才有一个月的 MVP；客户全从 Reddit 每周两帖来",
+    "why": "你自述最缺的是「从需求倒着找」——Mužík 就是这条的教科书：需求先出现在一条 Reddit 帖子里，几百个评论者替他做了验证，他才写代码。你昨天下午刚给 Vintage Paper Store 修完收钱端（永久结账链接、免费样品直下→$5.60 升级），缺的那一半正好是「去有人举手的帖子下面出现」。",
+    "learn": "照他做三件事：① 展示币种从欧元换成美元、其他没改转化就升——你本来就美元定价，别动；② 不做 freemium，用强制绑卡试用（你的免费样品 + $5.60 一次性买断就是「先看再买」的另一种写法，保持）；③ 加一个 custom pricing 一档，30+ 客户付了高于标价的钱——Vintage Paper 可以加整店 bundle。今天最便宜的一步：搜 20 条求推荐的帖子、先攒账号历史，每周回两帖。",
+    "src": "OPC Report · Zero Ad Spend to $3K MRR: How Solo Founders Find Customers（2026-12-23）",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-23-1025/"
+  },
+  {
+    "id": "d-1225-bankstatement",
+    "name": "Bank Statement Converter",
+    "initials": "BS",
+    "color": "linear-gradient(135deg,#0f766e,#115e59)",
+    "maker": "leolidev（Show HN 本人发布）",
+    "handle": "leolidev",
+    "xurl": "",
+    "url": "https://bankstatementconverteronline.com/",
+    "revenue": "定价公开 / 收入未知",
+    "revSub": "2026-12-24 16:58 UTC 上 Show HN（2 分、0 评论），收入未披露、未核验；定价页公开：免费 5 页/天、$10 买断 200 页（12 个月有效）、$15/月、$29/月，结账走 pancake.waffo.ai",
+    "evidence": "C",
+    "when": "2026-12-24 16:58 UTC",
+    "grp": "每日新增",
+    "what": "把 PDF 银行流水在浏览器本地转成 CSV / 原生 XLSX：文件不上传、密码只在本地用；选中任意一行能对回 PDF 原页坐标，余额对不上会报警，日期或收支方向不确定时标黄提示而不是悄悄猜。免费 5 页/天（150 页/月，免账号）；一次买断 $10 得 200 页、12 个月有效、不续费（页面写明 Best for catch-up）；记账用户 $15/月 500 页、$29/月 1,500 页。",
+    "tags": [
+      "浏览器本地",
+      "免费额度",
+      "买断+订阅",
+      "PDF",
+      "证据C"
+    ],
+    "quote": "免费 5 页/天 → $10 买断 200 页 → $15/月：同一把梯子，第三种用户才付月费",
+    "why": "这是今天和你的打法最像的一个新品：浏览器本地不上传 = 你的离线/免注册；免费额度 → 小额买断 → 月订 = 你 Vintage Paper 的「免费样品 → $5.60 单包」缺的那两级；连结账平台都是同一个 pancake.waffo.ai。它也只是刚上 HN、2 分，没人保证它能成——但定价和信任结构是一张现成图纸。",
+    "learn": "给 Vintage Paper Store 补两级：① $10 买断全店 9 包（页面就写 One-time, no renewal）；② 每月新主题包月订（先只做 1 期，验证有人续再排第 2 期）。信任写法照抄：它在页面上明说「Verify against the original page」、不确定的行「highlights the row as a warning instead of guessing silently」——你的 PDF 页数、DPI、能不能打印在页面上一并写清楚。",
+    "src": "Show HN: Bank Statement Converter（2026-12-24）· 产品定价页",
+    "srcurl": "https://news.ycombinator.com/item?id=51039979"
+  },
+  {
+    "id": "d-1225-sunflower",
+    "name": "Sunflower · Sobriety Tracker",
+    "initials": "SF",
+    "color": "linear-gradient(135deg,#dc2626,#991b1b)",
+    "maker": "Koby Conrad",
+    "handle": "",
+    "xurl": "",
+    "url": "https://apps.apple.com/us/app/sunflower-sobriety-tracker/id1547099435",
+    "revenue": "$1M 年化 run rate",
+    "revSub": "创始人上 RevenueCat Sub Club 播客自报（Indie Hackers 12-23 报道）：$35/年订阅、月付约 $9、80% 收入来自年付，约 10 个月做到 $1M 年化；另在融约 $10M 种子（收入非利润）",
+    "evidence": "B",
+    "when": "2026-12-23",
+    "grp": "每日新增",
+    "what": "帮人戒酒/戒药的打卡与支持 App，内嵌远程医疗诊所 Sunflower Clinic（naltrexone $267/3 个月，一年约 $1,068）。创始人现在想把订阅改免费、把用户导进诊所，由保险和 Medicaid 付钱——他估算一个用上诊所的用户价值 $5,000–$10,000，而 App 订阅只有 $35/年。",
+    "tags": [
+      "戒瘾",
+      "年付订阅",
+      "健康非医疗",
+      "证据B"
+    ],
+    "quote": "戒酒 App 的钱 80% 来自年付：$35/年 × 每天都要打开的品类",
+    "why": "今天离你的 clearsmoke-web 最近的一条：它证明「戒酒/戒烟」这种每天都要做的事，用户愿意一次付一年（80% 的钱来自年付），10 个月能到 $1M 年化。而你的戒烟精灵停在中文、单机、无支付——同一品类，差的是年付和英文市场。",
+    "learn": "别学他改免费——那是拿约 $10M 种子、诊所和保险关系做的局，一个人学不来。要学两点：① 年付/一次性永远比月付好收（他 80% 的钱来自年付，月付只是入口）；② 它的合规边界是 tracker + 社群，药物是诊所的事——你不碰医疗，做英文版也是打卡/省钱/成就。",
+    "src": "Indie Hackers · A sobriety app built a $1M run rate on $35 subscriptions. Its founder now wants to scrap them.（2026-12-23）",
+    "srcurl": "https://www.indiehackers.com/post/pricing/a-sobriety-app-built-a-1m-run-rate-on-35-subscriptions-its-founder-now-wants-to-scrap-them-xaara00dz0j9g3v8Qfnp"
+  },
+  {
+    "id": "d-1225-xquik",
+    "name": "Xquik",
+    "initials": "XQ",
+    "color": "linear-gradient(135deg,#4f46e5,#312e81)",
+    "maker": "匿名单人运营（未公开姓名）",
+    "handle": "",
+    "xurl": "",
+    "url": "https://opcreport.cn/opc-report-2026-12-23-1025/",
+    "revenue": "$3,086 MRR",
+    "revSub": "TrustMRR 经 Stripe API 同步核验（2026-12-14）：91 个活跃订阅、30 天 $6,842、累计 $50,864；约 3,900 个 B2B 用户",
+    "evidence": "A",
+    "when": "2026-12-23 报告 / 数据 2026-12-14",
+    "grp": "每日新增",
+    "what": "把 X（Twitter）数据打包成 REST API、MCP server、webhooks 和 SDK，卖给开发者与需要稳定 X 数据的 AI agent。定价：$10 起的按量额度包、额度永不过期；月付 $20 / $99 / $199，用不完的额度滚存。",
+    "tags": [
+      "API",
+      "MCP",
+      "预付额度",
+      "证据A"
+    ],
+    "quote": "额度永不过期：不惩罚慢月份，开发者才留下",
+    "why": "你所有产品都是一次性买断（Supper Swap $5、Vintage Paper $4.80–$6.20），一直被问「没有续费怎么办」。Xquik 给了中间答案：预付额度、永不过期——把一次性买断做成「用完再买」，而且是 Stripe 核验的 $3,086 MRR。",
+    "learn": "不用去做 API。可抄的是「一次买断 + 永不过期的复购额度」：买过 $5.60 蝴蝶包的人，下次买任何一包给老客抵用额度或整套 $39 的 bundle，账单写成额度抵扣。先等第一笔成交，再谈复购。",
+    "src": "OPC Report · Zero Ad Spend to $3K MRR（2026-12-23）",
+    "srcurl": "https://opcreport.cn/opc-report-2026-12-23-1025/"
+  },
+  {
+    "id": "d-1225-detectivegame",
+    "name": "Detective Game · 侦探解谜 App",
+    "initials": "DG",
+    "color": "linear-gradient(135deg,#0891b2,#155e75)",
+    "maker": "匿名单人 iOS 开发者（microns.io 挂牌出售）",
+    "handle": "",
+    "xurl": "",
+    "url": "https://www.microns.io/startup-listings/detective-game-mobile-app",
+    "revenue": "约 $2k/月",
+    "revSub": "microns.io 挂牌页自述（2026-12-24）：10-30 上线、7 周 3,800 安装、4% 安装付费、3,800 安装 / 140 付费；年付 $24.99 占 60% 收入、周付 $8.99；$0 广告纯 ASO；毛利约 85%；未第三方核验",
+    "evidence": "B",
+    "when": "2026-12-24",
+    "grp": "每日新增",
+    "what": "在虚构角色的手机里翻短信、照片、通话记录破案的 iOS 游戏：第一个案子免费，其余靠订阅解锁。上线 7 周，没投广告、没找网红，全靠 App Store 搜索词带来安装。",
+    "tags": [
+      "iOS",
+      "ASO",
+      "年付订阅",
+      "证据B"
+    ],
+    "quote": "74% 的买家在安装后 1 小时内下单：付费发生在打开 App 的那一秒",
+    "why": "它把「钱从哪一秒来」说得很直白：74% 的买家在 1 小时内、88% 在 24 小时内付款，说明付费决定就发生在用到的那一刻。你的免费样品页昨天已经做对了一半：下载按钮下面同屏就是 $5.60 整包。",
+    "learn": "ASO 只对 App Store 有效，你是网页；但同一个逻辑能搬到网页：把 free butterfly specimen printable 这类搜索词放进免费样品页的标题和 description。注意你昨天把 robots 写成 Disallow: /download，前缀匹配连免费样品页 download-00.html 一起挡了，该页还自带 noindex——搜索永远只能看到首页。付费交付页继续封，免费页放出去。",
+    "src": "Microns · Startup listing（2026-12-24）",
+    "srcurl": "https://www.microns.io/startup-listings/detective-game-mobile-app"
+  },
+  {
+    "id": "d-1225-noticewise",
+    "name": "noticewise",
+    "initials": "NW",
+    "color": "linear-gradient(135deg,#d97706,#92400e)",
+    "maker": "nikhilbuilds",
+    "handle": "nikhilbuilds",
+    "xurl": "https://www.indiehackers.com/nikhilbuilds",
+    "url": "https://noticewiseapp.vercel.app/",
+    "revenue": "$0（上线 1 周）",
+    "revSub": "创始人 12-24 自述：产品未上线，落地页先跑 1 周——LinkedIn 帖约 500 曝光 → 13 访问 → 3 份问卷；Reddit 新号帖被删 2 次；3 人里 2 人选按次付费、1 人只接受免费、0 人选月付",
+    "evidence": "B",
+    "when": "2026-12-24",
+    "grp": "每日新增",
+    "what": "读保险通知、律师函、医疗账单、福利续期信，告诉你「要做什么、截止到哪天、藏在术语里的坑」（比如 30 days from the date of this notice 在你收到信之前就开始算了）。还没上线：先放落地页和一份样本信的交互演示去收问卷。",
+    "tags": [
+      "文档解读",
+      "先验证再做",
+      "按次付费",
+      "证据B"
+    ],
+    "quote": "上线一周 3 份问卷：2 人选按次付费，0 人选月付",
+    "why": "它同时印证和警告你两件事。印证：你给 Supper Swap 定的 $5 一次买断、Vintage Paper 的一次性 PDF，被 3 个真实潜客全票投向非订阅。警告：他的 Reddit 新号发帖被垃圾过滤删了两次——你现在没有任何买家社区账号，直接去贴链接大概率同样下场。",
+    "learn": "抄他的顺序：先落地页 + 3 个问题，再决定要不要继续写。你可以把 Vintage Paper 的免费样品页当落地页，页脚只放一个问题：Would you pay $5.60 for the full 9-page pack?（Yes / Maybe / No）——比继续加功能便宜得多。",
+    "src": "Indie Hackers · 1 week after launching: 3 survey answers, 1 signup, and nobody wanted a monthly plan（2026-12-24）",
+    "srcurl": "https://www.indiehackers.com/post/1-week-after-launching-3-survey-answers-1-signup-and-nobody-wanted-a-monthly-plan-lPXreRuR1WwC464nyxNH"
+  },
   {
     "id": "d-1224-bookwitch",
     "name": "BookWitch",
@@ -1060,6 +1224,7 @@ window.DAILY = [
     src:"什么值得做 067 期（TrustMRR 曲线）", srcurl:"https://stringers.io/demo/article/067.html"
   }
 ]
+
 
 
 
