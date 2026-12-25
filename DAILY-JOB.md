@@ -10,7 +10,7 @@ GitHub 仓库：`mjphd66-alt/indie-radar`，main 分支，`gh` 已登录且有�
 - 次要：`daily-data.js`（项目动态拆解）、`quotes-data.js`（观点卡），作为下钻内容，有真材料就加，没有可少加。
 - 静态板块：`links-data.js`（开发者常用网址导航，52 个站点，来自刘小排推荐 + 本站信息源）——**一般不用每天改**，除非发现新工具或某个网址失效。它只负责一键直达，不参与每日抓取。
 
-**当前网络约束（实测 2026-12-13）：** X.com、Nitter、Bluesky API、Mastodon、Indie Hackers RSS、Reddit JSON、Google News RSS、rsshub 全部连不通。稳定可用的是：HN Algolia API、Product Hunt feed、开发者个人博客（如 levels.io）、以及 WebSearch。抓取一律走这些。
+**当前网络约束（实测 2026-12-13）：** X.com、Nitter、Bluesky API、Mastodon、Indie Hackers RSS、Reddit JSON、Google News RSS、rsshub 全部连不通。稳定可用的是：HN Algolia API、Product Hunt feed、开发者个人博客（如 levels.io）、以及 WebSearch。抓取一律走这些。X 上的 AI Builder 原帖改由 `fb_bridge.py` 走 follow-builders 中央 feed 获取（无需直连 X）。
 
 ## 一手动态流的可行抓法（feed-data.js）
 1. `python fetch_candidates.py` → Hacker News 的 Show HN（作者本人当天发的新品，带精确时间/作者/objectID）和 Product Hunt 当日热门。Show HN 的 url 用 `https://news.ycombinator.com/item?id=<objectID>`。
@@ -53,6 +53,8 @@ python daily_update.py --in today.json
 ```
 脚本会：按 id 去重、新条目插到数组最前面、历史一条不删、更新 QUOTES_DATE/DAILY_DATE。
 重复运行同一份 today.json 不会产生重复条目。
+同时脚本会自动调用 `fb_bridge.py`（除非加 `--no-follow-builders`）：从已安装的 `follow-builders` skill 的中央 feed（`raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-x.json` / `feed-podcasts.json` / `feed-blogs.json`，无需 API Key）同步 26 位 AI Builder 的 X 原帖、播客与官方博客，按 id `f-fb-<tweet_id>` 去重并入 `feed-data.js`，tag 为 `AI Builder` / `AI 播客` / `AI 官方博客`。
+新增条目的中文提要先写进 `fb_cn_map.json`（key 为 tweet id，播客为 `pod-<guid前8位>`），再重跑 `python fb_bridge.py` 即可生效；没写映射时会回退到「身份 + 互动数」的事实描述，不编造。
 
 ### 5. 校验
 ```bash

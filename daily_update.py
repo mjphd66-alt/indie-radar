@@ -143,6 +143,7 @@ def main():
     ap.add_argument("--in", dest="inp", required=True, help="今日条目 JSON 文件")
     ap.add_argument("--date", help="覆盖日期 YYYY-MM-DD（默认取 JSON 里的 date 或今天）")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--no-follow-builders", action="store_true", help="跳过 Follow Builders 中央 feed 自动同步")
     args = ap.parse_args()
 
     import datetime
@@ -163,6 +164,15 @@ def main():
     set_date(QF, "QUOTES_DATE", date)
     set_date(DF, "DAILY_DATE", date)
     set_date(FF, "FEED_DATE", date)
+
+    # 自动接通 follow-builders 中央 feed（X 上的 AI Builder 原帖 + 播客 + 官方博客）
+    # 失败只告警，不影响当天独立抓取的合并结果
+    if not args.dry_run and not args.no_follow_builders:
+        try:
+            import fb_bridge
+            fb_bridge.main(date)
+        except Exception as exc:
+            print("[Follow Builders] 同步失败（不影响本次合并）：%s" % exc)
 
     print("== 合并完成 %s ==" % date)
     print("观点卡 新增 %d / 跳过 %d" % (len(aq), len(sq)))

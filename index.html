@@ -670,7 +670,7 @@
 
     <!-- ===== 一手动态流：进来第一眼看到 ===== -->
     <div class="feed-section-head" style="margin-top:4px">
-      <div><h2><span class="live-dot"></span> 开发者动态 · 一手</h2><p id="feedLiveHint">关注的人今天发了什么 · 按时间倒序 · 点「看原帖」跳转原处</p></div>
+      <div><h2><span class="live-dot"></span> 开发者动态 · 一手</h2><p id="feedLiveHint">关注的人今天发了什么 · 已接通 Follow Builders（AI Builder 原帖 + 播客） · 按时间倒序 · 点「看原帖」跳转原处</p></div>
       <span class="live-updated" id="feedLiveDate">—</span>
     </div>
     <div class="live-filters" id="liveFilters"></div>
@@ -1847,7 +1847,7 @@ function renderLive(){
       ${f.url?`<a class="live-go" href="${f.url}" target="_blank" rel="noopener">看原帖 ↗</a>`:""}
     </article>`;
   }).join("")||`<div class="empty"><div class="ico">◌</div><h3>今天还没有新动态</h3><p>明早 9 点自动抓取后会出现在这里</p></div>`;
-  $("#feedLiveHint").textContent=FEED.length+" 条一手动态 · 关注的人/当天新品 · 按时间倒序 · 点「看原帖」跳转原处";
+  $("#feedLiveHint").textContent=FEED.length+" 条一手动态 · 关注的人/当天新品/Follow Builders AI Builder · 按时间倒序 · 点「看原帖」跳转原处";
   if(window.FEED_DATE){const el=$("#feedLiveDate");if(el)el.textContent="更新至 "+window.FEED_DATE.replace(/-/g,".");}
 }
 function renderProjectFilters(){
