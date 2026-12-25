@@ -1,11 +1,11 @@
 window.MENTOR = {
   date: "2026-12-25",
   github: "https://github.com/mjphd66-alt",
-  headline: "你昨天下午用 24 分钟、12 次提交替自己投了票：主线是 Vintage Paper Store。修掉 24 小时就过期的结账链接、把免费样品从 $0 结账改成直下 + 同屏 $5.60 升级、补上 sitemap/robots/IndexNow——这条线第一次有了完整的「免费 → 收钱」漏斗。断点只剩一个，而且很硬：没人知道它存在；另外你顺手把免费样品页也挡在了搜索门外。Supper Swap 的 $5 入口已是第 5 天缺席。",
+  headline: "你昨天下午用 24 分钟、12 次提交替自己投了票：主线是 Vintage Paper Store。修掉 24 小时就过期的结账链接、把免费样品从 Waffo 结账改成直下 + 同屏 $5.60 升级、补上 sitemap/robots/IndexNow——这条线第一次有了完整的「免费 → 收钱」漏斗。断点只剩一个，而且很硬：没人知道它存在；另外你顺手把免费样品页也挡在了搜索门外。Supper Swap 的 $5 入口已是第 5 天缺席。",
   pulse: [
     { date: "12-25", repo: "全账号（9 个公开仓库）", note: "截至 09:20 过去 12 小时零提交；最后一次动作停在 12-24 16:57（北京时间）vintage-paper-store 的 IndexNow key。没有开新仓库，没有新坑", url: "https://github.com/mjphd66-alt?tab=repositories" },
     { date: "12-24", repo: "vintage-paper-store · 收钱链路（6 次，16:34–16:37）", note: "6d8a89d / 85cdbe0：把 24 小时过期的 API checkout session 换成永久 Waffo 商品链接（store supper-swap-qcnykv9e，01–09 共 9 个 PROD_ 写死进 gen_site.py，买家打开商品链接由 Waffo 现场新建结账）；2e94c96 / 52cc6ea / c747686 / e02f4af：OG 与社交预览、robots.txt、sitemap.xml、付费 PDF 不进索引", url: "https://github.com/mjphd66-alt/vintage-paper-store/commits/master" },
-    { date: "12-24", repo: "vintage-paper-store · 免费样品改直下 + 升级（5 次，16:43–16:57）", note: "980b6f7 / e486b21：首屏与生成模板加入口；5bfd1ae / 866d384：首屏 Get a free sample 从 Waffo $0 结账（PROD_1YYH...）改成 download-00.html；1fffae2：免费页改成直接下载 2 页蝴蝶样品 PDF + 下方同屏卖 $5.60 的 Butterfly & Insect Specimens 整包（9 页，PROD_2F...）；3bf9d03：加 IndexNow key", url: "https://github.com/mjphd66-alt/vintage-paper-store/commit/1fffae2ddc21b4b82e56b57b933d156e4daf4dc8" },
+    { date: "12-24", repo: "vintage-paper-store · 免费样品改直下 + 升级（5 次，16:43–16:57）", note: "980b6f7 / e486b21：首屏与生成模板加入口；5bfd1ae / 866d384：首屏 Get a free sample 从 Waffo 免费样品结账（PROD_1YYH...）改成 download-00.html；1fffae2：免费页改成直接下载 2 页蝴蝶样品 PDF + 下方同屏卖 $5.60 的 Butterfly & Insect Specimens 整包（9 页，PROD_2F...）；3bf9d03：加 IndexNow key", url: "https://github.com/mjphd66-alt/vintage-paper-store/commit/1fffae2ddc21b4b82e56b57b933d156e4daf4dc8" },
     { date: "12-25", repo: "线上实测（我逐条打开）", note: "首页 / download-00.html / downloads/00_Free_Sample.pdf（141KB）/ sitemap.xml / IndexNow key 全部 200；$5.60 商品链接 PROD_2FIvcGpsZLj5E0mdmoSPEU 返回 200。但 download-00.html 自带 noindex,nofollow，robots 的 Disallow: /download 是前缀匹配，连它也一起挡；sitemap 里只有首页、terms、privacy 3 条", url: "https://mjphd66-alt.github.io/vintage-paper-store/" },
     { date: "12-23", repo: "three-dinner-planner / Supper Swap", note: "最后一次提交停在 12-23 16:18（b7e1556）；今天实读 index / planner / pack-calculator / feedback / README：仍无任何 Waffo 或结账链接（pack-calculator 里的 checkout 是超市结账清单），feedback 的 $5 意愿题答完没处买", url: "https://github.com/mjphd66-alt/three-dinner-planner/commits/main" }
   ],
@@ -20,7 +20,7 @@ window.MENTOR = {
   fiveQ: [
     { q: "抱怨", a: "晚上想把一页拼贴手账做出来，缺的是成套、高清、能立刻打印的复古纸品：Etsy 上单包要挑半天，Pinterest 的图糊得不能直接用，免费扫描站（如 Redwood Retro）整页老书扫描得自己抠。买家要的是「这一晚就能打印出来贴上」。" },
     { q: "竞品情况", a: "同品类主战场在 Etsy 和独立 printable 店，多是单包一次性买断，你的 $4.80–$6.20 在这条价格带里；免费侧有整页扫描站。这一问今天没有找到可核验的独立店流水——它只能靠你自己的成交回答，而你现在连访问都还没有，所以是「价格带合理、付费意愿未自测」。" },
-    { q: "钱从哪一秒来", a: "钱在「免费 2 页蝴蝶样品下载完，发现整包还有 6 张蝴蝶标本卡 + 6 张昆虫卡 + 12 张收藏标签 + 8 张翅纹图，一共 9 页」那一秒：同屏就是 $5.60 一次性买断（PROD_2F...，已实测 200 可结账）。这条同屏链路 12-24 16:50 才接上；之前要先走 $0 结账才能拿样品，每多一步都在漏人。" },
+    { q: "钱从哪一秒来", a: "钱在「免费 2 页蝴蝶样品下载完，发现整包还有 6 张蝴蝶标本卡 + 6 张昆虫卡 + 12 张收藏标签 + 8 张翅纹图，一共 9 页」那一秒：同屏就是 $5.60 一次性买断（PROD_2F...，已实测 200 可结账）。这条同屏链路 12-24 16:50 才接上；之前要先走 Waffo 结账才能拿样品，每多一步都在漏人。" },
     { q: "为什么是我", a: "同一批买家不只在 Etsy 搜，也在 r/JunkJournal、Pinterest 问「哪里买便宜好看的 vintage printables」。你一个人做到零注册、网页直下、同屏升级、付款秒交付，而且全英文美元——这是大多数 Etsy 手作卖家的网页端做不到的。差异不是再多画几张 PDF，是「看见样品 → 拿到整包」之间只有一次点击。" },
     { q: "未来会怎么样", a: "单包 $4.80–$6.20 一次性买断没有续费，第二笔钱只能靠三级梯子：免费样品 → $5.60 单包 → $10 买断 9 包整套（今天 Bank Statement Converter 的 catch-up 买断）→ 每月新主题包月订（先做 1 期验证有人续）。护城河不在 PDF，在漏斗。风险：Etsy 同款多、免费扫描站拉低心理价，所以 7 天内必须看到第一条站外来源与第一笔单，否则不是产品问题，是根本没做获客。" }
   ],
