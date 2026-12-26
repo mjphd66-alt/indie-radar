@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>一条反馈能改变选择吗？ · 独立开发雷达</title>
+  <link rel="stylesheet" href="exercise.css">
+  <script defer src="exercise.js"></script>
+</head>
+<body>
+<header><b>INDIE RADAR</b><a href="index.html">← 返回实验台</a></header>
+<main>
+  <div class="tag">虚构练习　/　零实付　/　约 30 秒</div>
+  <h1>这个周末，先做 A 还是 B？</h1>
+  <p>只有 6 小时。试着改一个条件，看哪项更值得用 2 小时验证。每次都从同一基线开始。</p>
+  <noscript>请启用 JavaScript 进行练习。</noscript>
+  <div id="switches" role="group" aria-label="切换条件">
+    <button type="button" data-mode="cut" aria-pressed="false">移除 A 一条意向</button>
+    <button type="button" data-mode="slow" aria-pressed="false">两案耗时 +50%</button>
+    <button type="button" data-mode="base" aria-pressed="true">恢复基线</button>
+  </div>
+  <div id="outcome" role="status" aria-atomic="true">
+    <strong id="pick"></strong>
+    <div><h2 id="headline"></h2><p id="why"></p></div>
+  </div>
+  <table aria-label="两个项目与初始状态的差异">
+    <thead><tr><th scope="col">本轮对照</th><th scope="col">A <span>日志脱敏检查</span></th><th scope="col">B <span>接口文档排版</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="caption">箭头表示从原值变到现在。每单贡献已扣除现金和人工，容量指扣掉备工后最多可做几单。</p>
+  <aside>
+    <h2>换成自己的项目，还缺什么？</h2>
+    <p>这里固定了两案和三个结果。独立分析还需要逐条核对重复记录、重算自己的工时与成本，并保存输入供下一轮复盘。小样本只能指引下一步，不能预测成交。</p>
+  </aside>
+</main>
+</body>
+</html>

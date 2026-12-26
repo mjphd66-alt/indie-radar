@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+:root{--ink:#103d3d;--lime:#beff76;--muted:#47605d;--line:#ccdbd3}
+body{margin:0 auto;width:min(900px,92%);background:#f6f6ed;color:var(--ink);font:16px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+header,#switches,#outcome{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line)}
+header b,.tag{font:bold 15px/1.5 Consolas,monospace;letter-spacing:.1em}
+.tag{font-size:13px;margin-top:30px;color:var(--muted)}
+a{color:inherit;font-weight:bold;text-underline-offset:4px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,4.6vw,43px);letter-spacing:-.04em;margin:6px 0;line-height:1.35}
+h2{font-size:21px;line-height:1.5}
+p{color:var(--muted)}
+#switches{margin:22px 0 14px;gap:8px}
+button,select{color:var(--ink);font:inherit;font-weight:bold;border:1px solid #8fa8a0;background:white;border-radius:6px;padding:10px 15px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--lime);border-color:var(--ink)}
+button:disabled{opacity:.58;cursor:default}
+:focus-visible{outline:3px solid #cc590c;outline-offset:3px}
+#outcome{background:var(--ink);color:white;border-radius:12px 12px 0 0;padding:22px;gap:26px}
+#pick{font:bold 38px/1 Consolas,monospace;flex:none;color:var(--lime);min-width:110px;text-align:center}
+#outcome p{color:#ebf6f1;margin-top:4px}
+table{background:white;border-spacing:0;width:100%;table-layout:fixed}
+th,td{border-bottom:1px solid var(--line);padding:10px 14px;text-align:center}
+th:first-child{width:29%;text-align:left;font-weight:normal}
+thead{background:#e7efea}
+td{font-weight:bold;font-variant-numeric:tabular-nums}
+td.changed{background:#edffd3}
+td span{font-size:.88em;font-weight:normal;color:#45604a}
+.caption{font-size:14px;margin:10px 0 22px}
+aside{border-left:4px solid #689c48;padding-left:16px;margin:20px 0 32px}
+aside p{margin-top:6px}
+@media(max-width:620px){
+  body{font-size:14px}
+  header{padding:12px 0}
+  .tag{margin-top:18px}
+  #switches{display:grid;grid-template-columns:1fr 1fr .7fr;gap:5px;margin:14px 0 10px}
+  button{padding:10px 4px;font-size:13px;min-height:46px}
+  #switches button{height:100%}
+  #outcome{display:block;padding:14px}
+  #pick{font-size:24px;float:left;margin-right:10px;min-width:0}
+  #outcome h2{font-size:16px}
+  #outcome p{clear:both;margin-top:7px}
+  th,td{padding:9px 3px;font-size:13px}
+  thead span{display:block}
+  th:first-child{padding-left:7px}
+  .caption{font-size:13px}
+  h2{font-size:18px}
+}
+@media(max-width:369px){#rows tr:last-child td.changed span{display:block}#switches button{font-size:12px}#switches{grid-template-columns:1.14fr 1.05fr .72fr}h1{font-size:23px}}
