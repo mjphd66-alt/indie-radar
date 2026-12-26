@@ -1,0 +1,73 @@
+*{box-sizing:border-box}
+:root{--ink:#0b3133;--accent:#b7f669;--paper:#f6f6ed;--line:#ced5c7;--muted:#48615d}
+body{background:var(--paper);color:var(--ink);font:16px/1.7 "Microsoft YaHei UI","PingFang SC",sans-serif;margin:0}
+main,nav,footer{width:min(1080px,92%);margin:auto}
+nav,nav strong,.hero,.top,label,.samples,.filters,.primary{display:flex;align-items:center;gap:12px}
+header{border-bottom:1px solid var(--line)}
+nav{height:74px;gap:28px}
+nav strong{margin-right:auto;font:bold 20px Consolas,monospace;letter-spacing:.04em}
+.logo{width:32px;aspect-ratio:1;border:2px solid var(--ink);border-radius:50%;background:radial-gradient(circle at 68% 26%,var(--ink) 10%,transparent 12%),repeating-radial-gradient(circle,var(--ink) 0 1px,transparent 2px 6px),conic-gradient(var(--accent) 55deg,transparent 55deg)}
+a,button{color:inherit;line-height:1.55;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;text-underline-offset:5px}
+a:hover{text-decoration-thickness:3px}
+button{background:transparent;border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+button:hover,button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--accent)}
+:focus-visible{outline:3px solid #da702e;outline-offset:3px}
+.hero,.top,.primary{justify-content:space-between}
+.hero{margin:48px 0 34px;align-items:flex-end}
+.label,small{display:block;font:bold 13px/1.65 Consolas,"Microsoft YaHei UI",monospace;color:var(--muted)}
+.label{letter-spacing:.1em}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.25}
+h1{font-size:clamp(38px,5.4vw,65px);margin-top:12px;letter-spacing:-.04em}
+h1 span{color:#16815e}
+h2{font-size:28px}
+h3{font-size:21px}
+.hero p{max-width:380px;color:var(--muted)}
+.hero b{display:inline-block;margin-top:12px;background:var(--accent);color:var(--ink);font-size:14px;padding:2px 10px}
+.bench{display:grid;grid-template-columns:1.05fr 1fr;border:1px solid var(--ink);border-radius:16px;overflow:hidden;background:#fff}
+form,.result{padding:clamp(24px,3vw,40px)}
+.top button{border:none;text-decoration:underline;text-underline-offset:4px}
+.samples{gap:6px;margin:12px 0}
+.samples button{padding:9px}
+.hint{font-size:14px;color:var(--muted);margin-bottom:16px}
+label{border-top:1px solid var(--line);padding:9px 0;font-weight:bold}
+input{margin-left:auto;width:102px;font:bold 19px Consolas,monospace;border:1px solid #99aca5;border-radius:5px;color:inherit;text-align:right;background:var(--paper);padding:9px}
+.primary{background:var(--ink);color:white;font-size:17px;width:100%;margin-top:14px;padding:14px 18px}
+.result{background:radial-gradient(#1a4648 1px,transparent 1px) 0 0 / 14px 14px,var(--ink);color:white}
+.result .label,.result h3,.budget{color:var(--accent)}
+.result h2{margin:18px 0 10px;font-size:34px}
+.budget strong{font:80px/.95 Consolas,monospace}
+#meter{display:flex;gap:6px;margin:16px 0 22px}
+#meter i{border:1px solid #698786;height:10px;flex:1}
+#meter .lit{background:var(--accent)}
+.result h3{margin:22px 0 6px;font-size:16px}
+.result p{color:#ecfff8}
+#save{margin-top:22px}
+#cases,#rules{margin:64px 0}
+section>.label+h2,section>p,article p{margin:10px 0}
+section>p,article p,ol{color:var(--muted);max-width:800px}
+.filters{margin:24px 0;flex-wrap:wrap;gap:8px}
+article:not([hidden]){display:grid;grid-template-columns:1fr 2.7fr .8fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+article a{justify-self:end}
+footer{padding:24px 0;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:760px){
+  nav{height:60px;gap:14px}
+  nav strong{font-size:15px;gap:6px}
+  nav a{font-size:13px}
+  .logo{width:24px}
+  .hero,article:not([hidden]){display:block}
+  .hero{margin:28px 0 20px}
+  .hero p,article h3{margin:16px 0 0}
+  .hero p{font-size:14px}
+  .bench{display:block}
+  form,.result{padding:20px 16px}
+  .samples,.filters,label{gap:5px}
+  .samples button,.filters button{font-size:13px;padding:11px 7px}
+  input{width:80px;padding:9px 4px}
+  label{font-size:14px}
+  article a{display:block;margin-top:12px}
+  article small{display:inline;margin-left:8px}
+  h2{font-size:24px}
+}
+@media(max-width:380px){.samples small,.logo{display:none}.filters{gap:3px}nav{gap:10px}}
+@media print{button,.samples,.filters,nav,#cases,footer{display:none}body,.result,.result p,.result .label,.budget,.result h3{background:white;color:black}}

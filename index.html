@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>独立开发雷达 · 周末实验台</title>
+  <link rel="stylesheet" href="radar.css">
+  <script src="radar.js" defer></script>
+</head>
+<body>
+<header><nav>
+  <strong><i class="logo" aria-hidden="true"></i>INDIE RADAR</strong>
+  <a href="#cases">案例核查</a><a href="#rules">判断规则</a>
+</nav></header>
+<main>
+  <div class="hero">
+    <div><div class="label">01 / 决策工具</div>
+      <h1>这个周末，<br>值得继续写吗<span>？</span></h1>
+    </div>
+    <p>根据同一份报价的回应，给下次实验设个时限。<br><b>离线可用 · 数据不上传 · 刷新即清空</b></p>
+  </div>
+  <noscript>计算需要启用 JavaScript。下方仍可查看案例与判断规则。</noscript>
+  <section class="bench" aria-label="时间预算实验">
+    <form id="experiment" novalidate autocomplete="off">
+      <div class="top"><h2>本轮反馈</h2><button type="button" id="clear">全部清零</button></div>
+      <div class="samples" aria-label="虚构练习数据">
+        <small>练习</small>
+        <button type="button" data-demo="0">多人拒绝</button>
+        <button type="button" data-demo="1">有人接受</button>
+        <button type="button" data-demo="2">已有实付</button>
+      </div>
+      <p class="hint">只计同一轮、同一定价的目标用户，每人按最后结果记一次。已见价但未回复或只点赞的人，只计入第一项。</p>
+      <label>看过完整报价 <input id="seen" value="6" type="number" min="0" max="10000" required></label>
+      <label>明确愿按此价买 <small>尚未付</small><input id="yes" value="0" type="number" min="0" max="10000" required></label>
+      <label>明确拒绝 <small>含退款</small><input id="no" value="4" type="number" min="0" max="10000" required></label>
+      <label>已核对付款 <small>未退款</small><input id="paid" value="0" type="number" min="0" max="10000" required></label>
+      <button class="primary" type="submit">生成下一步 <span>↗</span></button>
+    </form>
+    <div class="result" aria-live="polite">
+      <div class="label" id="state">练习数据 · 虚构</div>
+      <div id="decision">
+        <h2 id="verdict"></h2>
+        <div class="budget"><strong id="hours"></strong> 小时上限</div>
+        <div id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p id="reason"></p><h3>下一步</h3><p id="action"></p>
+        <button type="button" id="save">↓ 保存决策单 .txt</button>
+      </div>
+    </div>
+  </section>
+  <section id="cases">
+    <div class="label">02 / 一手材料与核验边界</div>
+    <h2>同样是数字，能说明什么？</h2>
+    <p>核查于 2026-12-26。外链需联网。案例与上方练习互相独立，均无法推断你的成交率。</p>
+    <div class="filters" aria-label="按证据类型筛选">
+      <button aria-pressed="true" data-filter="all">全部</button>
+      <button aria-pressed="false" data-filter="zero">零成交</button>
+      <button aria-pressed="false" data-filter="self">首单自报</button>
+      <button aria-pressed="false" data-filter="platform">平台核验</button>
+    </div>
+    <article data-kind="zero">
+      <div><b>零成交 · 发帖人自述</b><small>2026-07-16 发布</small></div>
+      <div><h3>多次尝试，仍没有付费用户</h3>
+        <p>一位开发者发帖称，近一年半未获付费用户。第 9 楼担忧想法外泄，并已有项目管理替代品。帖子没给出多少人见过报价，不能直接判定价格过高。</p>
+        <strong>先验证愿不愿意录入，再试价格。</strong></div>
+      <a href="https://v2ex.com/t/1227700?p=1" target="_blank" rel="noreferrer">V2EX 原帖 ↗</a>
+    </article>
+    <article data-kind="self">
+      <div><b>首单 · 创始人自报</b><small>2023-04-02 发布</small></div>
+      <div><h3>TypingMind 的第一天</h3>
+        <p>Tony Dinh 回顾 3 月 6 日发布产品，当天出现首单，一天内收入达 1,000 美元。他把早期销售主要归因于自己的社交受众。未独立对账，也不能把首日收入当作月订阅收入。</p>
+        <strong>分开记录既有受众与陌生访客。</strong></div>
+      <a href="https://news.tonydinh.com/p/making-22k-in-7-days-the-story" target="_blank" rel="noreferrer">作者回顾 ↗</a>
+    </article>
+    <article data-kind="platform">
+      <div><b>平台核验 · 动态快照</b><small>2026-12-26 查阅</small></div>
+      <div><h3>ColorCraft 的订阅信号</h3>
+        <p>打开 TrustMRR 原页，先看核验渠道与更新时间，再分辨月经常性收入和累计收入。平台注明收入经 Stripe 接口核验。这里只核对了页面，未审计账目，成本和利润仍未知。</p>
+        <strong>把每次生成的成本纳入自己的报价实验。</strong></div>
+      <a href="https://trustmrr.com/startup/colorcraft" target="_blank" rel="noreferrer">平台记录 ↗</a>
+    </article>
+  </section>
+  <section id="rules">
+    <div class="label">03 / 使用边界</div><h2>时间怎么算？</h2>
+    <p>以下是为周末项目设定的试验规则，按顺序命中第一条即停止。阈值是人为选择，样本小或渠道有偏时尤其容易误判。请自行核对付款，工具不会读取账单。</p>
+    <ol>
+      <li>至少一人实付，最多 4 小时手工交付并核对成本。</li>
+      <li>至少 5 人见价、无人接受且至少 3 人拒绝，暂停当前报价，新增开发 0 小时。</li>
+      <li>至少 2 人愿按价买且多于拒绝人数，用 2 小时验证能否完成一次交付。</li>
+      <li>其余情况用 1 小时补证据。人数上限为每项 10,000。</li>
+    </ol>
+    <p>未核实、部分退款或结论不清的个体只计见价。不要填写姓名、联系方式或账单。保存的文本由你自行保管。</p>
+  </section>
+</main>
+<footer>INDIE RADAR　/　免费教育工具　·　不提供交易或收益预测</footer>
+</body>
+</html>
