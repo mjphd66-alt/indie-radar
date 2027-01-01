@@ -5,8 +5,170 @@
    只增不减，越滚越大。插入前按 id/name 去重，避免同一项目重复堆积
    字段与 MORE 一致；grp 用「每日新增」
    ============================================================ */
-window.DAILY_DATE = "2026-12-25";
+window.DAILY_DATE = "2027-01-01";
 window.DAILY = [
+  {
+    "id": "d-0101-kdpbook",
+    "name": "kdpbook.io",
+    "initials": "KB",
+    "color": "linear-gradient(135deg,#059669,#047857)",
+    "maker": "Arsène Huot（法国巴黎 · 单人 SARL，1 欧元注册资本）",
+    "handle": "",
+    "xurl": "",
+    "url": "https://kdpbook.io/",
+    "revenue": "$19,972 MRR",
+    "revSub": "Stripe 经 TrustMRR 核验（2026-12-29 23:50 同步）：$40,397 累计、700 活跃订阅、约 1,500 用户；首月 2026-10 $2,783，两个月约 7 倍；12-26 快照 $17,756 MRR / 616 订阅。收入非利润，插画生成有真实 AI 成本。",
+    "evidence": "A",
+    "when": "2027-01-01 报告 / 数据 2026-12-29 核验",
+    "grp": "每日新增",
+    "what": "给 Amazon KDP 自出版作者做 AI 出书工作室，先免费放书脊宽度计算器、封面尺寸、印刷成本、版税计算器、CC BY KDP 规格数据集和 27 篇规则指南，注册送 2,000 免费额度但导出带水印不可销售；付费 $25/$49/$99 月订阅卖可交付的完整 PDF/EPUB/封面与上架表。",
+    "tags": [
+      "免费工具→成品",
+      "规则heavy赛道",
+      "Stripe核验",
+      "海外美元订阅"
+    ],
+    "quote": "cap the free tier at roughly one complete sample job.",
+    "why": "五问答得最干净：抱怨是 KDP 作者算书脊宽度和版税时被规则卡住；竞品和付费意愿已被 700 个 Stripe 订阅验证；钱在「导出可用于销售的成品」那一秒收 $25–$99/月；差异化是免费计算器 + 公开规格数据建立信任、付费卖可上架文件；窗口仍在但依赖 Amazon 规则，AI 插画成本是硬伤。",
+    "learn": "你 12/26–12/27 的 7 个免费样品分支缺的正是后半句：免费额度卡到一个完整样本，然后立刻卖「能拿去用的成品」。Supper Swap 已有免费计划器和 $5 意愿题，Next step 不是加第 8 个免费工具，是在 Waffo 建 $5 四周离线套餐并把结账按钮放进三页免费工具。",
+    "src": "OPC Report · How Solo Founders Turn Free Tools Into $19,972 MRR",
+    "srcurl": "https://opcreport.cn/opc-report-2027-01-01-1101/"
+  },
+  {
+    "id": "d-0101-launchdirectories",
+    "name": "LaunchDirectories.com",
+    "initials": "LD",
+    "color": "linear-gradient(135deg,#4f46e5,#3730a3)",
+    "maker": "Krzysztof Cichy（波兰 · 单人/极小团队）",
+    "handle": "@trust_mrr",
+    "xurl": "",
+    "url": "https://launchdirectories.com/",
+    "revenue": "$100,861 累计 / 近30天 $2.1K–$2.2K",
+    "revSub": "Stripe 经 TrustMRR 核验（2027-01-01 01:01 同步）：340+ 已交付报告、30,000+ 目录提交、75+ 公开评价、0 支付争议、DR 45；刻意无订阅，一次性 $99/$149/$199。",
+    "evidence": "A",
+    "when": "2027-01-01 报告 / 数据 2027-01-01 核验",
+    "grp": "每日新增",
+    "what": "第一版就是自己每次发布时反复重填的那张表格，公开成 131 个目录/发布平台的免费检索目录（107 个免费收录、109 个 dofollow），再卖 $99/$149/$199 一次性人工代投与提交证明报告。",
+    "tags": [
+      "表格起家",
+      "一次性买断",
+      "免费目录",
+      "代劳收钱"
+    ],
+    "quote": "The first version genuinely was a spreadsheet.",
+    "why": "抱怨极具体：每次上线都要重查哪些目录还收投稿、收多少钱；付费意愿由 $100,861 累计 Stripe 实收验证；钱在「你不想自己一个个填表」那一秒一次收 $99–$199；差异化是他维护了实时状态和提交证明；硬伤是一次性收入不滚雪球、目录政策会变。",
+    "learn": "和你的 Waffo 一次性 PDF 同属「卖完成的交付物」而非订阅。它证明海外用户愿为「省掉重复手工操作 + 拿到证明」一次付 $99，你的 $4.80–$6.20 价位甚至还没碰到这个天花板，但前提是先让免费目录/样品把陌生人带进来。",
+    "src": "OPC Report · 2027-01-01",
+    "srcurl": "https://opcreport.cn/opc-report-2027-01-01-1101/"
+  },
+  {
+    "id": "d-0101-miqat",
+    "name": "Miqat AI",
+    "initials": "MA",
+    "color": "linear-gradient(135deg,#d97706,#b45309)",
+    "maker": "Hamza el asri（单人 · 2026-07 创立）",
+    "handle": "",
+    "xurl": "",
+    "url": "https://apps.apple.com/",
+    "revenue": "$2,922 MRR / $35,496 累计",
+    "revSub": "RevenueCat 经 TrustMRR 核验（2026-12-31 18:23 同步）：649 活跃订阅、近 30 天 $1,890、4.6/5（136 评分）；2026-06 首发月 $16,119 后衰减到 $1,890–$2,200；仅 TikTok 自然短演示、X 仅 6 粉丝。",
+    "evidence": "A",
+    "when": "2027-01-01 报告 / 数据 2026-12-31 核验",
+    "grp": "每日新增",
+    "what": "iPhone 晨礼闹钟：不到净身区用摄像头验证就不停；端侧 AI、支持阿英法马四种语言，免费可探索，真闹钟订阅 $6.99/周、$22.99/月、$12.99–$29.99/年，靠 TikTok 15 秒验证动作演示获客。",
+    "tags": [
+      "拍照验证",
+      "习惯打卡",
+      "RevenueCat核验",
+      "衰减警示"
+    ],
+    "quote": "a proof gate: make the user do one small, verifiable action before the product delivers its payoff",
+    "why": "抱怨是「贪睡键一按就继续睡，没人证明我真的起来了」；付费由 649 个 RevenueCat 订阅验证；钱在每天清晨那个已存在的时刻收 $6.99/周；差异化是把验证绑在原本就要做的净身动作上、且端侧运行；窗口的硬伤是闹钟不稳定的用户抱怨和首月爆发后的衰减。",
+    "learn": "你做习惯/戒瘾打卡时最容易犯的错是「加一个新动作」，Miqat 反过来：验证必须寄生在已有动作上。免费只放演示、不放无限次真闹钟——这条对 clearsmoke-web 和未来任何打卡工具都成立，但它目前不在主线上，别现在开新坑。",
+    "src": "OPC Report · How to Copy a $2,922 MRR Solo Alarm App Built for Under $300",
+    "srcurl": "https://opcreport.cn/opc-report-2027-01-01-0919/"
+  },
+  {
+    "id": "d-0101-pdfvault",
+    "name": "PDF Vault",
+    "initials": "PV",
+    "color": "linear-gradient(135deg,#7c3aed,#5b21b6)",
+    "maker": "Brandon（美国 · 单人 · 2026-03 创立）",
+    "handle": "pdfvault.so",
+    "xurl": "",
+    "url": "https://pdfvault.so/",
+    "revenue": "$82,946 累计 / $2,205 MRR",
+    "revSub": "Stripe 经 TrustMRR 核验（2026-12-30 23:54 同步）：近 30 天 $6.9K（环比 -27%）、238 活跃订阅；创始人自述 424 活跃付费会员与账本口径不一致，以 Stripe 为准；挂牌价 $123,000 未成交。",
+    "evidence": "A",
+    "when": "2027-01-01 报告 / 数据 2026-12-30 核验",
+    "grp": "每日新增",
+    "what": "卖「可拿去转售的 PDF 生意包」：$29 一次性授权（$67 打包）+ $9/月托管页，每款授权上限 15 份、卖一份涨一次价、每周固定开一次新品窗口；无 AI 账单、无广告预算，一封每周邮件驱动。",
+    "tags": [
+      "一次性PDF",
+      "限量涨价",
+      "每周开售",
+      "Stripe核验"
+    ],
+    "quote": "licenses are capped at 15 per product, price rises with each sale, and new products open only in weekly drops",
+    "why": "抱怨是「想卖数字产品但不会做页面、也没理由让人现在买」；付费由 $82,946 实收验证；钱在「15 份卖完前」那一秒一次收 $29 + $9/月；差异化是页面上可核查的稀缺（余量与涨价），不是功能；硬伤是近 30 天环比 -27%、每周开售需要持续供给。",
+    "learn": "这是和你 vintage-paper-store 结构最像的可核验对照：同样是 PDF、一次性收钱、自动交付页、美元定价。它多出来的不是产品，是「15 份上限 + 涨价 + 每周开售」的可验证紧迫感；你的 9 个 Waffo 商品目前只是静态价目表，没有紧迫机制。",
+    "src": "OPC Report · 2027-01-01",
+    "srcurl": "https://opcreport.cn/opc-report-2027-01-01-0919/"
+  },
+  {
+    "id": "d-0101-elitehoops",
+    "name": "Elite Hoops",
+    "initials": "EH",
+    "color": "linear-gradient(135deg,#0ea5e9,#0369a1)",
+    "maker": "Jordan Morgan（美国 · 单人开发）",
+    "handle": "",
+    "xurl": "",
+    "url": "https://www.indiehackers.com/post/case-studies/eight-of-a-basketball-apps-last-10-team-plans-came-from-google-search-not-the-app-store-Gszgf0tQ02sFxwNAv4mp",
+    "revenue": "球队套餐 ≥$200/年（单笔约 $1,800）",
+    "revSub": "RevenueCat Launched 播客 2026-12 圣诞特辑创始人自报：最近 10 份球队套餐 8 份始于 Google 搜索并在网站 Stripe 结账；4 月取消免费试用、测试近两个月后未恢复；未给出总营收或 ARPU 前后数字。",
+    "evidence": "B",
+    "when": "2026-12-31",
+    "grp": "每日新增",
+    "what": "单人做的篮球战术 App，2026 年把网站补成完整产品（账号、同步、网页战术板、免登录先画战术），教练在网页买 $200+/年球队套餐把助教、球员和家长拉进来，用 Stripe 绕过 Apple 抽成。",
+    "tags": [
+      "网页Stripe",
+      "SEO获客",
+      "免登录试用",
+      "取消免费试用"
+    ],
+    "quote": "A lot of people use Elite Hoops and don't even download the app now",
+    "why": "抱怨是教练在 Chromebook/学校电脑上画战术、家长用 Android 而 App 没有 Android 版；付费由具体套餐价和已成交俱乐部验证；钱在「要给全队开账号」那一秒收 $200+/年（28 队约 $1,800）；差异化是免登录直接画战术 + 网页全功能；硬伤是依赖篮球季和 SEO 排名。",
+    "learn": "对你的海外获客口径很有用：先让人不注册就把核心动作跑完（你的 planner.html 已做到），再用网页美元结账收高一点的单次价，不必挤 App Store；同时它把「取消免费试用」当 ARPU 实验做了两个月——你缺的不是试用策略，是第一个付费入口。",
+    "src": "Indie Hackers · Case Studies 2026-12-31",
+    "srcurl": "https://www.indiehackers.com/post/case-studies/eight-of-a-basketball-apps-last-10-team-plans-came-from-google-search-not-the-app-store-Gszgf0tQ02sFxwNAv4mp"
+  },
+  {
+    "id": "d-0101-findaifor",
+    "name": "findaifor.me",
+    "initials": "FA",
+    "color": "linear-gradient(135deg,#0891b2,#0e7490)",
+    "maker": "匿名独立开发者（中文圈一手复盘，方法论对照）",
+    "handle": "findaifor.me",
+    "xurl": "",
+    "url": "https://juejin.cn/post/7725274867469189170",
+    "revenue": "首单 $9.99（2026-12-29）",
+    "revSub": "作者公开后台时间线：11 月 3 次结账放弃，12/13、12/22×2、12/23、12/24 共 5 次 Basic 结账过期未付；12/29 12:01 免费名额 3/3 用尽后买家直接选 Basic，12:19 美国 Visa 借记卡付款成功 $9.99；当天修复付款后卡人工审核的问题。",
+    "evidence": "B",
+    "when": "2026-12-29",
+    "grp": "每日新增",
+    "what": "面向海外站长/AI 产品的导航与投稿站：清理弹窗广告和假验证码遮罩、站点统一英文、给热门工具页补截图与核实价格、把每天免费投稿名额卡到 3 个并在用尽后默认选中 $9.99 Basic 套餐。",
+    "tags": [
+      "结账断点",
+      "免费名额限流",
+      "英文信任",
+      "中文圈方法论"
+    ],
+    "quote": "需求一直有，但所有人都卡在了付款前最后一步。",
+    "why": "抱怨是「想被收录但不想挨个填表」；付费由真实扣款 $9.99 和 8 次放弃记录同时验证；钱在「当天免费名额用完、Basic 已默认选中」那一秒；差异化不是功能而是把信任漏点（弹窗广告、中英混杂、付款后卡人工审核）逐个补掉；硬伤是客单低、无复购机制。",
+    "learn": "直接对照你 12/26–12/27 在 vintage-paper-store 的 improve/storefront-checkout-clarity 分支：你在查「订单丢失时何时允许重开结账」和本地收据核对，方向对了。但它证明很多时候不是支付网关坏了，而是付款前页面信任和免费额度的默认选项没设好——先补页面，再改后端。",
+    "src": "稀土掘金 · 导航站首单复盘（中文圈方法论，非目标市场）",
+    "srcurl": "https://juejin.cn/post/7725274867469189170"
+  },
   {
     "id": "d-1225-leadverse",
     "name": "Leadverse",
@@ -1224,6 +1386,7 @@ window.DAILY = [
     src:"什么值得做 067 期（TrustMRR 曲线）", srcurl:"https://stringers.io/demo/article/067.html"
   }
 ]
+
 
 
 

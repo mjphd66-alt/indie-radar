@@ -5,8 +5,52 @@
    只增不减，按 id 去重。srcurl 必须能点开到原始出处
    字段：id / who / initials / color / topic / quote / take / src / srcurl
    ============================================================ */
-window.QUOTES_DATE = "2026-12-25";
+window.QUOTES_DATE = "2027-01-01";
 window.QUOTES = [
+  {
+    "id": "q-0101-freetier",
+    "who": "OPC Report · How Solo Founders Turn Free Tools Into $19,972 MRR",
+    "initials": "OP",
+    "color": "#059669",
+    "topic": "免费额度怎么卡",
+    "quote": "Pitfall: free users who never hit a real frustration will not convert; cap the free tier at roughly one complete sample job.",
+    "take": "这句话直接判了你 12/26–12/27 那 7 个分支的死刑：免费样品、免费离线练习、免费 PDF 全做完了，但没有一个把免费额度卡在「一个完整样本」之后接上付费入口。免费给到能自己反复用，就永远没有那个非要付钱的瞬间。kdpbook.io 的 2,000 免费额度给的是带水印、不可销售的导出，卖的是能直接拿去卖的成品。",
+    "src": "OPC Report · 2027-01-01",
+    "srcurl": "https://opcreport.cn/opc-report-2027-01-01-1101/"
+  },
+  {
+    "id": "q-0101-proofgate",
+    "who": "OPC Report · How to Copy a $2,922 MRR Solo Alarm App",
+    "initials": "OP",
+    "color": "#d97706",
+    "topic": "免费给什么",
+    "quote": "Pitfall: giving away unlimited free output means nobody pays; cap the free tier at seeing the result, not running it repeatedly.",
+    "take": "Miqat AI 免费给的是 15 秒演示看机制，付费才给真闹钟；PDF Vault 免费看一款授权 PDF 预览，付费买 15 份上限的完整包。你的 Supper Swap 现在是整包 ZIP 免费下载，连「看结果」和「跑结果」的界线都没画；先别加功能，先画那条线。",
+    "src": "OPC Report · 2027-01-01",
+    "srcurl": "https://opcreport.cn/opc-report-2027-01-01-0919/"
+  },
+  {
+    "id": "q-0101-marclou",
+    "who": "Marc Lou · 2026 年终复盘",
+    "initials": "ML",
+    "color": "#dc2626",
+    "topic": "什么不会被提示词冲掉",
+    "quote": "What got me here is being replaced by AI in real time. My skills and discipline have less and less value when anything digital is just a prompt away.",
+    "take": "他 43 个项目里最赚钱的是 TrustMRR——一个能被外部 Stripe 核验的收入账本，不是代码本身。对照你：真正不能被复制的不是 7 个免费样品分支，而是你已经跑通的 Waffo 结账 + build_delivery.py 交付页 + 可核验的收款记录。把这套装到第二个产品上，比再开第八个分支值钱。",
+    "src": "Indie Hackers · Marc Lou says only one digital asset he owns can't be prompted into existence",
+    "srcurl": "https://www.indiehackers.com/post/takes/marc-lou-says-only-one-digital-asset-he-owns-cant-be-prompted-into-existence-eJlDA4ZFiCs0P7aRI3Ks"
+  },
+  {
+    "id": "q-0101-sortday",
+    "who": "鱼头 · 一日有序 Sortday 创始人年终复盘（中文圈反面镜子）",
+    "initials": "YT",
+    "color": "#7c3aed",
+    "topic": "不上线就不会失败",
+    "quote": "总想把产品再改完美一点，总觉得还没准备好，不敢推到陌生人面前。但其实潜意识是「只要不上线，就不会失败，我只是还没有做好而已」。",
+    "take": "他 9 个月发了 81 个版本、自有产品收入仍是 0，2027 年给自己定的不是新功能而是「100 天找到前 100 个付费用户」。你 12/26–12/27 在 7 个分支上做了 25+ 次提交却一条没合并、一个付款入口没加，然后停了 5 天——是同一面镜子。合并一条、挂上一个 $5 链接，比再开一个分支重要。",
+    "src": "微信公众平台 · Sortday 2026 年终复盘（中文圈方法论，非目标市场）",
+    "srcurl": "https://sortday.cn/"
+  },
   {
     "id": "q-1225-sunflower",
     "who": "Koby Conrad · Sunflower 创始人",
@@ -410,6 +454,7 @@ window.QUOTES = [
     src:"One Person Company 完全指南", srcurl:"https://www.onepersoncompany.one/tutorials/building-in-public"
   }
 ]
+
 
 
 
