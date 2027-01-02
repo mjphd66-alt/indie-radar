@@ -5,8 +5,104 @@
    字段：id / who / handle / platform / when / text(原文) / cn(中文) / url / color / tag
    只增不减，按 id 去重。text 尽量保留原帖原话，cn 是中文提要。
    ============================================================ */
-window.FEED_DATE = "2027-01-01";
+window.FEED_DATE = "2027-01-02";
 window.FEED = [
+  {
+    "id": "f-0102-stringers-index",
+    "who": "Stringers Indie Revenue Index（13,233 个支付验证产品 · 2027-01-02 更新）",
+    "handle": "@stringers_io",
+    "platform": "数据基准",
+    "when": "2027-01-02",
+    "tag": "收入基准",
+    "text": "Data through 2027-01-02 · updated daily, last 2027-01-02 · Only 44.2% earned anything in the last 30 days; more than half made nothing. Among products with revenue, the median is $155 a month. Among products making over $1,000 a month, 40.4% earn most of it from one-time payments or credits, not subscriptions.",
+    "cn": "今天刚更新的 13,233 个开放支付流水产品基准：只有 44.2% 近 30 天有收入，有收入者中位数 $155/月；但在月入过 $1,000 的产品里，40.4% 主要靠一次性付款或积分，不是订阅。一次性买断不是退路，是主流收钱方式之一。",
+    "url": "https://stringers.io/en/stats/indie-revenue.html",
+    "color": "#4f46e5"
+  },
+  {
+    "id": "f-0102-launchvault-trustmrr",
+    "who": "LaunchVault · TrustMRR 拆解（2027-01-01 核验）",
+    "handle": "@launchvault",
+    "platform": "深度拆解",
+    "when": "2027-01-01",
+    "tag": "免费入口→收钱",
+    "text": "TrustMRR's MRR was $17,988 on Jan 1 2027 (Verified). All-time revenue is $467,496 (Verified, read Jan 1 2027). The pattern: Make the proof free, charge around the deal. Keep the front door free and charge where money is already moving. One free thing can feed several paid ones.",
+    "cn": "TrustMRR 用只读 Stripe key 做免费收入验证页做入口，在钱已经在流动的地方收钱：广告位 $299→$699→$999→$1,499/月、上架 $29/$199/$799 一次性、成交 3% finder fee；2027-01-01 核验累计 $467,496、MRR $17,988、12 个活跃订阅、近 30 天 $37,404。",
+    "url": "https://www.launchvault.ca/blog/trustmrr",
+    "color": "#0ea5e9"
+  },
+  {
+    "id": "f-0102-shipped-ditther",
+    "who": "Aashish Kumar · Ditther 作者（Shipped & Paid 2027-01-01 核验）",
+    "handle": "@aashish",
+    "platform": "支付核验案例",
+    "when": "2027-01-01",
+    "tag": "免费档→付费",
+    "text": "Ditther: $449 in the last 30 days (payment-verified), TrustMRR, Polar-verified, Jan 1, 2027. Current MRR is $101 with 14 active subscriptions. He posted on X two or three times a week and shared progress on Reddit without paying for ads. He found that sharing example images, new effects and demo videos worked better than repeatedly posting links.",
+    "cn": "单人设计师用 Claude Code 做浏览器照片/视频特效工具，免费档先给试，Polar 核验近 30 天 $449、累计 $4,343、$101 MRR、14 个活跃订阅。获客靠 X 每周 2–3 帖 + Reddit 发示例图与演示视频，比反复甩链接有效。",
+    "url": "https://shippedandpaid.com/cases/ditther-photo-video-effects-editor-449-30d-polar-verified-claude-code",
+    "color": "#059669"
+  },
+  {
+    "id": "f-0102-learn-farsi",
+    "who": "Thomas van Welsenes · Learn Farsi 作者（Shipped & Paid 2027-01-01 核验）",
+    "handle": "@TVanWelsenes",
+    "platform": "支付核验案例",
+    "when": "2027-01-01",
+    "tag": "网页免费→App付费",
+    "text": "$1,243 in the last 30 days (payment-verified), as of Jan 1, 2027; TrustMRR, Stripe and RevenueCat. Free, short Persian lessons on the web, with a paid plan in the mobile apps. Built with Claude Code.",
+    "cn": "网页端提供免费短波斯语课程，付费计划放在移动端 App；Stripe 与 RevenueCat 核验近 30 天 $1,243。和 TrustMRR 同一结构：免费入口不收钱，在用户已经投入时间的地方收费。",
+    "url": "https://shippedandpaid.com/cases/learn-farsi-persian-lessons-app-1-2k-30d-stripe-revenuecat-verified-claude-code/",
+    "color": "#d97706"
+  },
+  {
+    "id": "f-0102-sarwar-procustomers",
+    "who": "Sarwar Hossain · WebEquipe PDF Search 作者（Indie Hackers 一手自述）",
+    "handle": "@SarwarHossein",
+    "platform": "Indie Hackers",
+    "when": "2026-12-30",
+    "tag": "客户画像校正",
+    "text": "Then I went through the list of sites using Pro. There are 11. None of them is an HR portal or a legal library. Most of the 11 are associations or nonprofits. If you have fewer than 50 customers, open the list and visit every website. It's quick, and I wish I'd done it sooner.",
+    "cn": "做 PDF 站内搜索 WordPress 插件，原以为付费客户是企业 HR/法务，逐个打开 11 个 Pro 网站后发现几乎全是收藏俱乐部、地方报纸、历史协会、自然保护与植物协会。文案从「document management」改成「Search 40 years of newsletters」才对得上真实买家。",
+    "url": "https://www.indiehackers.com/post/we-looked-up-our-11-pro-customers-i-had-pictured-the-wrong-people-JFHHJxrwdbSIlVtOUgM6",
+    "color": "#7c3aed"
+  },
+  {
+    "id": "f-0102-stringers-newyear",
+    "who": "Stringers Market Pulse · 2027-01-01 增长信号",
+    "handle": "@stringers_io",
+    "platform": "榜单信号",
+    "when": "2027-01-01",
+    "tag": "习惯/育儿/餐食",
+    "text": "No Smoking: tracks smoke-free days and money saved for people quitting. New Year quit-smoking demand: rivals rose to more than 2x in a day, this one to 7.6x. Installs / day 226 → 1,713. Lock In: habit and workout tracking where you rank up like in a game. Installs / day 322 → 2,298. Repa: plans a week of meals on your budget and makes the shopping list. Installs / day 366 → 1,407.",
+    "cn": "新年第一波需求同时打中你的三个方向：戒烟打卡 No Smoking 日安装 226→1,713（×7.6）、游戏化习惯 Lock In 322→2,298（×7.1）、按预算做一周餐食与购物清单的 Repa 366→1,407（×3.8）。只披露安装与评分增长，未披露收入，属需求信号不是付费证据。",
+    "url": "https://stringers.io/en/news/googleplay-com.happyverse.quitsmoking.html",
+    "color": "#db2777"
+  },
+  {
+    "id": "f-0102-hn-cadence",
+    "who": "anchit555 · Show HN（作者本人当天发布）",
+    "handle": "@ianchitdas",
+    "platform": "Hacker News",
+    "when": "2027-01-01 10:46 UTC",
+    "tag": "Show HN",
+    "text": "Show HN: Plan all 12 months on one screen like a wall calendar, no scrolling. 108 points, 31 comments.",
+    "cn": "把 12 个月排在一屏、像挂历一样不用滚动的开源工具，当天 108 分 31 条评论。和 Supper Swap 同属「一屏看完、免注册、离线可用」的窄工具形态，但尚未见付费入口。",
+    "url": "https://news.ycombinator.com/item?id=51145206",
+    "color": "#0891b2"
+  },
+  {
+    "id": "f-0102-hn-vectorrabbit",
+    "who": "off-by-some · Show HN（作者本人当天发布）",
+    "handle": "@off_by_some",
+    "platform": "Hacker News",
+    "when": "2027-01-01 01:48 UTC",
+    "tag": "Show HN",
+    "text": "Show HN: Convert raster images to editable SVGs in the browser – VectorRabbit. 27 points, 3 comments.",
+    "cn": "浏览器本地把位图转可编辑 SVG，27 分。零注册、打开即用、当场出结果的「单任务免费工具」样本；与 Ditther 一样，下一步能否收钱取决于有没有把免费结果和付费成品划清边界。",
+    "url": "https://news.ycombinator.com/item?id=51141609",
+    "color": "#65a30d"
+  },
   {
     "id": "f-fb-2138871308331160024",
     "who": "Swyx",
@@ -1583,6 +1679,7 @@ window.FEED = [
     url:"https://www.producthunt.com/feed", color:"#0ea5e9"
   }
 ]
+
 
 
 

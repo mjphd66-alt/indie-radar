@@ -5,8 +5,170 @@
    只增不减，越滚越大。插入前按 id/name 去重，避免同一项目重复堆积
    字段与 MORE 一致；grp 用「每日新增」
    ============================================================ */
-window.DAILY_DATE = "2027-01-01";
+window.DAILY_DATE = "2027-01-02";
 window.DAILY = [
+  {
+    "id": "d-0102-trustmrr",
+    "name": "TrustMRR",
+    "initials": "TM",
+    "color": "linear-gradient(135deg,#4f46e5,#0ea5e9)",
+    "maker": "Marc Lou",
+    "handle": "@marc_lou",
+    "xurl": "https://x.com/marc_lou",
+    "url": "https://trustmrr.com",
+    "revenue": "$467,496",
+    "revSub": "累计（MRR $17,988 · 01-01 核验）",
+    "evidence": "A",
+    "when": "2027-01-01",
+    "grp": "每日新增",
+    "what": "免费提供只读 Stripe key 收入验证页，在钱已经在流动的地方收钱：广告位 $299/月起一路涨到 $1,499/月、上架 $29/$199/$799 一次性、成交收 3% finder fee（$5,000 以内含 Escrow all-in 5.60%）。创始人称用 Cursor 基于自己已在卖的 ShipFast 6 小时做出第一版（另有来源称 24 小时，原文标注 Sources differ）。2027-01-01 核验：累计 $467,496、MRR $17,988、12 个活跃订阅、近 30 天 $37,404。",
+    "tags": [
+      "免费入口",
+      "一次性上架费",
+      "Stripe核验",
+      "单人可做"
+    ],
+    "quote": "Keep the front door free and charge where money is already moving. One free thing can feed several paid ones.",
+    "why": "你和它的结构几乎一模一样：它免费给验证页，你免费给晚餐工具和蝴蝶样品；差别是它把 $29 上架、$299/月广告位和 3% 成交费装在流量已经经过的地方，你三页免费工具里一个付款按钮都没有。",
+    "learn": "别再给免费端加功能，先把收费点装在「用户刚用完免费结果」那一秒；一个免费入口可以喂多个付费商品，但前提是入口真的连着付钱的路。",
+    "src": "LaunchVault · TrustMRR 拆解（2027-01-01 核验）",
+    "srcurl": "https://www.launchvault.ca/blog/trustmrr"
+  },
+  {
+    "id": "d-0102-learn-farsi",
+    "name": "Learn Farsi",
+    "initials": "LF",
+    "color": "linear-gradient(135deg,#d97706,#ea580c)",
+    "maker": "Thomas van Welsenes",
+    "handle": "@TVanWelsenes",
+    "xurl": "https://x.com/TVanWelsenes",
+    "url": "https://shippedandpaid.com/cases/learn-farsi-persian-lessons-app-1-2k-30d-stripe-revenuecat-verified-claude-code/",
+    "revenue": "$1,243",
+    "revSub": "近 30 天（Stripe + RevenueCat 核验）",
+    "evidence": "A",
+    "when": "2027-01-01",
+    "grp": "每日新增",
+    "what": "网页端提供免费短波斯语课程，付费计划放在移动端 App，用 Claude Code 搭出。TrustMRR 2027-01-01 同步的 Stripe 与 RevenueCat 数据显示近 30 天 $1,243。",
+    "tags": [
+      "网页免费",
+      "App付费",
+      "语言学习",
+      "支付核验"
+    ],
+    "quote": "Free, short Persian lessons on the web, with a paid plan in the mobile apps.",
+    "why": "你的 english-learning-app 与 kids-english-checkin 是同类存量，但从未把免费网页和付费成品划出清晰边界；这条给出最小可行结构：免费短内容留在网页，钱在移动端或下载那一秒收。",
+    "learn": "免费的不必是残缺的，但付费的必须是「另一个位置、另一个承诺」；先把边界画出来，再谈加功能。",
+    "src": "Shipped & Paid · Learn Farsi（2027-01-01 核验）",
+    "srcurl": "https://shippedandpaid.com/cases/learn-farsi-persian-lessons-app-1-2k-30d-stripe-revenuecat-verified-claude-code/"
+  },
+  {
+    "id": "d-0102-ditther",
+    "name": "Ditther",
+    "initials": "DT",
+    "color": "linear-gradient(135deg,#059669,#0891b2)",
+    "maker": "Aashish Kumar",
+    "handle": "@aashish",
+    "xurl": "https://x.com/aashish",
+    "url": "https://www.ditther.com/",
+    "revenue": "$449",
+    "revSub": "近 30 天（Polar 核验 · $101 MRR / 14 订阅）",
+    "evidence": "A",
+    "when": "2027-01-01",
+    "grp": "每日新增",
+    "what": "产品设计师用 Claude Code 独立做的浏览器照片/视频特效编辑器，带免费档。TrustMRR 2027-01-01 从 Polar 核验：近 30 天 $449、累计 $4,343、$101 MRR、14 个活跃订阅，挂牌价 $20,000。获客靠 X 每周 2–3 帖与 Reddit 进度帖，不发广告。",
+    "tags": [
+      "免费档",
+      "单人设计",
+      "X+Reddit",
+      "Polar核验"
+    ],
+    "quote": "He found that sharing example images, new effects and demo videos worked better than repeatedly posting links.",
+    "why": "它是你最贴近的地板样本：一个人、一个窄工具、免费试用、14 个付费订阅、$449/月，还没做大就有真实进账。而你的 vintage-paper-store 已经有 9 个付费包与自动交付，却连站外第一声都没发。",
+    "learn": "别只发商品链接，按它的做法发「成品示例图 + 效果演示」——vintage paper 的拼贴样张、Supper Swap 的一屏四周计划表，都是比链接更强的广告。",
+    "src": "Shipped & Paid · Ditther（2027-01-01 核验）",
+    "srcurl": "https://shippedandpaid.com/cases/ditther-photo-video-effects-editor-449-30d-polar-verified-claude-code"
+  },
+  {
+    "id": "d-0102-postiz",
+    "name": "Postiz",
+    "initials": "PZ",
+    "color": "linear-gradient(135deg,#7c3aed,#db2777)",
+    "maker": "Nevo David",
+    "handle": "@wickedguro",
+    "xurl": "https://x.com/wickedguro",
+    "url": "https://postiz.com/pricing",
+    "revenue": "$601,000",
+    "revSub": "MRR（TrustMRR Stripe 核验 $590,000）",
+    "evidence": "A",
+    "when": "2026-12-31",
+    "grp": "每日新增",
+    "what": "开源社媒排期工具，GitHub 明确写「Free forever」且功能不阉割，收钱的是托管版 Postiz Cloud（Standard $29/月）。创始人年终复盘称 12-31 MRR $601,000、17,700+ 付费客户（1 月还是 $19,000）；TrustMRR 12-31 Stripe 核验 $590,000 MRR、17,189 活跃订阅，折合每户约 $34/月。",
+    "tags": [
+      "开源获客",
+      "托管收钱",
+      "Stripe核验",
+      "分销结构"
+    ],
+    "quote": "That's a lot of people paying for software they could run for free.",
+    "why": "它把「免费自己折腾」和「付费立刻能用」的边界做成了托管与运维（数据库、更新、备份、各平台开发者应用审核数周）；你 8 条分支的免费 ZIP 却做到能反复自己用，反而抹掉了付费理由。",
+    "learn": "免费端给「看得到、能试一次」，把省事、完整成品与持续交付留给付费端；这条也提醒别拿 $7M ARR 当一人可复制目标，创始人自报每天 $5,000–$7,000 创作者投放。",
+    "src": "Indie Hackers · An open-source scheduler anyone can run for free（2026-12-31）",
+    "srcurl": "https://www.indiehackers.com/post/numbers/an-open-source-scheduler-anyone-can-run-for-free-now-earns-at-a-7-million-annual-pace-44PA70l72wzrJWZd9WoK"
+  },
+  {
+    "id": "d-0102-webequipe",
+    "name": "WebEquipe PDF Search",
+    "initials": "WE",
+    "color": "linear-gradient(135deg,#2563eb,#0ea5e9)",
+    "maker": "Sarwar Hossain",
+    "handle": "@SarwarHossein",
+    "xurl": "https://www.indiehackers.com/SarwarHossein",
+    "url": "https://webequipe.com/pdf-search/",
+    "revenue": "11 位 Pro 客户",
+    "revSub": "收入未披露 · 客户画像一手复盘",
+    "evidence": "B",
+    "when": "2026-12-30",
+    "grp": "每日新增",
+    "what": "PDF 站内搜索 WordPress 插件。作者原以为付费的是 HR 门户、法务资料库与产品手册，逐个打开 11 个 Pro 网站后发现是收藏俱乐部、地方报纸、历史协会、两个自然保护团体、植物协会、国家体育机构与旧杂志档案。计划把文案从「document management」改成「Search 40 years of newsletters」，并加按日期排序。",
+    "tags": [
+      "客户画像",
+      "PDF",
+      "文案校正",
+      "小样本复盘"
+    ],
+    "quote": "If you have fewer than 50 customers, open the list and visit every website.",
+    "why": "你的 vintage paper 与 junk journaling 俱乐部、手账社群恰好是同一类「协会/兴趣社群」买家，不是企业采购；今天的英文文案与站外社区选择都该按这个画像来，而不是按 SaaS 企业话术。",
+    "learn": "在收入可见之前，最便宜的调研是打开后台逐个看真实买家；文案要写买家自己的一句话，不写品类术语。",
+    "src": "Indie Hackers · We looked up our 11 Pro customers（2026-12-30）",
+    "srcurl": "https://www.indiehackers.com/post/we-looked-up-our-11-pro-customers-i-had-pictured-the-wrong-people-JFHHJxrwdbSIlVtOUgM6"
+  },
+  {
+    "id": "d-0102-newyear-habit",
+    "name": "新年需求波 · No Smoking / Lock In / Repa",
+    "initials": "NY",
+    "color": "linear-gradient(135deg,#db2777,#f97316)",
+    "maker": "Stringers Market Pulse",
+    "handle": "@stringers_io",
+    "xurl": "https://stringers.io/",
+    "url": "https://stringers.io/",
+    "revenue": "未披露收入",
+    "revSub": "仅安装/评分增长 · 需求信号",
+    "evidence": "C",
+    "when": "2027-01-01",
+    "grp": "每日新增",
+    "what": "Stringers 2027-01-01 增长榜：戒烟打卡 No Smoking 日安装 226→1,713（×7.6）；游戏化习惯与健身追踪 Lock In 322→2,298（×7.1）；按预算规划一周餐食并生成购物清单的 Repa 366→1,407（×3.8）。均归因于新年决心季，未披露收入与定价。",
+    "tags": [
+      "习惯打卡",
+      "戒烟",
+      "餐食计划",
+      "需求信号"
+    ],
+    "quote": "New Year quit-smoking demand: rivals rose to more than 2x in a day, this one to 7.6x.",
+    "why": "三条同时打中你的 clearsmoke-web、习惯打卡方向与 Supper Swap 餐食计划，但注意：这是安装量不是付款，正好说明「有需求」和「有付费场景」是两回事，别拿它当开新坑的理由。",
+    "learn": "新年窗口对习惯/餐食类免费获客有用，但真正决定收入的仍是收钱那一秒；先把 Supper Swap 的 $5 链接装好再谈流量。",
+    "src": "Stringers Market Pulse · Jan 1 增长信号",
+    "srcurl": "https://stringers.io/en/news/googleplay-com.happyverse.quitsmoking.html"
+  },
   {
     "id": "d-0101-kdpbook",
     "name": "kdpbook.io",
@@ -1386,6 +1548,7 @@ window.DAILY = [
     src:"什么值得做 067 期（TrustMRR 曲线）", srcurl:"https://stringers.io/demo/article/067.html"
   }
 ]
+
 
 
 

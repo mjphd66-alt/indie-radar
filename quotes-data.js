@@ -5,8 +5,52 @@
    只增不减，按 id 去重。srcurl 必须能点开到原始出处
    字段：id / who / initials / color / topic / quote / take / src / srcurl
    ============================================================ */
-window.QUOTES_DATE = "2027-01-01";
+window.QUOTES_DATE = "2027-01-02";
 window.QUOTES = [
+  {
+    "id": "q-0102-stringers-onetime",
+    "who": "Stringers Indie Revenue Index",
+    "initials": "SI",
+    "color": "#4f46e5",
+    "topic": "一次性付款",
+    "quote": "Among products making over $1,000 a month, 40.4% earn most of it from one-time payments or credits, not subscriptions.",
+    "take": "这条数字直接判了「必须做订阅」的死刑：月入过 $1,000 的样本里四成靠一次性。你的 Waffo 9 个 $4.80–$6.20 买断包和 Supper Swap 的 $5 一次性套餐方向没错，错的是免费入口和付款按钮之间那根线一直没接。",
+    "src": "Stringers · Indie Hacker Revenue Statistics 2027（数据截至 2027-01-02）",
+    "srcurl": "https://stringers.io/en/stats/indie-revenue.html"
+  },
+  {
+    "id": "q-0102-launchvault-front",
+    "who": "LaunchVault · TrustMRR 拆解",
+    "initials": "LV",
+    "color": "#0ea5e9",
+    "topic": "入口与收费点",
+    "quote": "Keep the front door free and charge where money is already moving. One free thing can feed several paid ones.",
+    "take": "照到你身上就是一句话：Supper Swap 的三页免费工具与 vintage-paper-store 的免费蝴蝶样品都是「前门」，你已经把门修了三个月；钱正在流动的地方是「用完免费样品、想要完整成品」那一秒，那一秒至今没有按钮。",
+    "src": "LaunchVault · TrustMRR: a six-hour build, then $445K in revenue（2027-01-01 核验）",
+    "srcurl": "https://www.launchvault.ca/blog/trustmrr"
+  },
+  {
+    "id": "q-0102-sarwar-list",
+    "who": "Sarwar Hossain · WebEquipe PDF Search",
+    "initials": "SH",
+    "color": "#7c3aed",
+    "topic": "看真实买家",
+    "quote": "If you have fewer than 50 customers, open the list and visit every website. It's quick, and I wish I'd done it sooner.",
+    "take": "你现在的真实客户样本是 0，更该做的是把 Waffo 店铺后台打开看一眼有没有订单与访问，而不是再开第 9 条免费分支；等第一笔成交出现，逐个看买家是谁、从哪个社区来，再改英文文案。",
+    "src": "Indie Hackers · We looked up our 11 Pro customers（2026-12-30）",
+    "srcurl": "https://www.indiehackers.com/post/we-looked-up-our-11-pro-customers-i-had-pictured-the-wrong-people-JFHHJxrwdbSIlVtOUgM6"
+  },
+  {
+    "id": "q-0102-postiz-traffic",
+    "who": "Nevo David · Postiz 创始人（Indie Hackers 转述）",
+    "initials": "ND",
+    "color": "#059669",
+    "topic": "入口导流",
+    "quote": "Because anything I build into it will get visibility and traffic.",
+    "take": "Postiz 开源免费版「Free forever」给托管云导了 17,700 个付费客户（TrustMRR 12-31 核验 $590K MRR）。你的 8 条免费分支彼此不导流、Supper Swap 免费工具也没指向收钱端，等于建了入口却没修路。",
+    "src": "Indie Hackers · An open-source scheduler anyone can run for free（2026-12-31）",
+    "srcurl": "https://www.indiehackers.com/post/numbers/an-open-source-scheduler-anyone-can-run-for-free-now-earns-at-a-7-million-annual-pace-44PA70l72wzrJWZd9WoK"
+  },
   {
     "id": "q-0101-freetier",
     "who": "OPC Report · How Solo Founders Turn Free Tools Into $19,972 MRR",
@@ -454,6 +498,7 @@ window.QUOTES = [
     src:"One Person Company 完全指南", srcurl:"https://www.onepersoncompany.one/tutorials/building-in-public"
   }
 ]
+
 
 
 
