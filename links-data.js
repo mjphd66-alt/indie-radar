@@ -72,7 +72,7 @@ window.LINKS = [
   /* ---------- 发布与增长 ---------- */
   {id:"l-betalist",cat:"发布增长",name:"BetaList",url:"https://betalist.com/",icon:"🧪",desc:"早期产品曝光目录",by:"本站补充",color:"#0891b2"},
   {id:"l-saashub",cat:"发布增长",name:"SaaSHub",url:"https://www.saashub.com/",icon:"🧰",desc:"SaaS 产品目录和对比页",by:"本站补充",color:"#0891b2"},
-  {id:"l-indiehackers-tools",cat:"发布增长",name:"Open Startup List",url:"https://openstartup.dev/",icon:"💹",desc:"公开收入的创业公司列表，看真实增长曲线",by:"本站补充",color:"#0891b2"},
+  {id:"l-indiehackers-tools",cat:"发布增长",name:"Open Startup List",url:"https://openstartuplist.com/",icon:"💹",desc:"公开分享收入、流量等真实指标的创业公司目录，看真实增长曲线（原 openstartup.dev 已无法解析，2027-01-02 核实迁至此官方地址）",by:"本站补充",color:"#0891b2"},
 
   /* ---------- 海外社交 / 内容 ---------- */
   {id:"l-yt",cat:"海外社交",name:"YouTube",url:"https://www.youtube.com/",icon:"▶️",desc:"全球最大视频平台，教程 / 演示 / 找灵感",by:"国外常用",color:"#ff0000"},
