@@ -34,22 +34,32 @@
     position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);
     backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--border);
   }
-  .hd{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;padding:8px 0;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.02em;font-size:17px}
+  .hd{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;padding:8px 0;flex-wrap:nowrap}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.02em;font-size:17px;flex:none}
   .brand .mark{
     width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
     background:linear-gradient(135deg,#4f46e5,#7c6cf5);color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.28)
   }
   .brand .mark svg{width:18px;height:18px}
   .brand small{font-weight:500;color:var(--faint);font-size:11px;display:block;letter-spacing:.06em;text-transform:uppercase;line-height:1}
-  nav{display:flex;flex-wrap:wrap;gap:4px;background:#f0f1f4;padding:4px;border-radius:11px;max-width:60vw}
+  nav{display:flex;flex-wrap:nowrap;gap:4px;background:#f0f1f4;padding:4px;border-radius:11px;overflow-x:auto;max-width:none;-webkit-overflow-scrolling:touch}
   nav::-webkit-scrollbar{display:none}
   nav button{
     border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;
     padding:7px 12px;border-radius:8px;transition:.18s;white-space:nowrap;flex:none;cursor:pointer;
   }
   nav button.active{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-  .hd-right{display:flex;align-items:center;gap:10px}
+  .hd-right{display:flex;align-items:center;gap:10px;flex:none}
+  /* 二级入口条：单排横向滚动，不折行 */
+  .subnav-wrap{max-width:1160px;margin:0 auto;padding:10px 24px 0}
+  .subnav{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .subnav::-webkit-scrollbar{display:none}
+  .subnav button{
+    border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:12.5px;font-weight:650;
+    padding:6px 12px;border-radius:9px;white-space:nowrap;flex:none;transition:.15s
+  }
+  .subnav button:hover{border-color:var(--primary-line);color:var(--primary)}
+  .subnav button.on{background:var(--primary-soft);border-color:var(--primary-line);color:var(--primary)}
   .fav-count{
     display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);
     border:1px solid var(--border);background:#fff;padding:6px 11px;border-radius:9px;font-weight:600
@@ -57,7 +67,7 @@
   .fav-count b{color:var(--rose);font-variant-numeric:tabular-nums}
 
   /* hero */
-  .hero{padding:44px 0 26px}
+  .hero{padding:30px 0 20px}
   .eyebrow{
     display:inline-flex;align-items:center;gap:7px;color:var(--primary);
     background:var(--primary-soft);border:1px solid var(--primary-line);
@@ -67,7 +77,7 @@
   h1{font-size:35px;line-height:1.2;letter-spacing:-.035em;margin:16px 0 12px;font-weight:800}
   h1 em{font-style:normal;color:var(--primary)}
   .sub{color:var(--muted);font-size:15px;max-width:660px;margin:0}
-  .stats{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
+  .stats{display:flex;gap:28px;margin-top:18px;flex-wrap:wrap}
   .stat{display:flex;flex-direction:column;gap:2px}
   .stat b{font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .stat span{font-size:12px;color:var(--muted)}
@@ -294,7 +304,12 @@
   @keyframes pulse{0%,100%{box-shadow:0 0 0 4px var(--rose-soft)}50%{box-shadow:0 0 0 7px rgba(225,29,72,.06)}}
   .live-updated{font-size:12px;color:var(--muted);white-space:nowrap}
   /* ---- 四步决策地图：全站骨架 ---- */
-  .roadmap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin:2px 0 22px;box-shadow:var(--shadow)}
+  .roadmap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:0 18px 14px;margin:2px 0 22px;box-shadow:var(--shadow)}
+  .roadmap[open]{padding-top:14px}
+  .roadmap>summary{list-style:none;cursor:pointer;padding:12px 0;font-size:13.5px;font-weight:750;color:var(--text)}
+  .roadmap>summary::-webkit-details-marker{display:none}
+  .roadmap>summary span{font-weight:500;color:var(--muted);font-size:12px;margin-left:8px}
+  .roadmap[open]>summary{padding:0 0 10px;border-bottom:1px solid var(--border);margin-bottom:12px}
   .roadmap-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
   .roadmap-hd h3{font-size:14px;font-weight:750;margin:0}
   .roadmap-hd p{font-size:12px;color:var(--muted);margin:0}
@@ -311,7 +326,10 @@
   .roadmap-foot{font-size:11.5px;color:var(--faint);margin:11px 2px 0;line-height:1.6}
   @media(max-width:760px){.roadmap-steps{grid-template-columns:repeat(2,1fr)}}
   .live-filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
-  .live-feed{position:relative;padding-left:22px;margin-bottom:30px}
+  .live-more-wrap{display:flex;justify-content:center;margin:-14px 0 30px}
+  .live-more-btn{border:1px solid var(--primary-line);background:var(--surface);color:var(--primary);font-size:12.5px;font-weight:700;padding:9px 18px;border-radius:9px}
+  .live-more-btn:hover{background:var(--primary-soft)}
+  .live-feed{position:relative;padding-left:22px;margin-bottom:14px}
   .live-feed::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--border)}
   .live-item{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:14px 16px;margin-bottom:11px;box-shadow:var(--shadow);animation:rise .35s ease both}
   .live-item::before{content:"";position:absolute;left:-21px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--item-color,var(--primary));border:2px solid var(--surface);box-shadow:0 0 0 2px var(--item-color,var(--primary))}
@@ -326,19 +344,20 @@
   .live-cn{font-size:12.5px;line-height:1.6;color:var(--muted);border-left:3px solid var(--primary-line);padding-left:10px;margin:6px 0 10px}
   .live-go{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--primary);text-decoration:none}
   .live-go:hover{text-decoration:underline}
-  .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+  .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px}
   .proj{
     background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:17px 18px;
     box-shadow:var(--shadow);transition:.2s;cursor:pointer;position:relative;animation:rise .35s ease both
   }
   .proj:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--border-strong)}
   .proj .p-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .proj .p-top>div:nth-child(2){min-width:0;flex:1 1 auto;overflow:hidden}
   .proj .p-logo{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;flex:none}
-  .proj .p-name{font-weight:750;font-size:15px;letter-spacing:-.01em}
-  .proj .p-maker{font-size:11.5px;color:var(--muted);margin-top:1px}
-  .proj .p-rev{margin-left:auto;text-align:right;flex:none}
-  .proj .p-rev b{display:block;font-size:14px;color:var(--green);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-  .proj .p-rev span{font-size:10px;color:var(--faint)}
+  .proj .p-name{font-weight:750;font-size:15px;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .proj .p-maker{font-size:11.5px;color:var(--muted);margin-top:1px;overflow-wrap:anywhere}
+  .proj .p-rev{margin-left:auto;text-align:right;min-width:0;max-width:42%;flex:0 1 auto;overflow:hidden}
+  .proj .p-rev b{display:block;font-size:14px;color:var(--green);font-variant-numeric:tabular-nums;letter-spacing:-.01em;overflow-wrap:anywhere;word-break:break-word}
+  .proj .p-rev span{display:block;font-size:10px;color:var(--faint);overflow-wrap:anywhere;word-break:break-word;line-height:1.4}
   .proj .p-what{font-size:13px;color:#374151;line-height:1.6;margin:0 0 11px}
   .proj .p-tags{display:flex;gap:5px;flex-wrap:wrap}
   .proj .p-tag{font-size:10.5px;background:var(--surface-2);border:1px solid var(--border);color:var(--muted);padding:2px 7px;border-radius:5px}
@@ -348,7 +367,7 @@
   .p-fav{border:0;background:transparent;font-size:16px;color:var(--faint);padding:0;line-height:1}
   .p-fav.on{color:var(--rose)}
   .qfilters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
-  .quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;padding-bottom:20px}
+  .quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px;padding-bottom:20px}
   .quote{
     background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:18px 20px;
     box-shadow:var(--shadow);display:flex;flex-direction:column;animation:rise .35s ease both
@@ -550,10 +569,16 @@
   }
   @media(max-width:720px){
     h1{font-size:27px} nav button{padding:7px 10px;font-size:12px} .hd-right .fav-count span{display:none}
+    .brand{font-size:15px} .brand .mark{width:28px;height:28px}
+    .hd{flex-wrap:wrap;gap:8px;min-height:0;padding:8px 0}
+    nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto}
+    .subnav-wrap{padding:8px 16px 0}
     .search-row{flex-direction:column} .btn-primary{padding:12px} .wrap{padding:0 16px}
     .stats{gap:18px} .preview{grid-template-columns:1fr}
     .feed-banner{flex-direction:column;align-items:flex-start} .fb-btn{width:100%}
     .feed-section-head h2{font-size:16px}
+    .proj .p-rev{max-width:46%}
+    .roadmap>summary span{display:block;margin:3px 0 0}
   }
 </style>
 </head>
@@ -565,59 +590,22 @@
       <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span>
       <span>灵感雷达<small>Indie Radar</small></span>
     </div>
-    <nav>
-      <button data-tab="feed" class="active">今日灵感</button>
-      <button data-tab="mentor" style="color:#0d9488;font-weight:700">🎯 我的项目 · 导师诊断</button>
-      <button data-tab="links" style="color:#0891b2;font-weight:700">🧭 工具导航</button>
-      <button data-tab="copy">抄思路</button>
-      <button data-tab="domains">全领域案例</button>
-      <button data-tab="rankings">排行榜</button>
-      <button data-tab="ideas">抱怨→方向</button>
-      <button data-tab="masters">高手心法</button>
-      <button data-tab="debate">观点碰撞</button>
-      <button data-tab="council" style="color:#7c3aed;font-weight:700">⚡ 创业心法局</button>
-      <button data-tab="cases">案例库</button>
-      <button data-tab="guide">怎么扒信息</button>
-      <button data-tab="favs">我的收藏</button>
-      <button data-tab="saved" style="color:#be185d;font-weight:700">📚 我存的好文</button>
+    <nav id="mainNav" aria-label="一级导航">
+      <button data-tab="feed" class="active">今日动态</button>
+      <button data-tab="ideas">找方向</button>
+      <button data-tab="cases">案例与心法</button>
+      <button data-tab="favs">我的</button>
     </nav>
     <div class="hd-right">
       <div class="fav-count" title="已收藏的案例">★ <b id="favNum">0</b> <span>个收藏</span></div>
     </div>
   </div>
 </header>
+<div class="subnav-wrap"><div class="subnav" id="subnav" aria-label="二级栏目"></div></div>
 
 <main class="wrap">
 
-  <!-- ============ MENTOR TAB (GITHUB 深度绑定) ============ -->
-  <div id="tab-mentor" class="hidden">
-    <section class="hero" style="padding-bottom:16px">
-      <span class="eyebrow"><span class="dot"></span> 绑定你的 GitHub · 每天随雷达自动更新</span>
-      <h1>你的家底，<em>和下一步该押哪一张牌</em></h1>
-      <p id="mentorHeadline"></p>
-    </section>
-    <div class="feed-section-head">
-      <div><h2>① GitHub 今日脉搏</h2><p>只列真实提交，不编进度</p></div>
-      <span class="live-updated" id="mentorDate">—</span>
-    </div>
-    <div class="idea-list" id="mentorPulse"></div>
-    <div class="feed-section-head">
-      <div><h2>② 项目组合 · 按战略优先级</h2><p>主线先跑通，存量只留资产，不开新坑</p></div>
-    </div>
-    <div class="projects" id="mentorPortfolio"></div>
-    <div class="feed-section-head">
-      <div><h2>③ 主线五问诊断</h2><p>抱怨 → 竞品 → 钱从哪一秒来 → 为什么是我 → 未来会怎么样</p></div>
-    </div>
-    <div class="idea-list" id="mentorFiveQ"></div>
-    <div class="feed-section-head">
-      <div><h2>④ 未来项目路线图</h2><p>每个候选都带启动触发条件，没到条件不动手</p></div>
-    </div>
-    <div class="templates" id="mentorRoadmap"></div>
-    <div class="feed-section-head">
-      <div><h2>⑤ 今天该做的三件事</h2><p>导师不画饼，只给能验证的动作</p></div>
-    </div>
-    <div class="idea-list" id="mentorNext"></div>
-  </div>
+  <!-- 个人导师诊断看板已从公开站移除；mentor-data.js 仅作本地存档保留，不加载、不展示。 -->
 
   <!-- ============ FEED TAB (DEFAULT) ============ -->
   <div id="tab-feed">
@@ -628,13 +616,23 @@
       <div class="stats">
         <div class="stat"><b id="feedProjN">—</b><span>真实案例</span></div>
         <div class="stat"><b id="feedQuoteN">—</b><span>开发者观点</span></div>
-        <div class="stat"><b id="dailyDate">—</b><span>更新至</span></div>
-        <div class="stat"><b id="dailyNum">—</b><span>每日新增</span></div>
+        <div class="stat"><b id="dailyDate">—</b><span>动态更新至</span></div>
+        <div class="stat"><b id="dailyNum">—</b><span>当日新增 / 累计</span></div>
       </div>
     </section>
 
-    <!-- ===== 四步决策地图：全站骨架 ===== -->
-    <div class="roadmap">
+    <!-- ===== 一手动态流：进来第一眼看到 ===== -->
+    <div class="feed-section-head" style="margin-top:0">
+      <div><h2><span class="live-dot"></span> 开发者动态 · 一手</h2><p id="feedLiveHint">按时间倒序 · 点「看原帖」跳转原处</p></div>
+      <span class="live-updated" id="feedLiveDate">—</span>
+    </div>
+    <div class="live-filters" id="liveFilters"></div>
+    <div class="live-feed" id="liveFeed"></div>
+    <div class="live-more-wrap" id="liveMoreWrap"></div>
+
+    <!-- ===== 四步决策地图：全站骨架（默认折叠，放在一手动态之后） ===== -->
+    <details class="roadmap" id="roadmapBox">
+      <summary>四步决策地图 · 全站骨架<span>点开查看：找痛点 → 做最小 → 收到钱 → 滚雪球</span></summary>
       <div class="roadmap-hd">
         <h3>你现在卡在哪一步？</h3>
         <p>点对应板块直接跳过去 · 这四步是全站唯一的骨架，其它板块都挂在下面</p>
@@ -665,27 +663,19 @@
           <div class="rm-go"><span>高手心法</span><span>观点碰撞</span><span>创业心法局</span></div>
         </div>
       </div>
-      <p class="roadmap-foot">你过去的项目大多卡在「找痛点」就跳去做产品——所以做着做着没兴趣、也没有付费场景。判断一条需求值不值得做，按这条链顺序过一遍：<strong>① 抱怨</strong>（谁、哪一刻、对什么烦）→ <strong>② 竞品情况</strong>（谁已经在收钱、收多少）→ <strong>③ 钱从哪一秒来</strong>（哪一步肯掏钱、多少钱）→ <strong>④ 为什么是我</strong>（一个能说清的切口）→ <strong>⑤ 未来会怎么样</strong>（窗口、续费、大厂会不会顺手补掉）。答不出第 ③ 问，就是没有付费场景，别动手。往下的一手动态流是每天的真实外部信号；这张地图是让你把信号挂上去的骨架。</p>
-    </div>
-
-    <!-- ===== 一手动态流：进来第一眼看到 ===== -->
-    <div class="feed-section-head" style="margin-top:4px">
-      <div><h2><span class="live-dot"></span> 开发者动态 · 一手</h2><p id="feedLiveHint">关注的人今天发了什么 · 已接通 Follow Builders（AI Builder 原帖 + 播客） · 按时间倒序 · 点「看原帖」跳转原处</p></div>
-      <span class="live-updated" id="feedLiveDate">—</span>
-    </div>
-    <div class="live-filters" id="liveFilters"></div>
-    <div class="live-feed" id="liveFeed"></div>
+      <p class="roadmap-foot">做项目时先问自己：判断一条需求值不值得做，按这条链顺序过一遍：<strong>① 抱怨</strong>（谁、哪一刻、对什么烦）→ <strong>② 竞品情况</strong>（谁已经在收钱、收多少）→ <strong>③ 钱从哪一秒来</strong>（哪一步肯掏钱、多少钱）→ <strong>④ 为什么是我</strong>（一个能说清的切口）→ <strong>⑤ 未来会怎么样</strong>（窗口、续费、大厂会不会顺手补掉）。答不出第 ③ 问，就是没有付费场景，别动手。上面的一手动态流是真实外部信号；这张地图是让你把信号挂上去的骨架。</p>
+    </details>
 
     <div class="feed-banner">
       <div class="fb-text">
-        <b>每天自动更新 · 只增不减 · 每天早上 9 点</b>
-        <span><b>在线版：<a href="https://mjphd66-alt.github.io/indie-radar/" target="_blank" rel="noopener">mjphd66-alt.github.io/indie-radar</a></b>　手机、别的电脑打开就能看，每天更新后自动同步。每天新抓到的案例插到最前面，原来的一个都不删——案例库只会越滚越大。除了每天自动更新，你随时可以让我再批量补一批，或顺着「排行榜」里那 11 个真实榜单自己挖。现在共 9 个板块：今日灵感、我的项目·导师诊断、抄思路、全领域案例、排行榜、抱怨→方向、高手心法、观点碰撞、案例库，内容都分「原文原话 + 我的看法」两层。想改频率跟我说一声即可。</span>
+        <b>本版整理于 2027-01-02 · 只增不减 · 按批次累积</b>
+        <span><b>在线版：<a href="https://mjphd66-alt.github.io/indie-radar/" target="_blank" rel="noopener">mjphd66-alt.github.io/indie-radar</a></b>　手机、别的电脑打开就能看。现有 <b id="bannerTabInfo">13 个板块</b>，归入顶部 4 个一级入口，二级菜单可直达全部栏目；内容分「原文原话 + 我的看法」两层。一手动态与每日案例更新至 2027.01.02；全领域案例、抱怨→方向、排行榜、工具导航、高手心法、我存的好文等为静态整理，数据日期见各栏目右上角。</span>
       </div>
       <button class="fb-btn" id="setupPushBtn">了解定期推送</button>
     </div>
 
     <div class="feed-section-head">
-      <div><h2>① 在赚钱的小项目</h2><p id="feedProjHint">25 个真实案例 · 点卡片看「原文原话 + 我的看法」两层</p></div>
+      <div><h2>① 在赚钱的小项目</h2><p id="feedProjHint">真实案例 · 点卡片看「原文原话 + 我的看法」两层</p></div>
       <button class="refresh-btn" id="shuffleBtn" title="重新排序">↻ 换一批顺序</button>
     </div>
     <div class="qfilters" id="projectFilters"></div>
@@ -693,6 +683,7 @@
 
     <div class="feed-section-head" style="margin-top:38px">
       <div><h2>② 开发者原话 · 观点卡</h2><p>从公开帖子里提炼的观点，附原话出处。点一下可筛选主题</p></div>
+      <span class="live-updated" id="quoteDate">—</span>
     </div>
     <div class="qfilters" id="quoteFilters"></div>
     <div class="quotes" id="quoteFeed"></div>
@@ -719,7 +710,8 @@
     </div>
 
     <div class="feed-section-head" style="margin-top:30px">
-      <div><h2>① 可替换的形态模板</h2><p>点卡片看：这个形态谁验证过、赚多少、怎么换成你的、坑在哪</p></div>
+      <div><h2>① 可替换的形态模板</h2><p>静态模板 · 样本日期见卡片</p></div>
+      <span class="live-updated">静态整理</span>
     </div>
     <div class="templates" id="templateFeed"></div>
 
@@ -763,6 +755,7 @@
       <h1>别瞎找，<em>去这些榜单看</em></h1>
       <p class="sub">你要的「排行榜」——不是我编的排名，而是真实存在、每天有人更新的行业榜单和数据站。每个都告诉你：能看什么、怎么用它找方向、可信度几何、坑在哪。点卡片看完整用法。</p>
     </section>
+    <div class="feed-section-head"><div><h2>真实榜单与数据源</h2><p>静态整理 · 数据日期见右上角</p></div><span class="live-updated" id="rankDate">—</span></div>
     <div class="qfilters" id="rankFilters"></div>
     <div class="templates" id="rankFeed"></div>
     <div class="copy-callout" style="margin-top:26px">
@@ -823,6 +816,7 @@
         <div class="stat"><b>本地</b><span>仅存此设备</span></div>
         <div class="stat"><b>A/B</b><span>两方原话</span></div>
       </div>
+      <span class="live-updated" id="debateDate" style="display:inline-block;margin-top:10px">—</span>
     </section>
     <div class="debate-list" id="debateFeed"></div>
     <div class="copy-callout" style="margin-top:26px">
@@ -993,6 +987,7 @@
       <span class="eyebrow"><span class="dot"></span> 一键直达 · 点开就走</span>
       <h1>开发者<em>常用网址</em>导航</h1>
       <p class="sub">刘小排推荐 + 本站抓取常用源，按用途分好类。点卡片新标签页打开，不耽误你继续看灵感。</p>
+      <span class="live-updated" id="linkDate" style="display:inline-block;margin-top:10px">—</span>
     </section>
     <div class="link-cats" id="linkCats"></div>
     <div id="linkGroups"></div>
@@ -1035,7 +1030,6 @@
 <!-- 外部数据文件（主逻辑只读不写） -->
 <script src="daily-data.js"></script>
 <script src="feed-data.js"></script>
-<script src="mentor-data.js"></script>
 <script src="links-data.js"></script>
 <script src="domains-data.js"></script>
 <script src="rankings-data.js"></script>
@@ -1098,16 +1092,7 @@ const FRESH = [
     learn:"用免费档覆盖英西语和公开样片导流，付费靠语言数 / 风格数 / 私有内容 / 自动化深度分层——这是很标准的单人 SaaS 阶梯。",
     src:"SoloEZ 周刊 168 期转述原帖", srcurl:"https://www.soloez.com/weekly/soloez-168"
   },
-  {
-    id:"f-budget", name:"Budget Bestie", initials:"BB", color:"linear-gradient(135deg,#ec4899,#be185d)",
-    maker:"女性向预算 App", handle:"@rsalimx", xurl:"https://x.com/rsalimx", url:"",
-    revenue:"$20K / 月", revSub:"单条短视频 3000 万+ 播放", evidence:"C", when:"2026-11-30",
-    what:"把抽象的预算管理变成有叙事感的故事化体验，靠一条短视频爆了 3000 万播放。",
-    tags:["消费级 App","短视频获客","女性向","叙事化"],
-    why:"和 Recus 形成鲜明对比：一个靠情绪张力在短视频传播，一个靠搜索和直接需求。两条路都能通，关键是选对和你产品匹配的渠道。",
-    learn:"工具类也可以靠内容出圈——把枯燥的功能包装成有情绪、有故事、可分享的体验，比罗列功能点更容易被传播。",
-    src:"SoloEZ 周刊 168 期转述原帖", srcurl:"https://www.soloez.com/weekly/soloez-168"
-  },
+  /* Budget Bestie 已按 id/name 去重合并至 domains-data.js 的 x-budgetbestie（同源 SoloEZ 周刊 168 期、同为 $20K/月 C 级，信息更完整）。 */
   {
     id:"f-shipped21", name:"$1K–$10K/月 群体", initials:"21", color:"linear-gradient(135deg,#0f9d6e,#047857)",
     maker:"Shipped & Paid 收入报告样本", handle:"", xurl:"", url:"",
@@ -1173,7 +1158,7 @@ const MORE = [
     what:"隐私优先的睡眠与健康追踪：所有生物特征计算都在本机完成，健康数据不离开手机。把 Apple Watch/iPhone 的 HRV、睡眠阶段、压力数据变成恢复、睡眠和训练分数。PRO €3.99/周–€32.99/年。",
     tags:["睡眠","隐私优先","on-device","自筹营销"],
     quote:"他把自己的 Vinted 股票卖掉来资助营销；已退出 Apple 小企业计划（年营收超 $1M、佣金从 15% 变 30%），他称这是 the best problem to have。",
-    why:"在一个被说成「商品化」的赛道里，单人、零融资、靠消费者增长直觉跑赢了拿风投的对手。2024 年近零 → 2025 年中约 €250K → 2026 年破 €1M。",
+    why:"在一个被说成「商品化」的赛道里，单人、零融资、靠消费者增长直觉跑赢了拿风投的对手。2024 年近零 → 2025 年中约 €250K → 2026 年破 €1M。〔去重口径：原每日新增 d-1219-livity 引 OPC Report 2026-12-19 转述 TrustMRR 挂牌 ~$107K MRR（证据 C，报告方明确无法自行核验，且 MRR 与上月现金约 $59K 不一致：https://opcreport.cn/opc-report-2026-12-19-1000）；本条采用具名创始人、有原始访谈的 ARR Club（证据 B，€1M+ 年收入），两条已合并，不并列计数。〕",
     learn:"分发的杠杆比产品更关键。「隐私 / on-device」本身能成为差异点，但真正拉开差距的是增长能力。这也是个提醒：健康赛道做得好是能到七位数的，不是只有小钱。",
     src:"ARR Club", srcurl:"https://www.arr.club/livity/livity-passed-1m-revenue-in-2026"
   },
@@ -1221,17 +1206,8 @@ const MORE = [
     learn:"护城河是「用户已经画出来的那张像素格」——用艺术表达的切换成本。PPP 定价一个下午就能被抄，像素格抄不走。这是「在做的事之外，给用户留下一样带不走的东西」的典范。",
     src:"Indie Hackers / Case Distillery", srcurl:"https://www.indiehackers.com/post/684b6c056d"
   },
-  {
-    id:"m-sobertracker", name:"Sober Tracker", initials:"ST", color:"linear-gradient(135deg,#3b82f6,#1d4ed8)",
-    maker:"Ivan Terekhin（@Vanka，格鲁吉亚）· 一人", handle:"@Vanka", xurl:"", url:"",
-    revenue:"$3,000 / 28天", revSub:"整个产品组合", evidence:"B", when:"2026-05", grp:"习惯心理",
-    what:"隐私优先的戒酒追踪：数清醒天数、算省下的钱、看进度。他还有一个健康小 App 组合（Smoke / Water / WinFast / Anxiety Pulse / Supplement Tracker / Ctrl+Neck）。",
-    tags:["戒断","隐私优先","产品组合","ASO"],
-    quote:"I just wanted something that was mine. Private. Simple. Focused.（我只想要一个属于我的、私密的、简单的、专注的东西。）——Launch first, optimize later：先上线，攒 10 天真实数据再迭代。",
-    why:"从自己戒酒的真实挣扎出发。MVP 只有三个功能：天数计数器、省钱计算器、进度追踪。没有社交、没有云同步、没有账号。从 $300 MRR 涨到 $3,000/28 天。",
-    learn:"「隐私优先 + 极简」本身就是卖点——别人的产品塞满社交和通知，你反着做。另一个打法值得学：一个痛点做成一个小 App，多个小 App 组成组合，比做一个大而全的更适合一人。",
-    src:"MRR Story", srcurl:"https://www.mrrstory.com/stories/from-10day-to-3kmo-his-simple-subscription-switch"
-  },
+  /* Sober Tracker 已按 id/name 去重合并至 daily-data.js 的 d-sober（2026-11-02、证据 A、$5,010/30天）；
+     原 m-sobertracker 的 MRR Story 2026-05 组合口径（$3,000/28天、证据 B）作为口径说明保留在 d-sober.why 中。 */
   {
     id:"m-caldef", name:"Caldef", initials:"CD", color:"linear-gradient(135deg,#f97316,#c2410c)",
     maker:"Cedric（菲律宾市场）· 一人", handle:"", xurl:"", url:"https://caldefapp.com/",
@@ -1776,6 +1752,22 @@ let liveTag = "全部";
 let linkCat = "全部";
 const ALLPROJ=[...DAILY,...MORE,...FRESH,...DOMAINS,...MASTER_CASES];
 
+/* ---- 4 个一级入口 + 二级菜单；原有 13 个板块全部可达 ---- */
+const NAV_GROUPS = {
+  feed:  [["feed","一手动态 / 案例"],["links","工具导航"],["guide","怎么扒信息"]],
+  ideas: [["ideas","抱怨→方向"],["domains","全领域案例"],["rankings","排行榜"],["copy","抄思路"]],
+  cases: [["cases","案例库"],["masters","高手心法"],["debate","观点碰撞"],["saved","我存的好文"]],
+  favs:  [["favs","我的收藏"],["council","创业心法局"]]
+};
+const ALL_TABS = ["feed","links","guide","ideas","domains","rankings","copy","cases","masters","debate","saved","favs","council"];
+const TAB_PRIMARY = {};
+Object.entries(NAV_GROUPS).forEach(([p,items])=>items.forEach(([t])=>{TAB_PRIMARY[t]=p;}));
+function renderSubnav(primary){
+  $("#subnav").innerHTML=(NAV_GROUPS[primary]||[]).map(([tab,label])=>
+    `<button data-go="${tab}" class="${state.tab===tab?"on":""}">${label}</button>`).join("");
+}
+const BANNER_TAB_INFO = `${ALL_TABS.length} 个板块`;
+
 /* ---- 抄思路：可替换的产品形态模板 ---- */
 const TEMPLATES = [
   {
@@ -1824,30 +1816,40 @@ const TEMPLATES = [
     trap:"网页工具容易被复制，护城河来自搜索排名和你的专业可信度，不是代码。"
   }
 ];
-function liveTimeCmp(a,b){return String(b.when).localeCompare(String(a.when));}
+const LIVE_LIMIT = 20;
+let liveAllTags = false;
+let liveExpanded = false;
+function liveSortKey(f){return f.whenSort || (typeof f.when === "string" ? f.when : "");}
+function liveTimeCmp(a,b){return liveSortKey(b).localeCompare(liveSortKey(a));}
 function renderLiveFilters(){
-  const tags=["全部",...new Set(FEED.map(f=>f.tag).filter(Boolean))];
-  $("#liveFilters").innerHTML=tags.map(t=>`<button class="qfilter-btn ${t===liveTag?"on":""}" data-ltag="${esc(t)}">${esc(t)}</button>`).join("");
+  const counts={};FEED.forEach(f=>{if(f.tag)counts[f.tag]=(counts[f.tag]||0)+1;});
+  const allTags=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]||a.localeCompare(b));
+  const tags=["全部",...(liveAllTags?allTags:allTags.slice(0,7))];
+  $("#liveFilters").innerHTML=tags.map(t=>`<button class="qfilter-btn ${t===liveTag?"on":""}" data-ltag="${esc(t)}">${esc(t)}</button>`).join("")
+    +`<button class="qfilter-btn" id="liveMoreTags">${liveAllTags?"收起标签":`更多标签 (${allTags.length}) ▾`}</button>`;
 }
 function renderLive(){
   const list=(liveTag==="全部"?[...FEED]:FEED.filter(f=>f.tag===liveTag)).sort(liveTimeCmp);
-  $("#liveFeed").innerHTML=list.map((f,i)=>{
+  const shown=liveExpanded?list:list.slice(0,LIVE_LIMIT);
+  $("#liveFeed").innerHTML=shown.map((f,i)=>{
     const ini=(f.who||"?").slice(0,2).toUpperCase();
-    return `<article class="live-item" style="--item-color:${esc(f.color||"#4f46e5")};animation-delay:${i*0.03}s">
+    return `<article class="live-item" style="--item-color:${esc(f.color||"#4f46e5")};animation-delay:${Math.min(i,10)*0.025}s">
       <div class="live-top">
         <span class="live-avatar" style="background:${esc(f.color||"#4f46e5")}">${esc(ini)}</span>
         <span class="live-who">${esc(f.who)}</span>
         ${f.handle?`<span class="live-handle">${esc(f.handle)}</span>`:""}
         <span class="live-plat">${esc(f.platform)}</span>
         ${f.tag?`<span class="live-tag">${esc(f.tag)}</span>`:""}
-        <span class="live-when">${esc(f.when)}</span>
+        <span class="live-when"${f.whenRaw?` title="原始时间：${esc(f.whenRaw)}"`:""}>${esc(f.when)}</span>
       </div>
       <div class="live-text">${esc(f.text)}</div>
       ${f.cn?`<div class="live-cn">${esc(f.cn)}</div>`:""}
       ${f.url?`<a class="live-go" href="${f.url}" target="_blank" rel="noopener">看原帖 ↗</a>`:""}
     </article>`;
-  }).join("")||`<div class="empty"><div class="ico">◌</div><h3>今天还没有新动态</h3><p>明早 9 点自动抓取后会出现在这里</p></div>`;
-  $("#feedLiveHint").textContent=FEED.length+" 条一手动态 · 关注的人/当天新品/Follow Builders AI Builder · 按时间倒序 · 点「看原帖」跳转原处";
+  }).join("")||`<div class="empty"><div class="ico">◌</div><h3>该标签下暂无动态</h3><p>换个标签，或展开全部动态</p></div>`;
+  $("#liveMoreWrap").innerHTML=list.length>LIVE_LIMIT
+    ?`<button class="live-more-btn" id="liveExpandBtn">${liveExpanded?"收起（只显示前 "+LIVE_LIMIT+" 条）":"展开全部 "+list.length+" 条动态"}</button>`:"";
+  $("#feedLiveHint").textContent=FEED.length+" 条一手动态 · 默认显示最新 "+Math.min(list.length,LIVE_LIMIT)+" 条 · 按时间倒序 · 点「看原帖」跳转原处";
   if(window.FEED_DATE){const el=$("#feedLiveDate");if(el)el.textContent="更新至 "+window.FEED_DATE.replace(/-/g,".");}
 }
 function renderProjectFilters(){
@@ -1858,7 +1860,7 @@ function renderProjects(){
   let list=state.projGrp==="全部"?[...ALLPROJ]:ALLPROJ.filter(p=>p.grp===state.projGrp||(!p.grp&&state.projGrp==="近期项目"));
   if(feedShuffle) list=list.slice(1).concat(list.slice(0,1));
   $("#projectFeed").innerHTML=list.map((p,i)=>`
-    <article class="proj" data-proj="${p.id}" style="animation-delay:${i*0.03}s">
+    <article class="proj" data-proj="${p.id}" style="animation-delay:${Math.min(i,10)*0.025}s">
       <div class="p-top">
         <div class="p-logo" style="background:${p.color}">${p.initials}</div>
         <div><div class="p-name">${esc(p.name)} ${p.grp?`<span class="pj-grp">${esc(p.grp)}</span>`:""}</div><div class="p-maker">${esc(p.maker)}</div></div>
@@ -1869,18 +1871,21 @@ function renderProjects(){
       <div class="p-foot"><span>证据 <b class="ev-${p.evidence.toLowerCase()}">${p.evidence}</b> · ${esc(p.when)}</span><button class="p-fav" data-pfav="${p.id}" title="收藏">☆</button></div>
     </article>`).join("");
   $("#feedProjN").textContent=ALLPROJ.length;
-  $("#feedProjHint").textContent=ALLPROJ.length+" 个真实案例 · 其中 "+DAILY.length+" 个每天自动更新 · 点卡片看「原文原话 + 我的看法」两层";
+  $("#feedProjHint").textContent=ALLPROJ.length+" 个真实案例 · 其中 "+DAILY.length+" 个来自每日案例拆解 · 点卡片看「原文原话 + 我的看法」两层";
   const dd=$("#dailyDate");if(dd&&window.DAILY_DATE)dd.textContent=window.DAILY_DATE.replace(/-/g,".");
-  const dn=$("#dailyNum");if(dn)dn.textContent=DAILY.length;
+  const batch=(window.DAILY_DATE||"").slice(5,7)+(window.DAILY_DATE||"").slice(8,10);
+  const todayCount=batch?DAILY.filter(p=>String(p.id).startsWith("d-"+batch+"-")).length:0;
+  const dn=$("#dailyNum");if(dn)dn.textContent=todayCount+" / "+DAILY.length;
 }
 function renderQuoteFilters(){
   const topics=["全部",...new Set(QUOTES.map(q=>q.topic))];
   $("#quoteFilters").innerHTML=topics.map(t=>`<button class="qfilter-btn ${t===quoteTopic?"on":""}" data-qtopic="${t}">${t}</button>`).join("");
+  const d=$("#quoteDate");if(d&&window.QUOTES_DATE)d.textContent="整理至 "+window.QUOTES_DATE.replace(/-/g,".");
 }
 function renderQuotes(){
   const list=quoteTopic==="全部"?QUOTES:QUOTES.filter(q=>q.topic===quoteTopic);
   $("#quoteFeed").innerHTML=list.map((q,i)=>`
-    <article class="quote" style="animation-delay:${i*0.025}s">
+    <article class="quote" style="animation-delay:${Math.min(i,10)*0.025}s">
       <div class="q-mark">"</div>
       <div class="q-text">${esc(q.quote)}</div>
       <div class="q-who"><span class="q-avatar" style="background:${q.color}">${esc(q.initials)}</span>${esc(q.who)}</div>
@@ -1928,7 +1933,7 @@ function renderClassics(){
 let copyGrp="全部";
 function renderTemplates(){
   $("#templateFeed").innerHTML=TEMPLATES.map((t,i)=>`
-    <article class="tpl" data-tpl="${t.id}" style="animation-delay:${i*0.04}s">
+    <article class="tpl" data-tpl="${t.id}" style="animation-delay:${Math.min(i,10)*0.04}s">
       <div class="tpl-hd"><div class="tpl-ico" style="background:${t.color}">${t.icon}</div><div><div class="tpl-title">${esc(t.title)}</div><div class="tpl-sub">${esc(t.sub)}</div></div></div>
       <p class="tpl-desc">${esc(t.desc)}</p>
       <div class="tpl-swap">${esc(t.swap)}</div>
@@ -1949,7 +1954,7 @@ function renderCopyFeed(){
   const ids=copyGrp==="全部"?null:map[copyGrp];
   const list=ids?ALLPROJ.filter(p=>ids.includes(p.id)):ALLPROJ.filter(p=>p.id&&p.id.startsWith("d-"));
   $("#copyFeed").innerHTML=list.map((p,i)=>`
-    <article class="proj" data-proj="${p.id}" style="animation-delay:${i*0.03}s">
+    <article class="proj" data-proj="${p.id}" style="animation-delay:${Math.min(i,10)*0.025}s">
       <div class="p-top">
         <div class="p-logo" style="background:${p.color}">${p.initials}</div>
         <div><div class="p-name">${esc(p.name)}</div><div class="p-maker">${esc(p.maker)}</div></div>
@@ -1991,7 +1996,7 @@ function renderDomainFilters(){
 function renderDomainFeed(){
   const list=domainGrp==="全部"?DOMAINS:DOMAINS.filter(p=>p.grp===domainGrp);
   $("#domainFeed").innerHTML=list.map((p,i)=>`
-    <article class="proj" data-proj="${p.id}" style="animation-delay:${i*0.03}s">
+    <article class="proj" data-proj="${p.id}" style="animation-delay:${Math.min(i,10)*0.025}s">
       <div class="p-top">
         <div class="p-logo" style="background:${p.color}">${p.initials}</div>
         <div><div class="p-name">${esc(p.name)} <span class="pj-grp">${esc(p.grp)}</span></div><div class="p-maker">${esc(p.maker)}</div></div>
@@ -2010,11 +2015,12 @@ let rankGrp="全部";
 function renderRankFilters(){
   const grps=["全部",...new Set(RANKINGS.map(r=>r.type))];
   $("#rankFilters").innerHTML=grps.map(g=>`<button class="qfilter-btn ${g===rankGrp?"on":""}" data-rgrp="${g}">${esc(g)}</button>`).join("");
+  const d=$("#rankDate");if(d&&window.RANKINGS_DATE)d.textContent="整理于 "+window.RANKINGS_DATE.replace(/-/g,".");
 }
 function renderRankFeed(){
   const list=rankGrp==="全部"?RANKINGS:RANKINGS.filter(r=>r.type===rankGrp);
   $("#rankFeed").innerHTML=list.map((r,i)=>`
-    <article class="rank-card" data-rank="${r.id}" style="animation-delay:${i*0.04}s">
+    <article class="rank-card" data-rank="${r.id}" style="animation-delay:${Math.min(i,10)*0.04}s">
       <div class="rank-hd"><div class="rank-ico" style="background:${r.color}">${esc(r.icon)}</div><div><div class="rank-title">${esc(r.name)}</div><div class="rank-meta">${esc(r.type)} · ${esc(r.cadence)} · ${esc(r.free)}</div></div></div>
       <p class="rank-desc">${esc(r.what)}</p>
       <div class="rank-tags">${r.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
@@ -2049,7 +2055,7 @@ function renderIdeaFilters(){
 function renderIdeaFeed(){
   const list=ideaGrp==="全部"?IDEAS:IDEAS.filter(p=>p.fit===ideaGrp);
   $("#ideaFeed").innerHTML=list.map((p,i)=>`
-    <article class="idea" style="animation-delay:${i*0.03}s">
+    <article class="idea" style="animation-delay:${Math.min(i,10)*0.025}s">
       <div class="idea-hd"><span class="idea-title">${esc(p.title)}</span><span class="fit-pill ${p.fit==="中"?"mid":""}">适配度 ${esc(p.fit)}</span></div>
       <div class="idea-row"><b>来自</b>${esc(p.source)} · ${esc(p.evidence)}</div>
       <div class="idea-complaint">${esc(p.complaint)}</div>
@@ -2063,7 +2069,7 @@ function renderIdeaFeed(){
 /* ---------- 高手心法 ---------- */
 function renderMasters(){
   $("#masterCaseFeed").innerHTML=MASTER_CASES.map((p,i)=>`
-    <article class="proj" data-proj="${p.id}" style="animation-delay:${i*0.03}s">
+    <article class="proj" data-proj="${p.id}" style="animation-delay:${Math.min(i,10)*0.025}s">
       <div class="p-top">
         <div class="p-logo" style="background:${p.color}">${p.initials}</div>
         <div><div class="p-name">${esc(p.name)} <span class="pj-grp">${esc(p.grp)}</span></div><div class="p-maker">${esc(p.maker)}</div></div>
@@ -2074,7 +2080,7 @@ function renderMasters(){
       <div class="p-foot"><span>证据 <b class="ev-${p.evidence.toLowerCase()}">${p.evidence}</b> · ${esc(p.when)}</span><button class="p-fav" data-pfav="${p.id}" title="收藏">☆</button></div>
     </article>`).join("");
   $("#masterMethodFeed").innerHTML=MASTER_METHODS.map((m,i)=>`
-    <article class="method-card" data-method="${m.id}" style="animation-delay:${i*0.03}s">
+    <article class="method-card" data-method="${m.id}" style="animation-delay:${Math.min(i,10)*0.025}s">
       <div class="method-hd"><div class="method-ico" style="background:${m.color}">${m.icon}</div><div>
         <span class="method-tag">${esc(m.tag)}</span>
         <div class="method-title">${esc(m.title)}</div>
@@ -2109,10 +2115,11 @@ const VIEW_KEY="indieRadar_myViews_v1";
 function getMyViews(){try{return JSON.parse(localStorage.getItem(VIEW_KEY)||"{}");}catch(e){return {};}}
 function saveMyView(id,txt){const v=getMyViews();v[id]=txt;localStorage.setItem(VIEW_KEY,JSON.stringify(v));}
 function renderDebates(){
+  const dEl=$("#debateDate");if(dEl&&window.MASTERS_DATE)dEl.textContent="命题整理于 "+window.MASTERS_DATE.replace(/-/g,".");
   const views=getMyViews();
   $("#debateFeed").innerHTML=DEBATES.map((d,i)=>{
     const saved=views[d.id]||"";
-    return `<article class="debate" id="deb-${d.id}" style="animation-delay:${i*0.03}s">
+    return `<article class="debate" id="deb-${d.id}" style="animation-delay:${Math.min(i,10)*0.025}s">
       <div class="debate-hd"><span class="debate-ico">${d.icon}</span><span class="debate-title">${esc(d.title)}</span></div>
       <div class="debate-sides">
         <div class="side a">
@@ -2161,7 +2168,7 @@ function collide(id){
 /* ---------- 我存的好文 ---------- */
 function renderSaved(){
   $("#savedFeed").innerHTML=SAVED.map((a,i)=>`
-    <article class="proj" data-saved="${a.id}" style="animation-delay:${i*0.03}s">
+    <article class="proj" data-saved="${a.id}" style="animation-delay:${Math.min(i,10)*0.025}s">
       <div class="p-top">
         <div class="p-logo" style="background:linear-gradient(135deg,#be185d,#9d174d)">📚</div>
         <div><div class="p-name">${esc(a.titleCn||a.title)}</div><div class="p-maker">${esc(a.author)} · ${esc(a.source)}</div></div>
@@ -2220,6 +2227,7 @@ function openSaved(id){
 
 /* ---- 工具导航渲染 ---- */
 function renderLinks(){
+  const d=$("#linkDate");if(d&&window.LINK_DATE)d.textContent="整理于 "+window.LINK_DATE.replace(/-/g,".");
   const cats=["全部",...new Set(LINKS.map(l=>l.cat))];
   $("#linkCats").innerHTML=cats.map(c=>`<button class="${c===linkCat?"on":""}" data-lcat="${esc(c)}">${c}${c==="全部"?` · ${LINKS.length}`:""}</button>`).join("");
   const list=linkCat==="全部"?LINKS:LINKS.filter(l=>l.cat===linkCat);
@@ -2230,7 +2238,7 @@ function renderLinks(){
     <section class="link-group">
       <h3><span class="lg-ic" style="background:var(--primary-soft)">${catIcon[cat]||"🔗"}</span>${esc(cat)}<span class="lg-n">${items.length} 个</span></h3>
       <div class="link-grid">${items.map((l,i)=>`
-        <a class="link-card" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" style="animation-delay:${i*0.02}s">
+        <a class="link-card" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" style="animation-delay:${Math.min(i,10)*0.02}s">
           <span class="lk-ic" style="background:${esc(l.color||"#4f46e5")}18">${l.icon||"🔗"}</span>
           <span class="lk-body">
             <span class="lk-name">${esc(l.name)} ${l.by==="刘小排推荐"?`<span class="lk-by lxp">小排推荐</span>`:l.by==="路飞SOP"?`<span class="lk-by lxp">路飞SOP</span>`:l.by==="国外常用"?`<span class="lk-by global">国外常用</span>`:`<span class="lk-by site">本站补充</span>`}</span>
@@ -2240,23 +2248,7 @@ function renderLinks(){
         </a>`).join("")}</div>
     </section>`).join("");
 }
-function renderMentor(){
-  const M=window.MENTOR; if(!M)return;
-  const e=esc;
-  const box=(title,meta,body,url)=>`<div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px">`
-    +`<div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><b style="font-size:15px">${e(title)}</b>`
-    +(meta?`<span style="font-size:12px;color:#0d9488;font-weight:600">${e(meta)}</span>`:"")
-    +(url?`<a href="${e(url)}" target="_blank" rel="noopener" style="font-size:12px;color:#0d9488;margin-left:auto">打开 ↗</a>`:"")
-    +`</div><p style="margin:6px 0 0;font-size:13px;line-height:1.75;color:var(--muted)">${e(body)}</p></div>`;
-  const hl=$("#mentorHeadline"); if(hl)hl.textContent=M.headline;
-  const dt=$("#mentorDate"); if(dt)dt.textContent="更新至 "+M.date;
-  const pulse=$("#mentorPulse"); if(pulse)pulse.innerHTML=(M.pulse||[]).map(p=>box(p.date+" · "+p.repo,"GitHub 提交",p.note,p.url)).join("");
-  const port=$("#mentorPortfolio"); if(port)port.innerHTML=(M.portfolio||[]).map(p=>box(p.name,p.role+" · "+p.state,p.desc,p.url)).join("");
-  const five=$("#mentorFiveQ"); if(five)five.innerHTML=(M.fiveQ||[]).map(q=>box(q.q,"",q.a)).join("");
-  const road=$("#mentorRoadmap"); if(road)road.innerHTML=(M.roadmap||[]).map(r=>box(r.name,r.trigger+" · "+r.effort,r.why)).join("");
-  const next=$("#mentorNext"); if(next)next.innerHTML=(M.next||[]).map((n,i)=>box("第 "+(i+1)+" 件","",n)).join("");
-}
-function renderFeed(){renderMentor();renderLiveFilters();renderLive();renderLinks();renderProjectFilters();renderProjects();renderQuoteFilters();renderQuotes();renderClassics();renderTemplates();renderCopyFilters();renderCopyFeed();renderDomainFilters();renderDomainFeed();renderRankFilters();renderRankFeed();renderIdeaFilters();renderIdeaFeed();renderMasters();renderDebates();renderSaved();}
+function renderFeed(){renderLiveFilters();renderLive();renderLinks();renderProjectFilters();renderProjects();renderQuoteFilters();renderQuotes();renderClassics();renderTemplates();renderCopyFilters();renderCopyFeed();renderDomainFilters();renderDomainFeed();renderRankFilters();renderRankFeed();renderIdeaFilters();renderIdeaFeed();renderMasters();renderDebates();renderSaved();}
 
 function renderFilters(){
   const cats=["全部",...new Set(CASES.map(c=>c.cat))];
@@ -2265,9 +2257,11 @@ function renderFilters(){
   $("#modelFilters").innerHTML=`<span class="glabel">模式</span>`+models.map(x=>`<button class="fbtn ${x===state.model?"on":""}" data-model="${x}">${x}</button>`).join("");
 }
 function switchTab(tab){
+  const primary=TAB_PRIMARY[tab]||"feed";
   state.tab=tab;
-  ["feed","mentor","copy","domains","rankings","ideas","masters","debate","council","cases","guide","links","favs","saved"].forEach(t=>$("#tab-"+t).classList.toggle("hidden",t!==tab));
-  $$("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  ALL_TABS.forEach(t=>{const el=$("#tab-"+t);if(el)el.classList.toggle("hidden",t!==tab);});
+  $$("#mainNav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===primary));
+  renderSubnav(primary);
   if(tab==="favs")renderFavs();
   if(tab==="cases")renderCases();
   window.scrollTo({top:0,behavior:"smooth"});
@@ -2279,17 +2273,23 @@ function renderChips(){
 function renderAll(){updateFavNum();renderFilters();renderCases();renderFavs();}
 
 /* 事件绑定 */
-$$("nav button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$$("#mainNav button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$("#subnav").onclick=e=>{const b=e.target.closest("[data-go]");if(b){e.stopPropagation();switchTab(b.dataset.go);}};
 $("#shuffleBtn").onclick=()=>{feedShuffle++;renderProjects();};
-$("#liveFilters").onclick=e=>{const b=e.target.closest("[data-ltag]");if(b){liveTag=b.dataset.ltag;renderLiveFilters();renderLive();}};
+$("#liveFilters").onclick=e=>{
+  if(e.target.closest("#liveMoreTags")){liveAllTags=!liveAllTags;renderLiveFilters();return;}
+  const b=e.target.closest("[data-ltag]");
+  if(b){liveTag=b.dataset.ltag;liveExpanded=false;renderLiveFilters();renderLive();}
+};
+$("#liveMoreWrap").onclick=e=>{if(e.target.closest("#liveExpandBtn")){liveExpanded=!liveExpanded;renderLive();}};
 $("#linkCats").onclick=e=>{const b=e.target.closest("[data-lcat]");if(b){linkCat=b.dataset.lcat;renderLinks();}};
 $("#quoteFilters").onclick=e=>{const b=e.target.closest("[data-qtopic]");if(b){quoteTopic=b.dataset.qtopic;renderQuoteFilters();renderQuotes();}};
 $("#projectFilters").onclick=e=>{const b=e.target.closest("[data-pgrp]");if(b){state.projGrp=b.dataset.pgrp;feedShuffle=0;renderProjectFilters();renderProjects();}};
 $("#setupPushBtn").onclick=()=>{
   $("#modal").innerHTML=`<div class="modal-head"><div class="logo" style="background:linear-gradient(135deg,#4f46e5,#7c6cf5)">⏰</div><div><h2>定期推送怎么设</h2><p class="sub2">两种方式，你选一个</p></div><button class="close" id="closeModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
-  <div class="pj-modal-sec"><h4>方式一 · 在 WorkBuddy 里收简报（已开启）</h4><p>定时任务已建好：每天早上 9 点自动去 X / Indie Hackers / Product Hunt / Reddit 扒项目、观点和抱怨。每条都保留原汁原味的原文原话，再单独附上我的看法和建议，分两层摆清楚；内容固定在「赚钱项目 / 圈内原声 / 圈子在抱怨」三块。你不用做任何输入。想改频率直接跟我说。</p></div>
-  <div class="pj-modal-sec"><h4>方式二 · 发到邮箱</h4><p>需要先在 WorkBuddy「更多 - 我的邮箱」开通智能体邮箱。开通后我可以把同样内容的简报直接发到你邮箱，像订阅 newsletter 一样。</p></div>
-  <div class="disclaimer">当前邮箱推送未开通，所以还没法发邮件。先把定时简报跑起来，等邮箱开通了再切换渠道，内容是一样的。</div>
+  <div class="pj-modal-sec"><h4>方式一 · 在 WorkBuddy 里收简报（按需开启）</h4><p>可在 WorkBuddy 里按需设置定时抓取 X / Indie Hackers / Product Hunt / Reddit 的项目、观点和抱怨；每条保留原文原话，再单独附上我的看法和建议，分两层摆清楚。本网站当前为 2027-01-02 静态整理版，不包含自动抓取进程。</p></div>
+  <div class="pj-modal-sec"><h4>方式二 · 发到邮箱</h4><p>需要先在 WorkBuddy「更多 - 我的邮箱」开通智能体邮箱。开通后可以把同样内容的简报直接发到你邮箱，像订阅 newsletter 一样。</p></div>
+  <div class="disclaimer">当前邮箱推送未开通，所以还没法发邮件；每日抓取不随本网站自动恢复。</div>
   <div class="modal-actions"><button class="ext pri" id="closeModal2">知道了</button></div>`;
   $("#overlay").classList.add("show");
   $("#closeModal").onclick=closeModal;
@@ -2348,6 +2348,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 
 /* 初始化 */
 $("#statN").textContent=CASES.length;
+$("#bannerTabInfo").textContent=BANNER_TAB_INFO;
+renderSubnav("feed");
 renderChips();renderGuide();renderAll();renderFeed();
 window.Council && window.Council.init();
 </script>

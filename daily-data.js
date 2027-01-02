@@ -1044,34 +1044,8 @@ window.DAILY = [
     "src": "OPC Report 2026-12-19 · One Trade, One App, $161K Verified",
     "srcurl": "https://opcreport.cn/opc-report-2026-12-19-0005"
   },
-  {
-    "id": "d-1219-livity",
-    "name": "Livity",
-    "initials": "LV",
-    "color": "linear-gradient(135deg,#0f766e,#115e59)",
-    "maker": "团队规模列为 1 人（挂牌信息，姓名未披露）",
-    "handle": "",
-    "xurl": "",
-    "url": "",
-    "revenue": "~$107K MRR（挂牌自报）",
-    "revSub": "20,000+ 订阅 · $1.6M 累计 · 上月现金约 $59K · 挂牌约 $200K",
-    "evidence": "C",
-    "when": "2026-12-19",
-    "grp": "每日新增",
-    "what": "读 Apple Watch 已有的健康和活动数据，输出每日就绪度（恢复/睡眠/负荷/压力/精力）、AI 教练、体能年龄估算和拍照记录饮食。不卖新硬件，卖对用户已有传感器数据的解读。数字来自 TrustMRR 出售挂牌，经 12-18 拆解视频转述，报告方明确说无法自行打开挂牌核验，且 MRR 与上月实际现金不一致。",
-    "tags": [
-      "已有硬件",
-      "健康可视化",
-      "规则解读",
-      "证据C",
-      "定价阶梯"
-    ],
-    "quote": "No new hardware, no ring or band to buy: the product sells interpretation of the sensor people already carry.",
-    "why": "值得抄的是品类选择：软件-only 的解读层跳过了健康硬件最贵的那一步——让用户再买一个环或表。但要主动避开它的拍照记饮食：你明确说过不做拍照算热量。",
-    "learn": "把「卖解读」这套用到你自己的窄场景：手表/血压计/药盒已有屏幕和数据，做一个只读、只解释、只提醒的小工具，不碰诊断和用药。同时记住这个反例：估值/收入是转述，核验不了就只当方向信号，不当财务事实。",
-    "src": "OPC Report 2026-12-19 · From $59 to $107K MRR（12-18 拆解视频转述 TrustMRR 挂牌）",
-    "srcurl": "https://opcreport.cn/opc-report-2026-12-19-1000"
-  },
+  /* Livity 已按 id/name 去重合并至 index.html 的 m-livity（ARR Club 具名 B 级来源）；
+     原 d-1219-livity 的 C 级挂牌转述（~$107K MRR、无法核验且与上月现金不一致）作为口径说明保留在 m-livity.why 中。 */
   {
     "id": "d-1219-taletok",
     "name": "TaleTok",
@@ -1411,7 +1385,7 @@ window.DAILY = [
     what:"戒酒 App：记戒酒天数、省下的钱、想喝时的冲动。他自己戒过酒，先给自己做。原先 $5 买断，改成订阅当月收入从 $442 涨到 $857，5 月 $3,420，9 月 $5,621。他账号下一共 22 个 App（Smoke Tracker、Quit Weed、Ctrl+Neck…），成的只有这一个。",
     tags:["戒瘾打卡","搜索获客","撒网22中1","单人"],
     quote:"I built 22 apps, only one worked. He told MRR Story that ~72% of revenue comes from Android, and that he had spent up to $750/month on Apple Search Ads plus Google Ads before turning them off — downloads and revenue kept growing.（他做了 22 个 App，只成了一个；自述七成收入来自 Android，关掉每月最多 $750 的广告后下载和收入还在涨。）",
-    why:"这就是你说的「仿照戒色做戒烟戒酒」的活样板——同一个打卡形态，换个戒的对象就是一个新 App，而 App 名字本身就是 App Store 的搜索词。关键数据：把买断改订阅，收入翻了一倍。",
+    why:"这就是你说的「仿照戒色做戒烟戒酒」的活样板——同一个打卡形态，换个戒的对象就是一个新 App，而 App 名字本身就是 App Store 的搜索词。关键数据：把买断改订阅，收入翻了一倍。〔去重口径：原有另一条 m-sobertracker 引 MRR Story 2026-05 访谈（证据 B，$3,000/28天，https://www.mrrstory.com/stories/from-10day-to-3kmo-his-simple-subscription-switch）记录的是当时整个产品组合口径；本条为 2026-11-02 更晚且证据 A 的 Sober Tracker 单品口径（$5,010/30天、789 订阅），两者时间与统计范围不同，故采用本条并合并，不并列计数。〕",
     learn:"这不是「做一个爆款」的思路，是「撒网」：一个形态批量换 20 个症状词，两个月看有没有自然量和第一笔收入，没有就做下一个。做成的那个靠搜索框活，不靠社媒。你把医学背景用在这里，就是能判断哪个症状词背后是「慢性、反复、成年人自己掏钱」。",
     src:"什么值得做 067 期·一个症状做一个 App", srcurl:"https://stringers.io/demo/article/067.html"
   },

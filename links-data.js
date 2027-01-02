@@ -62,7 +62,6 @@ window.LINKS = [
   {id:"l-aireceipts",cat:"社区信息源",name:"The AI Receipts",url:"https://theaireceipts.com/",icon:"🧾",desc:"AI 产品收入 / 黑客松榜单数据核验",by:"本站补充",color:"#ea580c"},
   {id:"l-makergain",cat:"社区信息源",name:"MakerGain",url:"https://makergain.com/",icon:"📈",desc:"追踪独立开发者动态和收入里程碑",by:"本站补充",color:"#ea580c"},
   {id:"l-doomers",cat:"社区信息源",name:"Doomers.ai Launches",url:"https://doomers.ai/launches",icon:"🚀",desc:"X 上产品发布镜像，带原文 / 日期 / 浏览量",by:"本站补充",color:"#ea580c"},
-  {id:"l-geeknotes",cat:"社区信息源",name:"GeekNotes",url:"https://www.geeknotes.net/",icon:"📝",desc:"每日科技 / AI 推文速览",by:"本站补充",color:"#ea580c"},
 
   /* ---------- 设计素材 ---------- */
   {id:"l-figma",cat:"设计素材",name:"Figma",url:"https://www.figma.com/",icon:"🎨",desc:"界面设计和交付",by:"刘小排推荐",color:"#e11d48"},
@@ -114,7 +113,6 @@ window.LINKS = [
   {id:"l-xcodebuild-mcp",cat:"iOS出海",name:"XcodeBuildMCP",url:"https://github.com/cameroncooke/XcodeBuildMCP",icon:"🧪",desc:"❸ 让 agent 自己构建、测试、跑模拟器，不用你盯着",by:"路飞SOP",color:"#0891b2"},
   {id:"l-ios-sim-mcp",cat:"iOS出海",name:"ios-simulator-mcp",url:"https://github.com/joshuayoes/ios-simulator-mcp",icon:"📱",desc:"❸ 让 agent 像真人一样点、滑、截图，自己验收界面",by:"路飞SOP",color:"#0891b2"},
   {id:"l-foundation-models",cat:"iOS出海",name:"Apple Foundation Models",url:"https://developer.apple.com/apple-intelligence/foundation-models/",icon:"🧠",desc:"❸ 端侧 AI 推理，成本 $0——隐私类 / 离线类工具的答案",by:"路飞SOP",color:"#0891b2"},
-  {id:"l-app-intents",cat:"iOS出海",name:"App Intents",url:"https://developer.apple.com/app-intents/",icon:"🗣️",desc:"❸ 把 App 接进 Siri 和其他 agent，喊一句话就能调用",by:"路飞SOP",color:"#0891b2"},
   {id:"l-maestro",cat:"iOS出海",name:"Maestro",url:"https://www.maestro.dev/",icon:"🧭",desc:"❹ 把差评里的流程做成自动化测试，每次构建全尺寸跑一遍",by:"路飞SOP",color:"#d97706"},
   {id:"l-sentry",cat:"iOS出海",name:"Sentry",url:"https://sentry.io/",icon:"🚨",desc:"❹ 抓崩溃和报错，上线后第一时间知道哪里炸了",by:"路飞SOP",color:"#d97706"},
   {id:"l-telemetrydeck",cat:"iOS出海",name:"TelemetryDeck",url:"https://telemetrydeck.com/",icon:"📡",desc:"❹ 隐私优先的数据分析，不碰用户个人信息",by:"路飞SOP",color:"#d97706"},
